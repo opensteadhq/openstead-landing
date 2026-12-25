@@ -7,6 +7,11 @@ import { negotiateMarkdown } from 'common/markdown-negotiation'
 import { isbot } from 'isbot'
 import { NextResponse, type NextRequest } from 'next/server'
 
+// Render terminates TLS before the private HTTP docs process. Internal rewrites
+// must use that process's HTTP origin rather than the forwarded public scheme.
+const rewriteUrlFor = (requestUrl: string) =>
+  new URL(process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN || new URL(requestUrl).origin)
+
 const REFERENCE_PATH = `${BASE_PATH ?? ''}/reference`
 const GUIDES_PATH = `${BASE_PATH ?? ''}/guides`
 const GUIDES_MARKDOWN_SLUGS = new Set(MARKDOWN_SLUGS)
@@ -61,7 +66,8 @@ export function proxy(request: NextRequest) {
     }
 
     if (decision === 'markdown') {
-      const rewriteUrl = new URL(url)
+      const rewriteUrl = rewriteUrlFor(request.url)
+      rewriteUrl.search = url.search
       rewriteUrl.pathname = `${BASE_PATH ?? ''}/api/guides-md/${slug}`
       return NextResponse.rewrite(rewriteUrl)
     }
@@ -87,7 +93,8 @@ export function proxy(request: NextRequest) {
       }
 
       if (slug.length > 0) {
-        const rewriteUrl = new URL(url)
+        const rewriteUrl = rewriteUrlFor(request.url)
+        rewriteUrl.search = url.search
         rewriteUrl.pathname = (BASE_PATH ?? '') + '/api/crawlers'
         rewriteUrl.searchParams.set('path', pathname)
         return NextResponse.rewrite(rewriteUrl)
@@ -101,7 +108,7 @@ export function proxy(request: NextRequest) {
     const rewritePath = [REFERENCE_PATH, 'cli'].join('/')
     return rewritePath === pathname
       ? NextResponse.next()
-      : NextResponse.rewrite(new URL(rewritePath, request.url))
+      : NextResponse.rewrite(new URL(rewritePath, process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN || request.url))
   }
 
   // Spike (DOCS-1268): only the bare /reference/api needs normalizing now.
@@ -111,14 +118,14 @@ export function proxy(request: NextRequest) {
     const rewritePath = [REFERENCE_PATH, 'api'].join('/')
     return rewritePath === pathname
       ? NextResponse.next()
-      : NextResponse.rewrite(new URL(rewritePath, request.url))
+      : NextResponse.rewrite(new URL(rewritePath, process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN || request.url))
   }
 
   if (lib?.startsWith('self-hosting-')) {
     const rewritePath = [REFERENCE_PATH, lib].join('/')
     return rewritePath === pathname
       ? NextResponse.next()
-      : NextResponse.rewrite(new URL(rewritePath, request.url))
+      : NextResponse.rewrite(new URL(rewritePath, process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN || request.url))
   }
 
   if (clientSdkIds.includes(lib)) {
@@ -126,7 +133,7 @@ export function proxy(request: NextRequest) {
     const rewritePath = [REFERENCE_PATH, lib, version].filter(Boolean).join('/')
     return rewritePath === pathname
       ? NextResponse.next()
-      : NextResponse.rewrite(new URL(rewritePath, request.url))
+      : NextResponse.rewrite(new URL(rewritePath, process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN || request.url))
   }
 
   return NextResponse.next()

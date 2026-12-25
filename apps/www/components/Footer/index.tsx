@@ -20,6 +20,7 @@ import { ThemeToggle } from 'ui-patterns/ThemeToggle'
 import useDarkLaunchWeeks from '../../hooks/useDarkLaunchWeeks'
 import SectionContainer from '../Layouts/SectionContainer'
 import DitheredRidges from './DitheredRidges'
+import { StatusBadge } from './StatusBadge'
 
 interface Props {
   className?: string
@@ -129,16 +130,6 @@ const Footer = (props: Props) => {
                 <IconLinkedinSolid size={22} />
               </a>
             </div>
-            <iframe
-              src="https://status.openstead.tech/embed-status/5d9f8501/dark-sm"
-              title="Openstead service status"
-              width="230"
-              height="61"
-              frameBorder="0"
-              scrolling="no"
-              style={{ border: 'none' }}
-              loading="lazy"
-            />
             <p className="max-w-xs text-sm text-foreground-lighter">
               Managed infrastructure for developers building what comes next.
             </p>
@@ -164,7 +155,7 @@ const Footer = (props: Props) => {
             </div>
           </div>
         </div>
-        <div className="border-default mt-32 flex justify-between border-t pt-8">
+        <div className="border-default mt-32 flex flex-col gap-6 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
             <small className="small">&copy; Openstead Inc.</small>
             <span className="small hidden sm:inline">—</span>
@@ -172,8 +163,11 @@ const Footer = (props: Props) => {
               <PrivacySettingsLabel />
             </PrivacySettings>
           </div>
-          <div className={cn(forceDark && 'hidden')}>
-            <ThemeToggle forceDark={forceDark} />
+          <div className="flex items-center gap-4" data-testid="footer-appearance-controls">
+            <StatusBadge />
+            <div className={cn(forceDark && 'hidden')}>
+              <ThemeToggle forceDark={forceDark} />
+            </div>
           </div>
         </div>
       </SectionContainer>

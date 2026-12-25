@@ -177,6 +177,20 @@ describe('docs proxy — /guides/* content negotiation', () => {
 })
 
 describe('docs proxy — reference paths', () => {
+  it('uses the private HTTP origin behind a TLS-terminating reverse proxy', () => {
+    const previous = process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN
+    process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN = 'http://127.0.0.1:3101'
+    try {
+      const response = proxy(makeRequest('/docs/reference/javascript/introduction', { userAgent: 'Googlebot' }))
+      expect(response.headers.get(REWRITE_HEADER)).toBe('http://127.0.0.1:3101/docs/api/crawlers?path=%2Fdocs%2Freference%2Fjavascript%2Fintroduction')
+      const markdown = proxy(makeRequest('/docs/guides/auth.md'))
+      expect(markdown.headers.get(REWRITE_HEADER)).toBe('http://127.0.0.1:3101/docs/api/guides-md/auth')
+    } finally {
+      if (previous === undefined) delete process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN
+      else process.env.OPENSTEAD_DOCS_INTERNAL_ORIGIN = previous
+    }
+  })
+
   it('does not rewrite canonical roots back onto themselves', () => {
     for (const path of ['/docs/reference/cli', '/docs/reference/api', '/docs/reference/javascript', '/docs/reference/self-hosting-auth']) {
       const response = proxy(makeRequest(path))

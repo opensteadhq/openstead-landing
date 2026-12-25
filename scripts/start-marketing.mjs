@@ -24,7 +24,7 @@ function start(filter, port, hostname) {
     cwd: fileURLToPath(appDirectory),
     stdio: 'inherit',
     detached: true,
-    env: { ...process.env, PORT: port, ...(filter === 'docs' ? { NEXT_PUBLIC_BASE_PATH: '/docs', NEXT_PUBLIC_IS_PLATFORM: 'false' } : {}) },
+    env: { ...process.env, PORT: port, ...(filter === 'docs' ? { NEXT_PUBLIC_BASE_PATH: '/docs', NEXT_PUBLIC_IS_PLATFORM: 'false', OPENSTEAD_DOCS_INTERNAL_ORIGIN: 'http://127.0.0.1:3101' } : {}) },
   })
   children.push(child)
   child.on('error', (error) => { console.error(`${filter} failed to start:`, error.message); stop(1) })
