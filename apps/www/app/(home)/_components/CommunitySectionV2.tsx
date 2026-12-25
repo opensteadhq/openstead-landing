@@ -1,43 +1,42 @@
-'use client'
+"use client";
 
-import { AnimatePresence, motion } from 'motion/react'
-import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { topTweets } from 'shared-data/tweets'
-import { Button } from 'ui'
-import { TweetCard } from 'ui-patterns/TweetCard'
+import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { topTweets } from "shared-data/tweets";
+import { TweetCard } from "ui-patterns/TweetCard";
 
-const COLS = 5
-const TWEETS_PER_PAGE = 15
+const COLS = 5;
+const TWEETS_PER_PAGE = 15;
 
 // V-shape offsets: outer columns high, center lowest
-const COL_OFFSETS = [0, 60, 100, 60, 0]
+const COL_OFFSETS = [0, 60, 100, 60, 0];
 
 function distributeToColumns(tweets: typeof topTweets, cols: number) {
-  const columns: (typeof topTweets)[] = Array.from({ length: cols }, () => [])
-  tweets.forEach((tweet, i) => columns[i % cols].push(tweet))
-  return columns
+  const columns: (typeof topTweets)[] = Array.from({ length: cols }, () => []);
+  tweets.forEach((tweet, i) => columns[i % cols].push(tweet));
+  return columns;
 }
 
 export function CommunitySectionV2() {
-  const [page, setPage] = useState(0)
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
-    if (topTweets.length === 0) return
+    if (topTweets.length === 0) return;
     const interval = setInterval(() => {
-      setPage((p) => p + 1)
-    }, 10000)
-    return () => clearInterval(interval)
-  }, [])
+      setPage((p) => p + 1);
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
-  if (topTweets.length === 0) return null
+  if (topTweets.length === 0) return null;
 
   const currentTweets = Array.from({ length: TWEETS_PER_PAGE }, (_, i) => {
-    const idx = (page * TWEETS_PER_PAGE + i) % topTweets.length
-    return topTweets[idx]
-  })
+    const idx = (page * TWEETS_PER_PAGE + i) % topTweets.length;
+    return topTweets[idx];
+  });
 
-  const columns = distributeToColumns(currentTweets, COLS)
+  const columns = distributeToColumns(currentTweets, COLS);
 
   return (
     <div className="border-b border-border">
@@ -47,11 +46,6 @@ export function CommunitySectionV2() {
           <p className="text-foreground-lighter text-center">
             Discover what our community has to say about their Supabase experience.
           </p>
-          <Button asChild size="small" className="mt-2">
-            <Link href="https://discord.supabase.com/" target="_blank" rel="noopener noreferrer">
-              Join us on Discord
-            </Link>
-          </Button>
         </div>
 
         {/* Decorative social proof — hidden from a11y tree, links not keyboard-reachable to prevent focus trap */}
@@ -60,11 +54,11 @@ export function CommunitySectionV2() {
           className="relative overflow-hidden h-[620px]"
           style={{
             maskImage:
-              'linear-gradient(to bottom, black 50%, transparent 100%), linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+              "linear-gradient(to bottom, black 50%, transparent 100%), linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
             WebkitMaskImage:
-              'linear-gradient(to bottom, black 50%, transparent 100%), linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-            maskComposite: 'intersect',
-            WebkitMaskComposite: 'destination-in',
+              "linear-gradient(to bottom, black 50%, transparent 100%), linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+            maskComposite: "intersect",
+            WebkitMaskComposite: "destination-in",
           }}
         >
           <AnimatePresence mode="popLayout" initial={false}>
@@ -109,5 +103,5 @@ export function CommunitySectionV2() {
         </div>
       </div>
     </div>
-  )
+  );
 }
