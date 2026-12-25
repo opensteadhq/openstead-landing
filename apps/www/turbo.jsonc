@@ -45,7 +45,7 @@
       ],
     },
     "build": {
-      "dependsOn": ["^build", "content:build"],
+      "dependsOn": ["^build", "content:build", "docs#build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "!public/customers-rss.xml",

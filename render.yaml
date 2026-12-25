@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: openstead-landing
+    runtime: node
+    repo: https://github.com/opensteadhq/openstead-landing
+    branch: main
+    rootDir: .
+    region: frankfurt
+    plan: 2c-4g
+    autoDeployTrigger: 'off'
+    buildCommand: npm exec --yes --package=pnpm@12.21.0 -- pnpm install --frozen-lockfile --filter=www... --ignore-scripts && npm exec --yes --package=pnpm@12.21.0 -- pnpm --filter www build
+    startCommand: node scripts/start-marketing.mjs
+    healthCheckPath: /

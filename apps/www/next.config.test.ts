@@ -7,6 +7,17 @@ vi.mock('@sentry/nextjs', () => ({
 }))
 
 describe('next.config.mjs', () => {
+  it('serves bundled documentation independently of a dashboard deployment', async () => {
+    const { default: config } = (await import('./next.config.mjs')) as { default: NextConfig }
+    const rewrites = await config.rewrites?.()
+    const rules = (rewrites && 'beforeFiles' in rewrites && rewrites.beforeFiles) || []
+    expect(rules).toEqual(expect.arrayContaining([
+      { source: '/docs', destination: 'http://127.0.0.1:3101/docs' },
+      { source: '/docs/:path*', destination: 'http://127.0.0.1:3101/docs/:path*' },
+    ]))
+    expect(rules.filter((rule) => rule.source.startsWith('/docs')).every((rule) => rule.destination.startsWith('http://127.0.0.1:3101/docs'))).toBe(true)
+  })
+
   it('expect the headers to always have X-Robots-Tag', async () => {
     const { default: config } = (await import('./next.config.mjs')) as { default: NextConfig }
     const headers = (await config.headers?.()) || []

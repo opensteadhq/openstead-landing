@@ -39,7 +39,7 @@ const rewrites = [
     source: '/dashboard/:path*',
     destination: `${process.env.NEXT_PUBLIC_STUDIO_URL}/:path*`,
   },
-  ...(process.env.NEXT_PUBLIC_VERCEL_ENV === 'production'
+  ...(Boolean(process.env.NEXT_PUBLIC_DOCS_URL)
     ? zoneRewrites('/docs', process.env.NEXT_PUBLIC_DOCS_URL)
     : []),
   ...zoneRewrites('/library', LIBRARY_URL),
@@ -130,3 +130,4 @@ const rewrites = [
 ]
 
 module.exports = rewrites
+module.exports.zoneRewrites = zoneRewrites

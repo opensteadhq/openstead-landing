@@ -1,0 +1,15 @@
+{
+  "homepage:heading": "Openstead Docs",
+  "metadata:application_name": "Openstead Docs",
+  "metadata:title": "Openstead Docs",
+  "navigation:logo": {
+    "light": "/docs/openstead-wordmark-black.svg",
+    "dark": "/docs/openstead-wordmark-white.svg",
+    "width": 116,
+    "height": 20
+  },
+  "mcp:servers": {
+    "local": "http://localhost:54321/mcp",
+    "remote": "https://app.openstead.tech/mcp"
+  }
+}

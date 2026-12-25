@@ -1,0 +1,150 @@
+import type { ContentListingGroup } from '~/lib/content-listings.schema'
+
+export const resourcesOverview: ContentListingGroup = {
+  id: 'resources-overview',
+  type: 'grid',
+  items: [
+    {
+      title: 'Examples',
+      href: '/guides/getting-started',
+      description: 'Official GitHub examples, curated content from the community, and more.',
+    },
+    {
+      title: 'Glossary',
+      href: '/guides/resources/glossary',
+      description: 'Definitions for terminology and acronyms used in the Openstead documentation.',
+    },
+  ],
+}
+
+export const resourcesMigrate: ContentListingGroup = {
+  id: 'resources-migrate',
+  heading: 'Migrate to Openstead',
+  headingLevel: 'h2',
+  type: 'grid',
+  items: [
+    {
+      title: 'Auth0',
+      href: 'https://openstead.tech/kb/guides/migrate-from-auth0',
+      icon: '/docs/img/icons/auth0-icon',
+      hasLightIcon: true,
+      description: 'Move your auth users from Auth0 to a Openstead project.',
+    },
+    {
+      title: 'Firebase Auth',
+      href: 'https://openstead.tech/kb/guides/migrate-from-firebase-auth',
+      icon: '/docs/img/icons/firebase-icon',
+      hasLightIcon: false,
+      description: 'Move your auth users from a Firebase project to a Openstead project.',
+    },
+    {
+      title: 'Firestore Data',
+      href: 'https://openstead.tech/kb/guides/migrate-from-firestore-data',
+      icon: '/docs/img/icons/firebase-icon',
+      hasLightIcon: false,
+      description: 'Migrate the contents of a Firestore collection to a single Postgres table.',
+    },
+    {
+      title: 'Firebase Storage',
+      href: 'https://openstead.tech/kb/guides/migrate-from-firebase-storage',
+      icon: '/docs/img/icons/firebase-icon',
+      hasLightIcon: false,
+      description: 'Convert your Firebase Storage files to Openstead Storage.',
+    },
+    {
+      title: 'Heroku',
+      href: 'https://openstead.tech/kb/guides/migrate-from-heroku',
+      icon: '/docs/img/icons/heroku-icon',
+      hasLightIcon: false,
+      description: 'Migrate your Heroku Postgres database to Openstead.',
+    },
+    {
+      title: 'Render',
+      href: 'https://openstead.tech/kb/guides/migrate-from-render',
+      icon: '/docs/img/icons/render-icon',
+      hasLightIcon: false,
+      description: 'Migrate your Render Postgres database to Openstead.',
+    },
+    {
+      title: 'Amazon RDS',
+      href: 'https://openstead.tech/kb/guides/migrate-from-amazon-rds',
+      icon: '/docs/img/icons/aws-rds-icon',
+      hasLightIcon: false,
+      description: 'Migrate your Amazon RDS database to Openstead.',
+    },
+    {
+      title: 'Postgres',
+      href: 'https://openstead.tech/kb/guides/migrate-from-postgres',
+      icon: '/docs/img/icons/postgres-icon',
+      hasLightIcon: false,
+      description: 'Migrate your Postgres database to Openstead.',
+    },
+    {
+      title: 'MySQL',
+      href: 'https://openstead.tech/kb/guides/migrate-from-mysql',
+      icon: '/docs/img/icons/mysql-icon',
+      hasLightIcon: false,
+      description: 'Migrate your MySQL database to Openstead.',
+    },
+    {
+      title: 'Microsoft SQL Server',
+      href: 'https://openstead.tech/kb/guides/migrate-from-mssql',
+      icon: '/docs/img/icons/mssql-icon',
+      hasLightIcon: false,
+      description: 'Migrate your Microsoft SQL Server database to Openstead.',
+    },
+    {
+      title: 'Neon',
+      href: 'https://openstead.tech/kb/guides/migrate-from-neon',
+      icon: '/docs/img/icons/neon-icon',
+      hasLightIcon: true,
+      description: 'Migrate your Neon database to Openstead.',
+    },
+    {
+      title: 'Vercel Postgres',
+      href: 'https://openstead.tech/kb/guides/migrate-from-vercel-postgres',
+      icon: '/docs/img/icons/vercel-icon',
+      hasLightIcon: true,
+      description: 'Migrate your Vercel Postgres database to Openstead.',
+    },
+    {
+      title: 'InstantDB',
+      href: 'https://openstead.tech/migrate/instantdb',
+      description: 'Migrate your InstantDB app to Openstead.',
+    },
+  ],
+}
+
+export const resourcesPostgres: ContentListingGroup = {
+  id: 'resources-postgres',
+  heading: 'Postgres resources',
+  headingLevel: 'h2',
+  type: 'grid',
+  items: [
+    {
+      title: 'Managing Indexes',
+      href: '/guides/database/postgres/indexes',
+      description: 'Improve query performance using various index types in Postgres.',
+    },
+    {
+      title: 'Cascade Deletes',
+      href: '/guides/database/postgres/cascade-deletes',
+      description: 'Understand the types of foreign key constraint deletes.',
+    },
+    {
+      title: 'Drop all tables in schema',
+      href: '/guides/database/postgres/dropping-all-tables-in-schema',
+      description: 'Delete all tables in a given schema.',
+    },
+    {
+      title: 'Select first row per group',
+      href: '/guides/database/postgres/first-row-in-group',
+      description: 'Retrieve the first row in each distinct group.',
+    },
+    {
+      title: 'Print Postgres version',
+      href: '/guides/database/postgres/which-version-of-postgres',
+      description: 'Find out which version of Postgres you are running.',
+    },
+  ],
+}

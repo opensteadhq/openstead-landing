@@ -1,0 +1,8 @@
+# Openstead documentation
+
+- [Complete documentation index](https://openstead.tech/docs/markdown/sitemap.md)
+- [All documentation in Markdown](https://openstead.tech/docs/markdown/full.md)
+- [Getting started](https://openstead.tech/docs/guides/getting-started)
+- [Client references](https://openstead.tech/docs/reference)
+
+Guide pages provide a Markdown version at the same URL with `.md` appended.

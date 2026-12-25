@@ -38,7 +38,7 @@ export function buildTelemetryEventRequest(
   pathname?: string,
   sharedProperties?: Partial<TelemetrySharedProperties>
 ) {
-  if (!hasConsented()) return null
+  if (!API_URL || !hasConsented()) return null
 
   const platform = getTelemetryPlatform()
   const liveSessionId = posthogClient.refreshSessionId()

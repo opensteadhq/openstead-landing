@@ -897,12 +897,16 @@
     "./types/assets.d": {
       "import": "./src/types/assets.d.ts",
       "types": "./src/types/assets.d.ts"
+    },
+    "./PredictionCone/PredictionCone": {
+      "import": "./src/PredictionCone/PredictionCone.tsx",
+      "types": "./src/PredictionCone/PredictionCone.tsx"
     }
   },
   "dependencies": {
     "@hookform/resolvers": "^3.1.1",
     "@monaco-editor/react": "catalog:",
-    "@supabase/sql-to-rest": "^0.1.6",
+    "@supabase/sql-to-rest": "^0.1.8",
     "@supabase/supabase-js": "catalog:",
     "@tanstack/react-table": "catalog:",
     "@tanstack/react-virtual": "^3.13.24",

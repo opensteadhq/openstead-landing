@@ -33,6 +33,13 @@ beforeEach(() => {
 })
 
 describe('buildTelemetryEventRequest', () => {
+  it('does not require a telemetry backend for standalone documentation', () => {
+    expect(buildTelemetryEventRequest(undefined as unknown as string, {
+      action: 'kb_search_submitted',
+      properties: { queryLength: 3, queryWordCount: 1, resultCount: 1, hasResults: true },
+    })).toBeNull()
+  })
+
   it('returns null without consent', () => {
     consent.value = false
     expect(

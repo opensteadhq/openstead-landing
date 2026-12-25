@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "build": "turbo run build",
+    "build": "pnpm build:marketing",
     "build:studio": "turbo run build --filter=studio",
     "build:studio:docker": "docker build . -f apps/studio/Dockerfile --target production -t supabase-studio:local --build-arg NEXT_PUBLIC_STUDIO_AUTH_MODE=supabase --no-cache",
     "build:design-system": "turbo run build --filter=design-system",
@@ -54,7 +54,10 @@
     "api:codegen:prod": "pnpm --filter=api-types run codegen:prod",
     "api:verify-types": "pnpm --filter=api-types run verify-production-types",
     "knip": "knip",
-    "authorize-vercel-deploys": "tsx scripts/authorizeVercelDeploys.ts"
+    "authorize-vercel-deploys": "tsx scripts/authorizeVercelDeploys.ts",
+    "build:marketing": "pnpm --filter www build",
+    "start:marketing": "node scripts/start-marketing.mjs",
+    "start": "pnpm start:marketing"
   },
   "devDependencies": {
     "@aws-sdk/client-secrets-manager": "^3.1041.0",

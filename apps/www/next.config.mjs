@@ -7,7 +7,7 @@ import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 
 import remotePatterns from './lib/remotePatterns.js'
-import rewrites from './lib/rewrites.js'
+import rewrites, { zoneRewrites } from './lib/rewrites.js'
 import securityHeaders from './lib/security-headers.js'
 
 const withMDX = nextMdx({
@@ -45,6 +45,7 @@ const nextConfig = {
     const kb = 'https://openstead-kb.onrender.com/kb'
     return {
       beforeFiles: [
+        ...zoneRewrites('/docs', 'http://127.0.0.1:3101/docs'),
         { source: '/kb', destination: kb },
         { source: '/kb/:path*', destination: `${kb}/:path*` },
       ],

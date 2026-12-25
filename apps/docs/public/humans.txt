@@ -1,0 +1,9 @@
+TEAM
+
+Openstead
+https://openstead.tech
+
+THANKS
+
+Documentation interface adapted from the open-source Supabase project.
+See LICENSE and THIRD-PARTY-NOTICES.md in the landing repository.
