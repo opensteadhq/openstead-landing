@@ -129,6 +129,16 @@ const Footer = (props: Props) => {
                 <IconLinkedinSolid size={22} />
               </a>
             </div>
+            <iframe
+              src="https://status.openstead.tech/embed-status/5d9f8501/dark-sm"
+              title="Openstead service status"
+              width="230"
+              height="61"
+              frameBorder="0"
+              scrolling="no"
+              style={{ border: 'none' }}
+              loading="lazy"
+            />
             <p className="max-w-xs text-sm text-foreground-lighter">
               Managed infrastructure for developers building what comes next.
             </p>
