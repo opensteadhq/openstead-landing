@@ -1,12 +1,10 @@
 import VideoWithHighlights from "components/VideoWithHighlights";
 import MainProducts from "data/MainProducts";
-import { useSendTelemetryEvent } from "lib/telemetry";
 import { topTweets } from "shared-data/tweets";
 
 import ProductModules from "../ProductModules";
 
 export default () => {
-  const sendTelemetryEvent = useSendTelemetryEvent();
 
   return {
     heroSection: {
