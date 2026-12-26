@@ -22,12 +22,12 @@ npx sv create my-app
 
 ## 5. Install the Openstead client library [#install-the-client-library]
 
-Use the `supabase-js` client library to query and update your Openstead data from a SvelteKit app.
+Use the `@openstead/client` client library to query and update your Openstead data from a SvelteKit app.
 
-Navigate to the SvelteKit app and install `supabase-js`.
+Navigate to the SvelteKit app and install `@openstead/client`.
 
 ```bash
-cd my-app && npm install @supabase/supabase-js
+cd my-app && npm install @openstead/client
 ```
 
 ## 6. Declare Openstead environment variables [#declare-environment-variables]
@@ -41,30 +41,30 @@ At the root of your project, create a `.env` file and add your Openstead connect
 </Button>
 
 ```dotenv name=.env
-PUBLIC_SUPABASE_URL=<SUBSTITUTE_SUPABASE_URL>
-PUBLIC_SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
+PUBLIC_OPENSTEAD_URL=<SUBSTITUTE_SUPABASE_URL>
+PUBLIC_OPENSTEAD_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 ```
 
 <$Partial path="api_settings.mdx" variables={{ "framework": "sveltekit", "tab": "frameworks" }} />
 
 ## 7. Create the Openstead client [#create-the-client]
 
-In your SvelteKit app, create a `src/lib` directory, create a file called `supabaseClient.js`, and add the following code to initialize the Openstead client:
+In your SvelteKit app, create a `src/lib` directory, create a file called `opensteadClient.js`, and add the following code to initialize the Openstead client:
 
 <$CodeTabs>
 
-```js name=src/lib/supabaseClient.js
-import { createClient } from '@supabase/supabase-js'
-import { PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public'
+```js name=src/lib/opensteadClient.js
+import { createClient } from '@openstead/client'
+import { PUBLIC_OPENSTEAD_PUBLISHABLE_KEY, PUBLIC_OPENSTEAD_URL } from '$env/static/public'
 
-export const supabase = createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+export const openstead = createClient(PUBLIC_OPENSTEAD_URL, PUBLIC_OPENSTEAD_PUBLISHABLE_KEY)
 ```
 
-```ts name=src/lib/supabaseClient.ts
-import { createClient } from '@supabase/supabase-js'
-import { PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public'
+```ts name=src/lib/opensteadClient.ts
+import { createClient } from '@openstead/client'
+import { PUBLIC_OPENSTEAD_PUBLISHABLE_KEY, PUBLIC_OPENSTEAD_URL } from '$env/static/public'
 
-export const supabase = createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+export const openstead = createClient(PUBLIC_OPENSTEAD_URL, PUBLIC_OPENSTEAD_PUBLISHABLE_KEY)
 ```
 
 </$CodeTabs>
@@ -78,10 +78,10 @@ In the `src/routes` directory, create a `+page.server.js` file with the followin
 <$CodeTabs>
 
 ```js name=src/routes/+page.server.js
-import { supabase } from '$lib/supabaseClient'
+import { openstead } from '$lib/opensteadClient'
 
 export async function load() {
-  const { data, error } = await supabase.from('instruments').select()
+  const { data, error } = await openstead.from('instruments').select()
 
   if (error) {
     console.error('Error loading instruments:', error.message)
@@ -96,7 +96,7 @@ export async function load() {
 ```
 
 ```ts name=src/routes/+page.server.ts
-import { supabase } from '$lib/supabaseClient'
+import { openstead } from '$lib/opensteadClient'
 
 import type { PageServerLoad } from './$types'
 
@@ -106,7 +106,7 @@ type Instrument = {
 }
 
 export const load: PageServerLoad = async () => {
-  const { data, error } = await supabase.from('instruments').select<'*', Instrument>()
+  const { data, error } = await openstead.from('instruments').select<'*', Instrument>()
 
   if (error) {
     console.error('Error loading instruments:', error.message)

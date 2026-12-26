@@ -23,10 +23,10 @@ cd my-app
 
 ## 5. Install Openstead client library and Node adapter [#install-the-client-library]
 
-Install the `supabase-js` client library and the `@astrojs/node` adapter to enable [server-side rendering](/docs/guides/auth/server-side).
+Install the `@openstead/client` client library and the `@astrojs/node` adapter to enable [server-side rendering](/docs/guides/auth/server-side).
 
 ```bash
-npm install @supabase/supabase-js @astrojs/node
+npm install @openstead/client @astrojs/node
 ```
 
 ## 6. Configure Astro for SSR [#configure-astro-for-ssr]
@@ -56,8 +56,8 @@ Create a `.env.local` file and add your Openstead connection variables. Get them
 </Button>
 
 ```dotenv name=.env.local
-PUBLIC_SUPABASE_URL=<SUBSTITUTE_SUPABASE_URL>
-PUBLIC_SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
+PUBLIC_OPENSTEAD_URL=<SUBSTITUTE_SUPABASE_URL>
+PUBLIC_OPENSTEAD_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 ```
 
 <$Partial path="api_settings.mdx" variables={{ "framework": "astro", "tab": "frameworks" }} />
@@ -66,14 +66,14 @@ PUBLIC_SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 
 Create a utility file to initialize the Openstead client:
 
-```ts name=src/lib/supabase.ts
-import { createClient } from '@supabase/supabase-js'
+```ts name=src/lib/openstead.ts
+import { createClient } from '@openstead/client'
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL
-const supabasePublishableKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY
+const opensteadUrl = import.meta.env.PUBLIC_OPENSTEAD_URL
+const opensteadPublishableKey = import.meta.env.PUBLIC_OPENSTEAD_PUBLISHABLE_KEY
 
 export function createServerClient() {
-  return createClient(supabaseUrl, supabasePublishableKey)
+  return createClient(opensteadUrl, opensteadPublishableKey)
 }
 ```
 
@@ -85,10 +85,10 @@ This page queries all rows from the `instruments` table you created earlier and 
 
 ```astro name=src/pages/instruments.astro
 ---
-import { createServerClient } from "../lib/supabase";
+import { createServerClient } from "../lib/openstead";
 
-const supabase = createServerClient();
-const { data: instruments, error } = await supabase.from("instruments").select();
+const openstead = createServerClient();
+const { data: instruments, error } = await openstead.from("instruments").select();
 ---
 
 <html>

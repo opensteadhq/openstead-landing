@@ -22,12 +22,12 @@ npx create-expo-app my-app --template blank-typescript
 
 ## 5. Install the Openstead client library [#install-the-client-library]
 
-Use the `@supabase/supabase-js` client library to query and update your Openstead data from a React Native app.
+Use the `@openstead/client` client library to query and update your Openstead data from a React Native app.
 
-Navigate to the Expo app and install `supabase-js` along with the required dependencies for session storage and URL handling.
+Navigate to the Expo app and install `@openstead/client` along with the required dependencies for session storage and URL handling.
 
 ```bash
-cd my-app && npx expo install @supabase/supabase-js react-native-url-polyfill expo-sqlite
+cd my-app && npx expo install @openstead/client react-native-url-polyfill expo-sqlite
 ```
 
 ## 6. Declare Openstead environment variables [#declare-environment-variables]
@@ -43,29 +43,29 @@ Create a `.env` file in the root of your project and add your Openstead connecti
 Expo exposes only environment variables prefixed with `EXPO_PUBLIC_` to your app code.
 
 ```dotenv name=.env
-EXPO_PUBLIC_SUPABASE_URL=<SUBSTITUTE_SUPABASE_URL>
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
+EXPO_PUBLIC_OPENSTEAD_URL=<SUBSTITUTE_SUPABASE_URL>
+EXPO_PUBLIC_OPENSTEAD_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 ```
 
 <$Partial path="api_settings.mdx" variables={{ "framework": "exporeactnative", "tab": "mobiles" }} />
 
 ## 7. Create the Openstead client [#create-the-client]
 
-Create a helper file at `lib/supabase.ts` to initialize the Openstead client using the environment variables.
+Create a helper file at `lib/openstead.ts` to initialize the Openstead client using the environment variables.
 
 The following code uses Expo's `localStorage` polyfill to store authentication sessions.
 
-```ts name=lib/supabase.ts
+```ts name=lib/openstead.ts
 import 'react-native-url-polyfill/auto'
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@openstead/client'
 
 import 'expo-sqlite/localStorage/install'
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!
-const supabasePublishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+const opensteadUrl = process.env.EXPO_PUBLIC_OPENSTEAD_URL!
+const opensteadPublishableKey = process.env.EXPO_PUBLIC_OPENSTEAD_PUBLISHABLE_KEY!
 
-export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+export const openstead = createClient(opensteadUrl, opensteadPublishableKey, {
   auth: {
     storage: localStorage,
     autoRefreshToken: true,
@@ -85,7 +85,7 @@ Use `useEffect` to fetch the data when the component mounts and display the quer
 import { useEffect, useState } from 'react'
 import { FlatList, StyleSheet, Text, View } from 'react-native'
 
-import { supabase } from './lib/supabase'
+import { openstead } from './lib/openstead'
 
 type Instrument = {
   id: number
@@ -101,7 +101,7 @@ export default function App() {
   }, [])
 
   async function getInstruments() {
-    const { data, error } = await supabase.from('instruments').select()
+    const { data, error } = await openstead.from('instruments').select()
 
     if (error) {
       setError(error.message)

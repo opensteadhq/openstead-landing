@@ -3,15 +3,15 @@ export default [
     lang: 'js',
     title: 'Create user',
     description: 'Sign up a new user in an example chat room',
-    code: `import { createClient } from '@supabase/supabase-js'
+    code: `import { createClient } from '@openstead/client'
     
 // Initialize 
-const supabaseUrl = 'https://chat-room.supabase.co'
-const supabaseKey = 'public-anon-key'
-const supabase = createClient(supabaseUrl, supabaseKey)
+const opensteadUrl = 'https://your-project-ref.ostead.click'
+const opensteadKey = 'your-publishable-key'
+const openstead = createClient(opensteadUrl, opensteadKey)
 
 // Create a new user
-const { user, error } = await supabase.auth.signUp({
+const { data: { user }, error } = await openstead.auth.signUp({
   email: 'example@email.com',
   password: 'example-password',
 })
@@ -21,17 +21,17 @@ const { user, error } = await supabase.auth.signUp({
     lang: 'js',
     title: 'Realtime subscriptions',
     description: 'Receive realtime messages in an example chat room',
-    code: `import { createClient } from '@supabase/supabase-js'
+    code: `import { createClient } from '@openstead/client'
     
 // Initialize 
-const supabaseUrl = 'https://chat-room.supabase.co'
-const supabaseKey = 'public-anon-key'
-const supabase = createClient(supabaseUrl, supabaseKey)
+const opensteadUrl = 'https://your-project-ref.ostead.click'
+const opensteadKey = 'your-publishable-key'
+const openstead = createClient(opensteadUrl, opensteadKey)
 
 // Get notified of all new chat messages
-const realtime = supabase
-  .from('messages')
-  .on('INSERT', message => {
+const realtime = openstead
+  .channel('chat-messages')
+  .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, ({ new: message }) => {
     console.log('New message!', message)
   })
   .subscribe()
@@ -41,15 +41,15 @@ const realtime = supabase
     lang: 'js',
     title: 'Create bucket',
     description: 'Creates a new Storage bucket',
-    code: `import { createClient } from '@supabase/supabase-js'
+    code: `import { createClient } from '@openstead/client'
     
 // Initialize 
-const supabaseUrl = 'https://chat-room.supabase.co'
-const supabaseKey = 'public-anon-key'
-const supabase = createClient(supabaseUrl, supabaseKey)
+const opensteadUrl = 'https://your-project-ref.ostead.click'
+const opensteadKey = 'your-publishable-key'
+const openstead = createClient(opensteadUrl, opensteadKey)
 
 // Create a new bucket
-const { data, error } = await supabase
+const { data, error } = await openstead
   .storage
   .createBucket('avatars', {
     public: false,
@@ -61,38 +61,38 @@ const { data, error } = await supabase
   {
     lang: 'js',
     title: 'Invoke Edge Function',
-    description: 'Invoke a Supabase Edge Function',
-    code: `import { createClient } from '@supabase/supabase-js'
+    description: 'Invoke a Openstead Edge Function',
+    code: `import { createClient } from '@openstead/client'
     
 // Initialize 
-const supabaseUrl = 'https://chat-room.supabase.co'
-const supabaseKey = 'public-anon-key'
-const supabase = createClient(supabaseUrl, supabaseKey)
+const opensteadUrl = 'https://your-project-ref.ostead.click'
+const opensteadKey = 'your-publishable-key'
+const openstead = createClient(opensteadUrl, opensteadKey)
 
 // Invoke a function
-const { data, error } = await supabase.functions.invoke('hello', {
+const { data, error } = await openstead.functions.invoke('hello', {
   body: { foo: 'bar' }
 })
     `,
   },
   {
     lang: 'js',
-    title: 'CRUD a record',
-    description: 'Create, Read, Update and Delete all public rooms and their messages',
-    code: `import { createClient } from '@supabase/supabase-js'
+    title: 'Work with records',
+    description: 'Create rooms, read messages, and update user records',
+    code: `import { createClient } from '@openstead/client'
     
 // Initialize 
-const supabaseUrl = 'https://chat-room.supabase.co'
-const supabaseKey = 'public-anon-key'
-const supabase = createClient(supabaseUrl, supabaseKey)
+const opensteadUrl = 'https://your-project-ref.ostead.click'
+const opensteadKey = 'your-publishable-key'
+const openstead = createClient(opensteadUrl, opensteadKey)
   
 // Create a new chat room
-const newRoom = await supabase
+const newRoom = await openstead
   .from('rooms')
-  .insert({ name: 'Supabase Fan Club', public: true })
+  .insert({ name: 'Openstead Fan Club', public: true })
     
 // Get public rooms and their messages
-const publicRooms = await supabase
+const publicRooms = await openstead
   .from('rooms')
   .select(\`
     name,
@@ -101,10 +101,10 @@ const publicRooms = await supabase
   .eq('public', true)
   
 // Update multiple users
-const updatedUsers = await supabase
+const updatedUsers = await openstead
   .from('users')
-  .eq('account_type', 'paid')
   .update({ highlight_color: 'gold' })
+  .eq('account_type', 'paid')
     `,
   },
 ]

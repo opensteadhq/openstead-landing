@@ -32,12 +32,12 @@ npx nuxi@latest init my-app --template minimal --no-gitInit --packageManager npm
 
 ## 5. Install the Openstead client library [#install-the-client-library]
 
-Use the `supabase-js` client library to query and update your Openstead data from a Nuxt app.
+Use the `@openstead/client` client library to query and update your Openstead data from a Nuxt app.
 
-Navigate to the Nuxt app and install `supabase-js`.
+Navigate to the Nuxt app and install `@openstead/client`.
 
 ```bash
-cd my-app && npm install @supabase/supabase-js
+cd my-app && npm install @openstead/client
 ```
 
 ## 6. Declare Openstead environment variables [#declare-environment-variables]
@@ -53,16 +53,16 @@ Create a `.env` file and add your Openstead connection variables. Get them from 
 <$CodeTabs>
 
 ```dotenv name=.env
-SUPABASE_URL=<SUBSTITUTE_SUPABASE_URL>
-SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
+NUXT_PUBLIC_OPENSTEAD_URL=<SUBSTITUTE_SUPABASE_URL>
+NUXT_PUBLIC_OPENSTEAD_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 ```
 
 ```ts name=nuxt.config.ts
 export default defineNuxtConfig({
   runtimeConfig: {
     public: {
-      supabaseUrl: process.env.SUPABASE_URL,
-      supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY,
+      opensteadUrl: process.env.NUXT_PUBLIC_OPENSTEAD_URL,
+      opensteadPublishableKey: process.env.NUXT_PUBLIC_OPENSTEAD_PUBLISHABLE_KEY,
     },
   },
 })
@@ -74,14 +74,14 @@ export default defineNuxtConfig({
 
 ## 7. Create the Openstead client [#create-the-client]
 
-Create a composable at `app/composables/useSupabase.ts` that builds the client from your `runtimeConfig` values. `useRuntimeConfig()` is only available inside a Nuxt context, such as a composable or a component's `setup`. The composable creates the client inside that context, instead of at the top level of a module. Nuxt auto-imports anything in `app/composables/`, so you can call `useSupabase` without importing it.
+Create a composable at `app/composables/useOpenstead.ts` that builds the client from your `runtimeConfig` values. `useRuntimeConfig()` is only available inside a Nuxt context, such as a composable or a component's `setup`. The composable creates the client inside that context, instead of at the top level of a module. Nuxt auto-imports anything in `app/composables/`, so you can call `useOpenstead` without importing it.
 
-```ts name=app/composables/useSupabase.ts
-import { createClient } from '@supabase/supabase-js'
+```ts name=app/composables/useOpenstead.ts
+import { createClient } from '@openstead/client'
 
-export function useSupabase() {
+export function useOpenstead() {
   const config = useRuntimeConfig()
-  return createClient(config.public.supabaseUrl, config.public.supabasePublishableKey)
+  return createClient(config.public.opensteadUrl, config.public.opensteadPublishableKey)
 }
 ```
 
@@ -91,12 +91,12 @@ In `app/app.vue`, replace the existing content with the following code.
 
 ```vue name=app/app.vue
 <script setup>
-const supabase = useSupabase()
+const openstead = useOpenstead()
 const instruments = ref([])
 const error = ref(null)
 
 async function getInstruments() {
-  const { data, error: fetchError } = await supabase.from('instruments').select()
+  const { data, error: fetchError } = await openstead.from('instruments').select()
 
   if (fetchError) {
     error.value = fetchError

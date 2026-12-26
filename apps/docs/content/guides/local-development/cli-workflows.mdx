@@ -1,25 +1,31 @@
 ---
 id: 'cli-workflows'
 title: 'Local development workflow'
-description: 'Set up and run your day-to-day local development workflow with the Openstead CLI.'
-subtitle: 'Set up and run your day-to-day local development workflow with the Openstead CLI.'
+description: 'Set up a compatible local development stack with the Supabase CLI.'
+subtitle: 'Set up a compatible local development stack with the Supabase CLI.'
 tocVideo: _2N6ApZ0MmI
 ---
 
-This guide walks through two common starting points for local development with the Openstead CLI, and shows how they converge into the same daily workflow. By the end, you'll have a `./supabase` directory in your repo that anyone can clone to recreate the full project, locally or on a fresh remote instance.
+This guide walks through two common starting points for local development with the Supabase CLI, and shows how they converge into the same daily workflow. By the end, you'll have a `./supabase` directory in your repo that anyone can clone to recreate the full project, locally or on a fresh remote instance.
 
 There are two starting points, both leading to the same place: database schema and migrations tracked in version control, with seed data for local development.
 
-- **[Move an existing project to local development](#move-an-existing-project-to-local-development)**: you have a project on the Openstead platform and want to bring it into a proper local development workflow.
+- **[Move an existing project to local development](#move-an-existing-project-to-local-development)**: you have a project on Supabase and want to bring it into a proper local development workflow.
 - **[Start a new project from scratch](#start-a-new-project-from-scratch)**: you're building locally and will eventually push to a remote instance.
+
+<Admonition type="note" title="Hosted Openstead projects">
+
+Use the [Openstead CLI](/docs/guides/local-development/cli/getting-started#connect-to-a-hosted-project) to sign in to Openstead and apply migrations to a hosted Openstead project. The `supabase` commands below use the upstream CLI. Its account login and hosted commands are for Supabase projects.
+
+</Admonition>
 
 ## Before you begin
 
-You need the Openstead CLI installed and a Docker-compatible runtime running. If you haven't set these up yet, see [Install and run the CLI](/docs/guides/local-development/cli/getting-started) for installation across macOS, Windows, and Linux, and for the details of what `supabase start` brings up and how to access each service.
+You need the Supabase CLI installed and a Docker-compatible runtime running. If you haven't set these up yet, see [Install and run the CLI](/docs/guides/local-development/cli/getting-started) for installation across macOS, Windows, and Linux, and for the details of what `supabase start` brings up and how to access each service.
 
 This guide assumes one running local project. If you work on several apps or git worktrees at once and need a local project for each, see [Running multiple local projects](/docs/guides/local-development/running-multiple-local-projects).
 
-Keep in mind that **the local stack is for development only**. It is not hardened for production use and must never be exposed to external traffic. It has no TLS, no rate limiting, and default credentials. Use it to develop and test, then deploy to the [Openstead Platform](https://supabase.com) or a proper self-hosted setup for anything beyond that.
+Keep in mind that **the local stack is for development only**. It is not hardened for production use and must never be exposed to external traffic. It has no TLS, no rate limiting, and default credentials. Use it to develop and test, then deploy to the [Openstead Platform](https://app.openstead.tech) or a proper self-hosted setup for anything beyond that.
 
 <Admonition type="note" title="`supabase` vs. `npx supabase`">
 
@@ -68,7 +74,7 @@ This guide describes `pg-delta` behavior and calls out where `migra` behaves dif
 
 ## Move an existing project to local development
 
-You've built a project on the Openstead platform, with tables created via the Dashboard, SQL editor, or client libraries. Now you want a local dev setup with everything in version control.
+You've built a project on Supabase, with tables created via the Dashboard, SQL editor, or client libraries. Now you want a local dev setup with everything in version control.
 
 ### Step 1: Initialize
 
@@ -94,7 +100,7 @@ Opens a browser to generate an access token. The token is stored locally and use
 supabase link --project-ref <project-id>
 ```
 
-Find your project ID in the Openstead Dashboard URL: `https://app.openstead.tech/project/<project-id>`.
+Copy your project reference from the Supabase dashboard.
 
 This tells the CLI which project `--remote` refers to for `db pull`, `db push`, and other commands that reach your hosted project. You'll be prompted for the database password, which is the password set when you created the project.
 
@@ -118,7 +124,7 @@ When connecting with `--remote=<postgres-url>` for `db pull` or `db diff`, prefe
 
 <Admonition type="caution" title="Review the generated migration">
 
-The generated file can include statements you didn't expect. The engine excludes Openstead platform-managed schemas, roles, and a small set of platform extensions, but extensions you enable yourself (`pg_net`, `pg_cron`, `pgcrypto`, and others) are diffed like any other object. A `DROP EXTENSION "pg_net";` appears when your local configuration or migrations enable the extension and the remote project doesn't have it. These statements apply silently on `db reset` and change your local schema, so read the file before committing it. See [Cleaning up generated migrations](#cleaning-up-generated-migrations) for what to look for.
+The generated file can include statements you didn't expect. The engine excludes platform-managed schemas, roles, and a small set of platform extensions, but extensions you enable yourself (`pg_net`, `pg_cron`, `pgcrypto`, and others) are diffed like any other object. A `DROP EXTENSION "pg_net";` appears when your local configuration or migrations enable the extension and the remote project doesn't have it. These statements apply silently on `db reset` and change your local schema, so read the file before committing it. See [Cleaning up generated migrations](#cleaning-up-generated-migrations) for what to look for.
 
 </Admonition>
 
@@ -431,8 +437,8 @@ For multi-environment setups with CI/CD (feature branches, staging, production),
 | `supabase migration new <name>`           | Creates an empty migration file                                                                                 |
 | `supabase migration list --remote`        | Compares local migrations against remote migration history                                                      |
 | `supabase gen types --lang typescript`    | Generates TypeScript types from your database schema                                                            |
-| `supabase link --project-ref`             | Connects local project to a remote Openstead project                                                             |
-| `supabase login`                          | Authenticates with the Openstead platform                                                                        |
+| `supabase link --project-ref`             | Connects local project to a remote Supabase project                                                               |
+| `supabase login`                          | Authenticates with Supabase                                                                        |
 
 For the full command reference and every flag, see the [CLI reference](/docs/reference/cli).
 
@@ -521,4 +527,4 @@ If problems persist, `supabase stop --no-backup` for a clean restart (this remov
 
 **`supabase start` fails because a port is already allocated**
 
-Another local Openstead project is using the default ports. Stop it with `supabase stop` from its directory. To run both projects at the same time, turn on the experimental `supabase stack` commands and remove the fixed ports from each project's config file. See [Running multiple local projects](/docs/guides/local-development/running-multiple-local-projects).
+Another local project is using the default ports. Stop it with `supabase stop` from its directory. To run both projects at the same time, turn on the experimental `supabase stack` commands and remove the fixed ports from each project's config file. See [Running multiple local projects](/docs/guides/local-development/running-multiple-local-projects).

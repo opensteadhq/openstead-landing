@@ -4,7 +4,7 @@ subtitle: Learn how to develop locally and use the Openstead CLI
 tocVideo: _2N6ApZ0MmI
 ---
 
-To develop your applications using the locally running Openstead stack, you'll need to install the [Openstead CLI](#cli) and a container runtime.
+Use the [Openstead CLI](#cli) to sign in and apply migrations to hosted Openstead projects. For local development, use the Supabase CLI and a container runtime to start a compatible stack.
 
 <Admonition type="note">
 
@@ -27,7 +27,7 @@ Pick an install method and use the same tab in every step below. **Homebrew** gi
 
 </Admonition>
 
-1.  Install the Openstead CLI:
+1.  Install the Supabase CLI:
 
     <Tabs scrollable size="small" type="underlined" defaultActiveId="npm" queryGroup="package-manager"><TabPanel id="npm" label="npm">
 
@@ -152,14 +152,6 @@ With the default ports, `supabase start` runs one local project per machine. To 
 
 ## CLI
 
-The Openstead CLI is a tool that enables developers to run Openstead services locally and manage hosted projects directly from the terminal. It provides a suite of commands for various tasks, including:
+The Openstead CLI signs in through the Openstead Dashboard. It links your application directory to a hosted project, creates and lists SQL migrations, and previews or applies pending migrations.
 
-- Setting up and managing local development environments
-- [Generating TypeScript types](/docs/guides/api/rest/generating-types) for your database schema
-- Handling [database migrations](/docs/guides/local-development/database-migrations) and [declarative database schemas](/docs/guides/local-development/declarative-database-schemas)
-- Managing environment variables and secrets
-- Deploying your project to the Openstead platform
-
-With the CLI, you can streamline your development workflow, automate repetitive tasks, and maintain consistency across different environments. It's an essential tool for both local development and CI/CD pipelines.
-
-See the [CLI Getting Started guide](/docs/guides/local-development/cli/getting-started) for more information.
+See [Openstead CLI setup](/docs/guides/local-development/cli/getting-started) for the build and sign-in steps.

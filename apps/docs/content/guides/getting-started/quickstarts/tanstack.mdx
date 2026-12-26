@@ -22,10 +22,10 @@ npx @tanstack/cli@latest create my-app
 
 ## 5. Install the Openstead client libraries [#install-the-client-library]
 
-Navigate to the TanStack Start app and install `supabase-js` and `@supabase/ssr`, the helper package that manages cookie-based sessions for [server-side rendering](/docs/guides/auth/server-side).
+Navigate to the TanStack Start app and install `@openstead/client` and `@openstead/ssr`, the helper package that manages cookie-based sessions for [server-side rendering](/docs/guides/auth/server-side).
 
 ```bash
-cd my-app && npm install @supabase/supabase-js @supabase/ssr
+cd my-app && npm install @openstead/client @openstead/ssr
 ```
 
 ## 6. Declare Openstead environment variables [#declare-environment-variables]
@@ -39,38 +39,38 @@ In the root of your project, create a `.env.local` file and add your Openstead c
 </Button>
 
 ```dotenv name=.env.local
-VITE_SUPABASE_URL=<SUBSTITUTE_SUPABASE_URL>
-VITE_SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
+VITE_OPENSTEAD_URL=<SUBSTITUTE_SUPABASE_URL>
+VITE_OPENSTEAD_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 ```
 
 <$Partial path="api_settings.mdx" variables={{ "framework": "tanstack", "tab": "frameworks" }} />
 
 ## 7. Create the Openstead clients [#create-the-client]
 
-TanStack Start needs two Openstead clients: a browser client for components that run in the browser, and a server client for loaders and server functions. Create a `src/lib/supabase` directory with a file for each client.
+TanStack Start needs two Openstead clients: a browser client for components that run in the browser, and a server client for loaders and server functions. Create a `src/lib/openstead` directory with a file for each client.
 
 Both clients read the same two variables, through the API available in each environment. The browser client uses `import.meta.env`, which Vite replaces at build time. The server client uses `process.env`, which the server runtime populates from your `.env.local` file.
 
-```ts name=src/lib/supabase/client.ts
+```ts name=src/lib/openstead/client.ts
 /// <reference types="vite/client" />
-import { createBrowserClient } from '@supabase/ssr'
+import { createBrowserClient } from '@openstead/ssr'
 
 export function createClient() {
   return createBrowserClient(
-    import.meta.env.VITE_SUPABASE_URL!,
-    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY!
+    import.meta.env.VITE_OPENSTEAD_URL!,
+    import.meta.env.VITE_OPENSTEAD_PUBLISHABLE_KEY!
   )
 }
 ```
 
-```ts name=src/lib/supabase/server.ts
-import { createServerClient } from '@supabase/ssr'
+```ts name=src/lib/openstead/server.ts
+import { createServerClient } from '@openstead/ssr'
 import { getCookies, setCookie, setResponseHeader } from '@tanstack/react-start/server'
 
 export function createClient() {
   return createServerClient(
-    process.env.VITE_SUPABASE_URL!,
-    process.env.VITE_SUPABASE_PUBLISHABLE_KEY!,
+    process.env.VITE_OPENSTEAD_URL!,
+    process.env.VITE_OPENSTEAD_PUBLISHABLE_KEY!,
     {
       cookies: {
         getAll() {
@@ -95,14 +95,14 @@ export function createClient() {
 
 Create a server function that queries the `instruments` table through the server client. TanStack Start's import protection blocks direct server imports in route files, so wrap the Openstead call in `createServerFn`.
 
-```ts name=src/lib/supabase/fetch-instruments-server-fn.ts
+```ts name=src/lib/openstead/fetch-instruments-server-fn.ts
 import { createServerFn } from '@tanstack/react-start'
 
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from '@/lib/openstead/server'
 
 export const fetchInstruments = createServerFn({ method: 'GET' }).handler(async () => {
-  const supabase = createClient()
-  const { data: instruments, error } = await supabase.from('instruments').select()
+  const openstead = createClient()
+  const { data: instruments, error } = await openstead.from('instruments').select()
 
   if (error) {
     console.error(error)
@@ -118,7 +118,7 @@ In `src/routes/index.tsx`, replace the contents with the following code to call 
 ```tsx name=src/routes/index.tsx
 import { createFileRoute } from '@tanstack/react-router'
 
-import { fetchInstruments } from '@/lib/supabase/fetch-instruments-server-fn'
+import { fetchInstruments } from '@/lib/openstead/fetch-instruments-server-fn'
 
 export const Route = createFileRoute('/')({
   loader: async () => fetchInstruments(),

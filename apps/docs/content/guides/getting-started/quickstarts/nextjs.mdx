@@ -10,10 +10,12 @@ breadcrumb: 'Framework Quickstarts'
 
 ## 3. Create a Next.js app [#create-an-app]
 
-Use the `create-next-app` command and the `with-supabase` template to create a Next.js app preconfigured with [Cookie-based Auth](/docs/guides/auth/server-side/creating-a-client?queryGroups=package-manager&package-manager=npm&queryGroups=framework&framework=nextjs&queryGroups=environment&environment=server), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/).
+Create a Next.js App Router project and add the Openstead packages.
 
 ```bash
-npx create-next-app@latest my-app -e with-supabase
+npx create-next-app@latest my-app --typescript --app
+cd my-app
+npm install @openstead/client @openstead/ssr
 ```
 
 ## 4. Set up AI tooling (optional) [#set-up-ai-tooling]
@@ -22,7 +24,7 @@ npx create-next-app@latest my-app -e with-supabase
 
 ## 5. Declare Openstead environment variables [#declare-environment-variables]
 
-Rename `.env.example` to `.env.local` and add your Openstead connection variables. Get them from the following helper, or from the project [**Connect** panel](/dashboard/project/_?showConnect=true&framework=nextjs&connectTab=frameworks).
+Create `.env.local` and add your Openstead connection variables. Get them from the following helper, or from the project [**Connect** panel](/dashboard/project/_?showConnect=true&framework=nextjs&connectTab=frameworks).
 
 <Button variant="primary" asChild>
   <a href="/dashboard/project/_?showConnect=true&connectTab=frameworks&framework=nextjs">
@@ -31,43 +33,17 @@ Rename `.env.example` to `.env.local` and add your Openstead connection variable
 </Button>
 
 ```dotenv name=.env.local
-NEXT_PUBLIC_SUPABASE_URL=<SUBSTITUTE_SUPABASE_URL>
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
+NEXT_PUBLIC_OPENSTEAD_URL=<SUBSTITUTE_SUPABASE_URL>
+NEXT_PUBLIC_OPENSTEAD_PUBLISHABLE_KEY=<SUBSTITUTE_SUPABASE_PUBLISHABLE_KEY>
 ```
 
 <$Partial path="api_settings.mdx" variables={{ "framework": "nextjs", "tab": "frameworks" }} />
 
-## 6. Allow public access to the instruments page [#allow-public-access-to-the-instruments-page]
+## 6. Set up the request-scoped client [#allow-public-access-to-the-instruments-page]
 
-The `with-supabase` template redirects unauthenticated visitors to the sign-in page for most routes. The `instruments` table is publicly readable, so update `lib/supabase/proxy.ts` to skip that redirect for `/instruments`.
-
-Find this `if` statement:
-
-```ts name=lib/supabase/proxy.ts
-  if (
-    request.nextUrl.pathname !== "/" &&
-    !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth")
-  ) {
-```
-
-Add a condition for `/instruments`:
-
-```ts name=lib/supabase/proxy.ts
-  if (
-    request.nextUrl.pathname !== "/" &&
-    !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth") &&
-    request.nextUrl.pathname !== "/instruments" &&
-    !request.nextUrl.pathname.startsWith("/instruments/")
-  ) {
-```
+In **Connect → Framework → Next.js → App Router**, copy the browser client, server client, and proxy files into your app. The proxy refreshes project user cookies when a session exists.
 
 ## 7. Query data from the app [#query-data]
-
-The `with-supabase` template already installs `@supabase/supabase-js` and `@supabase/ssr` and creates the clients for you, in `lib/supabase/client.ts` for the browser and `lib/supabase/server.ts` for Server Components. The following code imports the server client from there.
 
 Create a file at `app/instruments/page.tsx` and add the following code.
 
@@ -76,12 +52,13 @@ This page selects all the rows from the `instruments` table you created earlier 
 <$CodeTabs>
 
 ```ts name=app/instruments/page.tsx
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "../../utils/openstead/server";
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 
 async function InstrumentsData() {
-  const supabase = await createClient();
-  const { data: instruments, error } = await supabase.from("instruments").select();
+  const openstead = createClient(await cookies());
+  const { data: instruments, error } = await openstead.from("instruments").select();
 
   if (error) {
     return <p>Error loading instruments: {error.message}</p>;

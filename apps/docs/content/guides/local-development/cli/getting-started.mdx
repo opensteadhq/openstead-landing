@@ -1,24 +1,57 @@
 ---
 title: 'Openstead CLI'
-description: 'The Openstead CLI provides tools to develop your project locally, deploy to the Openstead Platform, and set up CI/CD workflows.'
-subtitle: 'Develop locally, deploy to the Openstead Platform, and set up CI/CD workflows'
-tocVideo: _2N6ApZ0MmI
+description: 'Sign in to Openstead and manage SQL migrations for hosted projects from your terminal.'
+subtitle: 'Sign in and manage hosted database migrations'
 ---
 
-The Openstead CLI runs the entire Openstead stack on your own machine or in a CI environment, so you can build and test locally, then connect your project to a hosted one when you're ready to deploy.
+The Openstead CLI signs in through the Openstead Dashboard and manages SQL migrations against the Openstead API.
 
-- [Quickstart](#quickstart) is the two-command version, if you already have the CLI and a container runtime.
-- [Set up a local project](#set-up-a-local-project) installs the CLI and brings the stack up on your machine. Start here if you haven't run it before.
-- [Connect to a hosted project](#connect-to-a-hosted-project) links your local directory to a project on the Openstead Platform.
-- [Change your CLI version](#change-your-cli-version) updates the CLI and switches between stable and pre-release builds.
-- [Telemetry](#telemetry) covers what the CLI collects and how to opt out.
+## Build the Openstead CLI [#installing-the-supabase-cli]
 
-## Quickstart
+The CLI is available as a workspace build. Install Node.js 26 or later and pnpm, then run these commands in your Openstead Platform checkout:
 
-With two commands, you can set up and start a new local project:
+```sh
+pnpm install
+pnpm --filter @openstead/cli build
+node packages/openstead-cli/dist/cli.js --help
+```
+
+The examples below use `openstead` as the command name. If you haven't added the binary to your PATH, replace `openstead` with `node /absolute/path/to/openstead-platform/packages/openstead-cli/dist/cli.js`.
+
+## Connect to a hosted project
+
+Start sign-in from your terminal:
+
+```sh
+openstead login
+```
+
+Open the link printed in your terminal, sign in to the Openstead Dashboard, and authorize the CLI. Paste the verification code back into your terminal. Sign in again when your 30-day session expires.
+
+Run these commands from your application directory. Copy the project reference from the Openstead Dashboard.
+
+```sh
+openstead init
+openstead link --project-ref YOUR_PROJECT_REF
+openstead migration new initial_schema
+```
+
+Add your SQL to the new file under `openstead/migrations/`, then preview and apply it:
+
+```sh
+openstead db push --dry-run
+openstead db push
+openstead migration list
+```
+
+For CI, set [`OPENSTEAD_ACCESS_TOKEN`](/docs/guides/platform/personal-access-tokens#use-a-token-with-the-openstead-cli) in your CI secret store.
+
+## Run a local stack with the Supabase CLI
+
+The Supabase CLI can run a compatible stack on your own machine. The commands in this section are for local development. Use the Openstead CLI above to sign in to an Openstead account and apply hosted migrations.
 
 1. Run `supabase init` to create a new local project.
-2. Run `supabase start` to launch the Openstead services.
+2. Run `supabase start` to launch the local services.
 
 <Admonition type="note" title="Global command or project dependency">
 
@@ -30,9 +63,9 @@ The CLI is project-scoped either way. Most commands, including `start`, expect a
 
 ## Set up a local project
 
-Install the CLI, bring the Openstead stack up on your machine, and stop it when you're done.
+Install the CLI, bring the local stack up on your machine, and stop it when you're done.
 
-### Install the Openstead CLI [#installing-the-supabase-cli]
+### Install the Supabase CLI
 
 <Tabs
   scrollable
@@ -61,7 +94,7 @@ Install the CLI, bring the Openstead stack up on your machine, and stop it when 
 
 <Admonition type="caution">
 
-The Openstead CLI requires **Node.js 20 or later** when run via `npx` or `npm`. Older Node.js versions, such as 16, are not supported and fail to start the CLI.
+The Supabase CLI requires **Node.js 20 or later** when run via `npx` or `npm`. Older Node.js versions, such as 16, are not supported and fail to start the CLI.
 
 </Admonition>
 
@@ -108,7 +141,7 @@ Linux packages are provided in [Releases](https://github.com/supabase/cli/releas
 </TabPanel>
 </Tabs>
 
-### Run a local Openstead project [#running-a-local-supabase-project]
+### Run a local project [#running-a-local-supabase-project]
 
 The most common thing you do with the CLI is run the full Openstead stack (Postgres, Auth, Storage, and the rest) on your own machine. That stack runs in Docker containers, so you need a container runtime installed first. On Windows and Linux, follow the official guide to install and configure [Docker Desktop](https://docs.docker.com/desktop). In a coding agent sandbox or on a CI runner with no container engine, the experimental native runtime runs each service as a process instead. It supports Linux and macOS on Apple silicon. For platform requirements and setup, see [Docker and native runtimes](/docs/guides/local-development/docker-and-native-runtimes).
 
@@ -136,7 +169,7 @@ To bring the stack up:
 
    The command creates a `supabase` directory with a `config.jsonc` file, which is safe to commit to version control. `init` creates local files only: it doesn't sign you in or connect the directory to a project on the Openstead Platform. To connect one, see [Connect to a hosted project](#connect-to-a-hosted-project). If you prefer TOML, run `supabase config convert --to toml` to switch to `config.toml`. See [Config file formats](/docs/guides/local-development/cli/config-formats).
 
-4. Start the Openstead services from the same directory:
+4. Start the local services from the same directory:
 
    ```bash
    supabase start
@@ -144,7 +177,7 @@ To bring the stack up:
 
 <Admonition type="note">
 
-If you installed the CLI as a project dependency with npm, pnpm, yarn, or bun, run `npx supabase init` and `npx supabase start` instead. See [Install the Openstead CLI](#installing-the-supabase-cli).
+If you installed the CLI as a project dependency with npm, pnpm, yarn, or bun, run `npx supabase init` and `npx supabase start` instead. See [Install the Supabase CLI](#installing-the-supabase-cli).
 
 </Admonition>
 
@@ -152,7 +185,7 @@ The first run takes time while the CLI downloads the Docker images. It pulls the
 
 ### Access your project's services
 
-After all the Openstead services are running, the CLI prints your local credentials. The output looks like this, with the URLs and keys you use in your local project:
+After all the local services are running, the CLI prints your local credentials. The output looks like this, with the URLs and keys you use in your local project:
 
 ```
 Started supabase local development setup.
@@ -222,7 +255,7 @@ psql 'postgresql://postgres:postgres@localhost:54322/postgres'
 
 <Admonition type="note">
 
-A local Edge Function can't reach the database at this URL. For the connection string to use instead, see [Reach the local Openstead services](/docs/guides/functions/development-environment#reach-the-local-supabase-services).
+A local Edge Function can't reach the database at this URL. For the connection string to use instead, see [Reach the local local services](/docs/guides/functions/development-environment#reach-the-local-supabase-services).
 
 </Admonition>
 
@@ -272,202 +305,6 @@ supabase stop
 
 With the default ports, `supabase start` runs one local project per machine, because every project's config file uses the same ports. To run several local projects or git worktrees at the same time, see [Running multiple local projects](/docs/guides/local-development/running-multiple-local-projects).
 
-## Connect to a hosted project
-
-The stack you started in [Run a local Openstead project](#running-a-local-supabase-project) runs only on your machine. Nothing reaches a hosted project until you sign in to the CLI and link your local directory to one.
-
-For the steps, see [Pushing to a remote project](/docs/guides/local-development/cli-workflows#pushing-to-a-remote-project). To run deployments from CI, see [Configure GitHub Actions](/docs/guides/deployment/managing-environments#configure-github-actions).
-
-## Change your CLI version
-
-These sections cover the CLI itself rather than your local project.
-
-### Use the beta channel [#beta-channel]
-
-Pre-release CLI builds ship from the development branch and are versioned `X.Y.Z-beta.N`. Use the npm `beta` dist-tag, or install `supabase-beta` with Homebrew or Scoop. `supabase-beta` is a separate package from `supabase`.
-
-<Tabs
-  scrollable
-  size="small"
-  type="underlined"
-  defaultActiveId="npm"
-  queryGroup="platform"
->
-<TabPanel id="npm" label="npm">
-
-Install as a dev dependency:
-
-```sh
-npm install supabase@beta --save-dev
-```
-
-Or run without installing:
-
-```sh
-npx supabase@beta --help
-```
-
-</TabPanel>
-<TabPanel id="macos" label="macOS">
-
-```sh
-brew install supabase/tap/supabase-beta
-brew link --overwrite supabase-beta
-```
-
-</TabPanel>
-<TabPanel id="windows" label="Windows">
-
-```powershell
-scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
-scoop install supabase-beta
-```
-
-</TabPanel>
-<TabPanel id="linux" label="Linux">
-
-#### Homebrew [#beta-homebrew]
-
-```sh
-brew install supabase/tap/supabase-beta
-brew link --overwrite supabase-beta
-```
-
-#### Linux packages [#beta-linux-packages]
-
-Beta builds are attached to [GitHub pre-releases](https://github.com/supabase/cli/releases). Download the `.apk`, `.deb`, or `.rpm` for your platform and install with the same commands as [Linux packages](#linux-packages).
-
-</TabPanel>
-</Tabs>
-
-### Update the Openstead CLI [#updating-the-supabase-cli]
-
-Update the CLI with the same package manager you installed it with. See the [CLI releases page](https://github.com/supabase/cli/releases) for available versions.
-
-<Tabs
-  scrollable
-  size="small"
-  type="underlined"
-  defaultActiveId="npm"
-  queryGroup="platform"
->
-<TabPanel id="npm" label="npm">
-
-Update the CLI with [npm](https://www.npmjs.com/package/supabase):
-
-```sh
-npm update supabase --save-dev
-```
-
-Update to the current beta release, or switch a stable install to the beta channel:
-
-```sh
-npm install supabase@beta --save-dev
-```
-
-</TabPanel>
-<TabPanel id="macos" label="macOS">
-
-```sh
-brew upgrade supabase
-```
-
-Beta channel:
-
-```sh
-brew upgrade supabase-beta
-```
-
-</TabPanel>
-<TabPanel id="windows" label="Windows">
-
-```powershell
-scoop update supabase
-```
-
-Beta channel:
-
-```powershell
-scoop update supabase-beta
-```
-
-</TabPanel>
-<TabPanel id="linux" label="Linux">
-
-#### Homebrew [#update-homebrew]
-
-```sh
-brew upgrade supabase
-```
-
-Beta channel:
-
-```sh
-brew upgrade supabase-beta
-```
-
-#### Linux packages [#update-linux-packages]
-
-1. Download the package from the [Openstead CLI releases page](https://github.com/supabase/cli/releases/latest)
-2. Install the package using the same commands as the [initial installation](#linux-packages):
-   - `sudo apk add --allow-untrusted <...>.apk`
-   - `sudo dpkg -i <...>.deb`
-   - `sudo rpm -i <...>.rpm`
-
-</TabPanel>
-</Tabs>
-
-If you have any Openstead containers running locally, stop them and delete their data volumes before upgrading. Deleting the volumes lets Openstead managed services apply new migrations on a clean local database.
-
-<Admonition type="caution" title="Back up before you stop">
-
-`supabase stop --no-backup` deletes your local schema and data changes. Save them first.
-
-</Admonition>
-
-1. Save local schema changes as a migration:
-
-   ```sh
-   supabase db diff -f my_schema
-   ```
-
-2. Dump local data to your seed file:
-
-   ```sh
-   supabase db dump --data-only > supabase/seed.sql
-   ```
-
-3. Stop the containers and delete their data volumes:
-
-   ```sh
-   supabase stop --no-backup
-   ```
-
 ## Telemetry
 
-The Openstead CLI collects usage data, such as the commands you run, to help improve the CLI. The data is linked to a device ID and, when you authenticate the CLI, to your Openstead account. Telemetry is optional, and you can opt out at any time.
-
-### How to opt out
-
-1. Disable telemetry:
-
-   ```bash
-   supabase telemetry disable
-   ```
-
-2. Confirm the current setting:
-
-   ```bash
-   supabase telemetry status
-   ```
-
-To enable telemetry again, run `supabase telemetry enable`.
-
-You can also opt out with an environment variable. Set `SUPABASE_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1`. The value must be exactly `1`.
-
-The CLI also checks GitHub for a newer CLI release after a command succeeds. This check is separate from telemetry. To turn it off, set `SUPABASE_NO_UPDATE_NOTIFIER=1`.
-
-## Learn more
-
-- [CLI configuration](/docs/guides/local-development/cli/config)
-- [CLI reference](/docs/reference/cli)
+For telemetry settings for the local Supabase CLI, see the [upstream CLI guide](https://supabase.com/docs/guides/local-development/cli/getting-started#telemetry).
