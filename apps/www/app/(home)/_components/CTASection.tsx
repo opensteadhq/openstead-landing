@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Button } from 'ui'
 import { useStudioSession } from '@/lib/studio-session'
+import { getDashboardCtaHref } from '@/lib/dashboard-links'
 
 
 export function CTASection() {
@@ -18,7 +19,7 @@ export function CTASection() {
         <div className="flex items-center gap-2">
           <Button variant="primary" asChild size="medium">
             <a
-              href={authenticated ? 'https://app.openstead.tech/organizations' : 'https://app.openstead.tech/sign-up'}
+              href={getDashboardCtaHref(authenticated)}
             >
               {authenticated ? 'Open Dashboard' : 'Start your project'}
             </a>

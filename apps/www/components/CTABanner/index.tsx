@@ -1,7 +1,7 @@
 'use client'
 
 import { useSendTelemetryEvent } from '~/lib/telemetry'
-import { useIsLoggedIn } from 'common'
+import { useStudioSession } from '@/lib/studio-session'
 import Link from 'next/link'
 import { Button, cn } from 'ui'
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const CTABanner = ({ darkerBg, className }: Props) => {
-  const isLoggedIn = useIsLoggedIn()
+  const { authenticated: isLoggedIn } = useStudioSession()
   const sendTelemetryEvent = useSendTelemetryEvent()
   return (
     <div

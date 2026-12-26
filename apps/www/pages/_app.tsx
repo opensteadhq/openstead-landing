@@ -36,6 +36,7 @@ import {
 import { WwwPagesFrameworkProvider } from '@/components/WwwPagesFrameworkProvider'
 import { getPagesCanonicalHref, normalizePagesPath } from '@/lib/canonical'
 import { API_URL, APP_NAME, DEFAULT_META_DESCRIPTION } from '@/lib/constants'
+import { StudioSessionProvider } from '@/lib/studio-session'
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter()
@@ -116,7 +117,9 @@ export default function App({ Component, pageProps }: AppProps) {
                   <TooltipProvider delayDuration={0}>
                     <CommandProvider app="www" onTelemetry={onTelemetry}>
                       <Toaster />
-                      <Component {...pageProps} />
+                      <StudioSessionProvider>
+                        <Component {...pageProps} />
+                      </StudioSessionProvider>
                       <WwwCommandMenu />
                       <PageTelemetry
                         API_URL={API_URL}

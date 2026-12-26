@@ -29,7 +29,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
   const menu = getMenu()
   const sendTelemetryEvent = useSendTelemetryEvent()
   const studioSession = useStudioSession()
-  const isLoggedIn = studioSession.authenticated === true
+  const isLoggedIn = studioSession.authenticated
 
   const isGAWeekSection = pathname?.startsWith('/ga-week')
   const isStateOfStartupsPage = pathname?.startsWith('/state-of-startups')
@@ -106,7 +106,26 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
               </div>
               <div className="flex items-center gap-2 opacity-0 animate-fade-in scale-100! delay-300">
                 <GitHubButton />
-                {isLoggedIn ? (
+                {isLoggedIn === null ? (
+                  <div className="hidden items-center gap-2 lg:flex">
+                    <Button asChild>
+                      <a href="https://app.openstead.tech/">Dashboard</a>
+                    </Button>
+                    <Button variant="primary" asChild>
+                      <a
+                        href={DASHBOARD_SIGN_UP_URL}
+                        onClick={() =>
+                          sendTelemetryEvent({
+                            action: 'start_project_button_clicked',
+                            properties: { buttonLocation: 'Header Nav' },
+                          })
+                        }
+                      >
+                        Start your project
+                      </a>
+                    </Button>
+                  </div>
+                ) : isLoggedIn ? (
                   <div className="hidden items-center gap-2 lg:flex">
                     <Button asChild>
                       <a href="https://app.openstead.tech/organizations">Dashboard</a>

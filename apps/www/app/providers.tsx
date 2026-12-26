@@ -4,6 +4,7 @@ import { ThemeProvider } from 'common'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import { TooltipProvider } from 'ui'
 import { Toaster } from './toaster'
+import { StudioSessionProvider } from '@/lib/studio-session'
 
 function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -11,7 +12,7 @@ function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider>
         <TooltipProvider delayDuration={0}>
           <Toaster />
-          {children}
+          <StudioSessionProvider>{children}</StudioSessionProvider>
         </TooltipProvider>
       </ThemeProvider>
     </NuqsAdapter>

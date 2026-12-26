@@ -1,7 +1,7 @@
 'use client'
 
 import { useSendTelemetryEvent } from '~/lib/telemetry'
-import { useIsLoggedIn } from 'common'
+import { useStudioSession } from '@/lib/studio-session'
 import Link from 'next/link'
 import type { ComponentProps } from 'react'
 import { Button } from 'ui'
@@ -25,7 +25,7 @@ export function StartYourProjectButton({
   variant,
   className,
 }: StartYourProjectButtonProps) {
-  const isLoggedIn = useIsLoggedIn()
+  const { authenticated: isLoggedIn } = useStudioSession()
   const sendTelemetryEvent = useSendTelemetryEvent()
 
   return (

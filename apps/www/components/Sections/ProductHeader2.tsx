@@ -1,7 +1,7 @@
 'use client'
 
 import type { CTA } from '~/types/common'
-import { useIsLoggedIn } from 'common'
+import { useStudioSession } from '@/lib/studio-session'
 import Link from 'next/link'
 import React, { Children, type ReactNode } from 'react'
 import { Button, cn } from 'ui'
@@ -28,7 +28,7 @@ interface Props {
 }
 
 const ProductHeader = ({ footerPosition = 'left', ...props }: Props) => {
-  const isLoggedIn = useIsLoggedIn()
+  const { authenticated: isLoggedIn } = useStudioSession()
 
   return (
     <div

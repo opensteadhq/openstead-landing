@@ -1,14 +1,14 @@
 'use client'
 
 import { useSendTelemetryEvent } from '~/lib/telemetry'
-import { useIsLoggedIn } from 'common'
+import { useStudioSession } from '@/lib/studio-session'
 import Link from 'next/link'
 import { Button } from 'ui'
 
 import { getDashboardCtaHref } from '@/lib/dashboard-links'
 
 export function CTASection() {
-  const isLoggedIn = useIsLoggedIn()
+  const { authenticated: isLoggedIn } = useStudioSession()
   const sendTelemetryEvent = useSendTelemetryEvent()
 
   return (

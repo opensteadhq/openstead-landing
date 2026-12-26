@@ -1,5 +1,5 @@
 import { useSendTelemetryEvent } from '~/lib/telemetry'
-import { useIsLoggedIn } from 'common'
+import { useStudioSession } from '@/lib/studio-session'
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from 'ui'
@@ -20,7 +20,7 @@ interface Types {
 }
 
 const ProductHeader = (props: Types) => {
-  const isLoggedIn = useIsLoggedIn()
+  const { authenticated: isLoggedIn } = useStudioSession()
   const sendTelemetryEvent = useSendTelemetryEvent()
   return (
     <div className="section-container relative pt-16 pb-0 lg:pt-28">

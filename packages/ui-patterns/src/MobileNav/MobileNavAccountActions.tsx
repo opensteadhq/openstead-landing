@@ -6,7 +6,7 @@ import {
 import { buttonVariants, cn } from 'ui'
 
 export interface MobileNavAccountActionsProps {
-  isLoggedIn: boolean
+  isLoggedIn: boolean | null
   dashboardHref?: string
   onSignInClick?: () => void
   onSignUpClick?: () => void
@@ -24,7 +24,20 @@ export const MobileNavAccountActions = ({
   className,
 }: MobileNavAccountActionsProps) => (
   <div className={cn('flex items-stretch gap-4', className)}>
-    {isLoggedIn ? (
+    {isLoggedIn === null ? (
+      <>
+        <a href="https://app.openstead.tech/" className={accountLinkClassName('default')}>
+          Dashboard
+        </a>
+        <a
+          href={DASHBOARD_SIGN_UP_URL}
+          className={accountLinkClassName('primary')}
+          onClick={onSignUpClick}
+        >
+          Start your project
+        </a>
+      </>
+    ) : isLoggedIn ? (
       <a href={dashboardHref} className={accountLinkClassName('default')}>
         Dashboard
       </a>
