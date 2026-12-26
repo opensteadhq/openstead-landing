@@ -12606,7 +12606,7 @@ packages:
 
   '@instatus/otel@file:vendor/instatus-otel-0.2.0.tgz':
     resolution:
-      "integrity": "sha512-Vwn0BbwRMW07lyBZ2iI5EaPBBSDWXjxI9ELcD5ltDpimw3zrzDbNXUD8oVljpo7+eh5xfsT4Yk6Cg4uD3C1C8Q=="
+      "integrity": "sha512-4AhxwS5MRGc0LinWfXZmMyJoiZkS2ZQ1xk6IBFjfakl6NFxydpkp/O0c1VDNMT3llPls8Jkb3RhHiueiG81VwQ=="
       "tarball": "file:vendor/instatus-otel-0.2.0.tgz"
     version: "0.2.0"
     peerDependencies:

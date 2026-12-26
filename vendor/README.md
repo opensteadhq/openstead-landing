@@ -2,7 +2,7 @@
 
 `instatus-otel-0.2.0.tgz` is built from [Instatus upstream commit 1b043a1](https://github.com/instatushq/otel/commit/1b043a132f13db67f2107316a04882e12e6e9514) using the upstream JavaScript package's `npm ci`, `npm run build` and `npm pack --ignore-scripts`. The published 0.1.0 package does not include the documented framework RUM adapters. The upstream MIT license is included in the package. Switch to the registry release once 0.2.0 is published.
 
-Relative imports in generated TypeScript declarations were normalized to include .js extensions for NodeNext resolution. The executable SDK code is unchanged.
+Relative imports in generated TypeScript declarations were normalized to include .js extensions for NodeNext resolution. The bundled Next.js adapter uses explicit `.js` extensions for its Next.js imports so Node can resolve both modules when Next.js externalizes the package during prerendering.
 
 ## Deployment
 
