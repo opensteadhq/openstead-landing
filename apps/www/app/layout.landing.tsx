@@ -3,7 +3,7 @@ import 'config/code-hike.css'
 import '../styles/globals.css'
 import '../pages/launch-week/launchWeek.css'
 
-import { inter, manrope, sourceCodePro } from '~/lib/fonts'
+import { sourceCodePro } from '~/lib/fonts'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 
@@ -48,11 +48,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${manrope.variable} ${inter.variable} ${sourceCodePro.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={sourceCodePro.variable}>
       <body>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-4HWHQX27MP" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">

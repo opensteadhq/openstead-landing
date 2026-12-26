@@ -3,7 +3,7 @@ import 'config/code-hike.css'
 import '../styles/globals.css'
 import './launch-week/launchWeek.css'
 
-import { inter, manrope, sourceCodePro } from '~/lib/fonts'
+import { sourceCodePro } from '~/lib/fonts'
 import {
   AuthProvider,
   FeatureFlagProvider,
@@ -104,7 +104,7 @@ export default function App({ Component, pageProps }: AppProps) {
         }}
       />
 
-      <div className={`${manrope.variable} ${inter.variable} ${sourceCodePro.variable} font-sans`}>
+      <div className={`${sourceCodePro.variable} font-sans`}>
         <WwwPagesFrameworkProvider>
           <AuthProvider>
             {/* [TODO] I think we need to deconflict with the providers in layout.tsx? */}

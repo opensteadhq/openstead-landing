@@ -1,4 +1,5 @@
 @import 'config/tailwind.config.css';
+@import 'config/aileron.css';
 @import 'config/inline-code.css';
 @import 'ui-patterns/CodeBlock/code-block.css';
 @import 'ui-patterns/Notch/notch.css';
@@ -15,9 +16,6 @@
 @source './../../../packages/marketing/src/**/*.{tsx,ts,js}';
 
 @theme inline {
-  --font-sans:
-    var(--font-inter), Inter, Helvetica Neue, Helvetica, ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-manrope, var(--font-sans));
   --font-mono: var(--font-source-code-pro), 'Source Code Pro', ui-monospace, Menlo, monospace;
 
   --color-pane-dark: hsl(var(--colors-gray-dark-300));
@@ -120,25 +118,7 @@
   mask-composite: intersect;
 }
 
-/**
- * Legal documents must paint the exact characters that are in their source text.
- *
- * Manrope is `--font-heading`, which the base layer below applies to h1-h6. Its
- * GSUB `liga` feature -- the *standard* ligature feature, which every browser
- * enables by default -- maps the glyph sequence `parenleft c parenright` to a
- * composite glyph built from `copyright`. So an MDX heading written as
- * `#### (c) Security.` is a literal ASCII `(c)` in the DOM but paints as a
- * copyright sign: the substitution happens at glyph-shaping time, not in the
- * text. The same feature also folds `--`, `->`, `<-`, `(>)` and `<3`.
- *
- * Body copy is unaffected because it uses Inter (`--font-sans`), whose Google
- * Fonts latin subset carries no such ligature -- hence headings break while
- * paragraphs on the same page render `(c)` and `6.1(a)(iv)` correctly.
- *
- * Disabling common ligatures keeps legal prose character-exact. Scoped to the
- * legal document container rather than `.prose`, which is shared with the blog
- * and marketing pages where these ligatures are wanted.
- */
+/* Preserve literal sequences such as (c) and -- in legal documents. */
 @utility legal-prose {
   font-variant-ligatures: no-common-ligatures;
 }
@@ -178,7 +158,6 @@
   --delay-1200: 1200ms;
   --delay-1500: 1500ms;
 
-  /* font sizing and weights optimized for Inter */
   --text-base: 0.9375rem;
   --text-lg: 1rem;
   --text-xl: 1.125rem;

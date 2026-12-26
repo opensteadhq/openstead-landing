@@ -1,1 +1,1 @@
-export { inter, manrope, sourceCodePro } from '~/fonts'
+export { sourceCodePro } from '~/fonts'

@@ -15,7 +15,6 @@ import type { Metadata, Viewport } from 'next'
 import { SkipToContent } from 'ui-patterns/SkipToContent'
 
 import { PageviewMetric } from '@/features/telemetry/PageviewMetric.client'
-import { inter, manrope } from '@/fonts'
 
 const { metadataApplicationName, metadataTitle } = getCustomContent([
   'metadata:application_name',
@@ -58,12 +57,7 @@ const viewport: Viewport = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${inter.variable}`}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SIGNED_IN_HINT_SCRIPT }} />
       </head>
