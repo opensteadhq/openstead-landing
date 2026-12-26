@@ -16,7 +16,7 @@ import { isCrossZoneHref } from '@/lib/cross-zone'
 import { useSendTelemetryEvent } from '@/lib/telemetry'
 
 interface MobileMenuProps {
-  isLoggedIn: boolean | null
+  isLoggedIn: boolean
   open: boolean
   menu: Menu
   toggleRef: RefObject<HTMLElement | null>
@@ -52,13 +52,13 @@ export const MobileMenu = ({ open, menu, toggleRef, onLinkClick, className, isLo
       toggleRef={toggleRef}
       onClick={handleDrawerClick}
       className={className}
-      footer={isLoggedIn === null ? null :
+      footer={(
         <MobileNavAccountActions
           isLoggedIn={isLoggedIn}
           onSignInClick={handleSignInClick}
           onSignUpClick={handleSignUpClick}
         />
-      }
+      )}
     >
       <nav aria-label="Menu" className="flex flex-col gap-6">
         <MobileNavTabs

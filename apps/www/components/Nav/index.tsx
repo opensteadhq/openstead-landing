@@ -113,26 +113,11 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                     </Button>
                     <AccountMenu email={studioSession.email} />
                   </div>
-                ) : studioSession.authenticated === false ? (
+                ) : (
                   <>
-                      {isStateOfStartupsPage ? (
-                        <FloatingPlate rounded="md" className="hidden lg:inline-flex">
-                          <Button asChild>
-                            <a
-                              href={DASHBOARD_SIGN_IN_URL}
-                              onClick={() =>
-                                sendTelemetryEvent({
-                                  action: 'sign_in_button_clicked',
-                                  properties: { buttonLocation: 'Header Nav' },
-                                })
-                              }
-                            >
-                              Sign in
-                            </a>
-                          </Button>
-                        </FloatingPlate>
-                      ) : (
-                        <Button className="hidden lg:inline-flex" asChild>
+                    {isStateOfStartupsPage ? (
+                      <FloatingPlate rounded="md" className="hidden lg:inline-flex">
+                        <Button asChild>
                           <a
                             href={DASHBOARD_SIGN_IN_URL}
                             onClick={() =>
@@ -145,23 +130,37 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                             Sign in
                           </a>
                         </Button>
-                      )}
-                      <Button variant="primary" className="hidden lg:inline-flex" asChild>
+                      </FloatingPlate>
+                    ) : (
+                      <Button className="hidden lg:inline-flex" asChild>
                         <a
-                          href={DASHBOARD_SIGN_UP_URL}
+                          href={DASHBOARD_SIGN_IN_URL}
                           onClick={() =>
                             sendTelemetryEvent({
-                              action: 'start_project_button_clicked',
+                              action: 'sign_in_button_clicked',
                               properties: { buttonLocation: 'Header Nav' },
                             })
                           }
                         >
-                          Start your project
+                          Sign in
                         </a>
                       </Button>
+                    )}
+                    <Button variant="primary" className="hidden lg:inline-flex" asChild>
+                      <a
+                        href={DASHBOARD_SIGN_UP_URL}
+                        onClick={() =>
+                          sendTelemetryEvent({
+                            action: 'start_project_button_clicked',
+                            properties: { buttonLocation: 'Header Nav' },
+                          })
+                        }
+                      >
+                        Start your project
+                      </a>
+                    </Button>
                   </>
-                ) : null}
-
+                )}
               </div>
             </div>
             <TopNavMenuToggle
@@ -181,7 +180,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
         toggleRef={menuButtonRef}
         onLinkClick={handleMenuClose}
         className="lg:hidden"
-        isLoggedIn={studioSession.authenticated}
+        isLoggedIn={isLoggedIn}
       />
     </>
   )
