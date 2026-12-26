@@ -59,7 +59,7 @@ write(
 )
 write(
   'pnpm-lock.yaml',
-  "lockfileVersion: '9.0'\nimporters:\n  .: {}\n  apps/www: {}\n  packages/common: {}\n"
+  "lockfileVersion: '9.0'\nimporters:\n  .: {}\n  apps/www: {}\n  apps/docs: {}\n  packages/common: {}\n"
 )
 json('turbo.json', {
   tasks: { build: { dependsOn: ['^build'] } },
@@ -89,6 +89,11 @@ json('apps/www/turbo.json', {
     'content:build': passThrough(turboConfig.tasks['content:build'], 'FIXTURE_SKILLS'),
   },
 })
+json('apps/docs/package.json', {
+  name: 'docs',
+  private: true,
+  scripts: { build: 'node -e "process.exit(0)"' },
+})
 json('packages/common/package.json', { name: 'common', private: true })
 write('packages/common/index.js', 'export const version = 1\n')
 write('apps/studio/components/ui/TwoOptionToggle.tsx', 'export const version = 1\n')
@@ -99,7 +104,7 @@ const generateContent =
 event('www:content');
 if (process.env.FIXTURE_FAIL_PREPARE) process.exit(1);
 const content = process.env.FIXTURE_CONTENT || 'content-v1';
-for (const file of ['.generated/staticContent/_index.json', 'public/rss.xml', 'public/changelog-rss.xml', 'public/changelog.md', 'public/changelog/entry.md']) write(file, content);
+for (const file of ['.generated/staticContent/_index.json', 'public/changelog-rss.xml', 'public/changelog.md', 'public/changelog/entry.md']) write(file, content);
 `
 write(
   'apps/www/scripts/generateStaticContent.mjs',
@@ -140,7 +145,6 @@ write('public/customers-rss.xml', content);
 )
 const deploymentArtifacts = [
   'apps/www/.next/static/chunk.js',
-  'apps/www/public/rss.xml',
   'apps/www/public/customers-rss.xml',
   'apps/www/public/sitemap.xml',
   'apps/www/public/sitemap_www.xml',

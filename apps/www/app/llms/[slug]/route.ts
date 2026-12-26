@@ -1,3 +1,4 @@
+import { fetchDocsMarkdown } from '@/lib/docs-markdown'
 import { generatePricingContent } from '@/lib/llms'
 
 export const dynamic = 'force-dynamic'
@@ -18,7 +19,7 @@ function textResponse(content: string) {
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
 
-  if (!slug.endsWith('.txt')) {
+  if (!/^[a-z0-9][a-z0-9-]*\.txt$/.test(slug)) {
     return new Response('Not Found', { status: 404 })
   }
 
@@ -26,15 +27,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     return textResponse(generatePricingContent())
   }
 
-  const docsUrl = process.env.NEXT_PUBLIC_DOCS_URL
-  if (docsUrl) {
-    const filename = slug.replace(/\.txt$/, '.md')
-    const response = await fetch(`${docsUrl}/markdown/reference/${filename}`)
-    if (response.ok) {
-      const content = await response.text()
-      return textResponse(content)
-    }
-  }
+  const filename = slug.replace(/\.txt$/, '.md')
+  const response = await fetchDocsMarkdown(`reference/${filename}`)
+  if (response) return textResponse(await response.text())
 
   return new Response('Not Found', { status: 404 })
 }

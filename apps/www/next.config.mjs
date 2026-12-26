@@ -53,6 +53,12 @@ const nextConfig = {
   productionBrowserSourceMaps: process.env.INSTATUS_SOURCEMAPS === '1',
   env: { NEXT_PUBLIC_COMMIT_SHA: getBuildRelease() },
   basePath: '',
+  async redirects() {
+    return [
+      { source: '/feed.xml', destination: '/rss.xml', permanent: true },
+      { source: '/blog/rss.xml', destination: '/rss.xml', permanent: true },
+    ]
+  },
   async rewrites() {
     const kb = 'https://openstead-kb.onrender.com/kb'
     return {

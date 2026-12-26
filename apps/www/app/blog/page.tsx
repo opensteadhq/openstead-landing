@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     ...canonicalAlternates('/blog'),
     types: {
       'application/rss+xml': [
-        { url: 'https://openstead.tech/rss.xml', title: 'RSS feed for the Openstead blog' },
+        { url: 'https://openstead.tech/rss.xml', title: 'Openstead Updates' },
       ],
     },
   },

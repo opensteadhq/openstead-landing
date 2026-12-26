@@ -275,40 +275,8 @@ await fs.writeFile(
 
 console.log(`✅ Generated static content with ${latestBlogPosts.length} latest blog posts`)
 
-// Generate RSS from the same MDX source as /blog. Explicit publisher metadata
-// prevents inherited Supabase posts from appearing in Openstead's feed.
-try {
-  const items = (await getAllBlogPosts())
-    .filter((post) =>
-      typeof post.publisher === 'string' && post.publisher.toLowerCase() === 'openstead' &&
-      post.draft !== true &&
-      Number.isFinite(new Date(post.date).getTime()) &&
-      new Date(post.date).getTime() <= Date.now()
-    )
-    .map((post) => ({
-      title: post.title,
-      description: post.description,
-      url: `https://openstead.tech${post.url}`,
-      publishedAt: post.date,
-    }))
-  const xmlEncode = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Openstead Updates</title>
-    <link>https://openstead.tech</link>
-    <description>News and product updates from Openstead Inc.</description>
-    <language>en</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="https://openstead.tech/rss.xml" rel="self" type="application/rss+xml"/>
-    ${items.map((item) => `<item><guid>${xmlEncode(item.url)}</guid><title>${xmlEncode(item.title)}</title><link>${xmlEncode(item.url)}</link><description>${xmlEncode(item.description)}</description><pubDate>${new Date(item.publishedAt).toUTCString()}</pubDate></item>`).join('')}
-  </channel>
-</rss>`
-  await fs.writeFile(path.join(__dirname, '../public/rss.xml'), rss, 'utf8')
-  console.log(`✅ Generated Openstead RSS feed with ${items.length} entries`)
-} catch (error) {
-  console.warn('Error generating Openstead RSS feed:', error)
-}
+// Remove generated feeds left behind by older deployments using a build cache.
+await fs.rm(path.join(__dirname, '../public/rss.xml'), { force: true })
 
 // Changelog RSS + changelog.md are sourced from openstead-tech/changelog.
 async function generateChangelogContent() {

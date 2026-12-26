@@ -1,24 +1,21 @@
 import { fetchDocsMarkdown } from '@/lib/docs-markdown'
-import { generatePricingContent } from '@/lib/llms'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const docsContent = await fetchDocsMarkdown('full.md')
+  const docs = await fetchDocsMarkdown('full.md')
+  if (!docs?.body) {
+    return new Response('Openstead documentation is temporarily unavailable.\n', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+    })
+  }
 
-  const content = [
-    '# Supabase',
-    '',
-    '## Pricing',
-    '',
-    generatePricingContent(),
-    ...(docsContent ? ['', '---', '', '## Documentation', '', docsContent] : []),
-  ].join('\n')
-
-  return new Response(content, {
+  return new Response(docs.body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'X-Content-Type-Options': 'nosniff',
     },
   })
 }

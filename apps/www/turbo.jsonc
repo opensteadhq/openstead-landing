@@ -56,7 +56,6 @@
           "globs": [
             ".generated/**",
             "app/api-v2/md/content.generated.ts",
-            "public/rss.xml",
             "public/changelog-rss.xml",
             "public/changelog-rss/**",
             "public/changelog.md",

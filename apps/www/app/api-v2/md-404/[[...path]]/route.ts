@@ -11,13 +11,13 @@ function buildMarkdown404Body(requestPath: string): string {
   const safePath = requestPath.replace(/[^\x20-\x7E]/g, '').replaceAll('`', '')
   return `# 404 Not Found
 
-\`${safePath}\` does not exist on supabase.com.
+\`${safePath}\` does not exist on openstead.tech.
 
 Explore instead:
 
-- [Documentation](https://supabase.com/docs)
-- [Sitemap](https://supabase.com/sitemap.xml)
-- [llms.txt](https://supabase.com/llms.txt)
+- [Documentation](https://openstead.tech/docs)
+- [Sitemap](https://openstead.tech/sitemap.xml)
+- [llms.txt](https://openstead.tech/llms.txt)
 `
 }
 
