@@ -23,10 +23,10 @@ cd MyApp
 
 ## 5. Install the Openstead client library [#install-the-client-library]
 
-Add the [`Supabase`](https://www.nuget.org/packages/Openstead) package from NuGet to the project.
+Add the [`Openstead.Client`](https://www.nuget.org/packages/Openstead.Client) package from NuGet to the project.
 
 ```bash
-dotnet add package Supabase
+dotnet add package Openstead.Client
 ```
 
 ## 6. Create the Openstead client [#create-the-client]
@@ -57,7 +57,7 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        builder.Services.AddSingleton(new Supabase.Client(
+        builder.Services.AddSingleton(Openstead.OpensteadClient.Create(
             "YOUR_SUPABASE_URL",
             "YOUR_SUPABASE_PUBLISHABLE_KEY"));
         builder.Services.AddTransient<MainPage>();

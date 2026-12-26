@@ -18,15 +18,15 @@ Select the **Xcode > New Project > iOS > App** menu item.
 
 ## 5. Install the Openstead client library [#install-the-client-library]
 
-Add the [supabase-swift](https://github.com/supabase/supabase-swift) package to your app using the Swift Package Manager.
+Add the [Openstead Swift SDK](https://github.com/opensteadhq/openstead-swift) package to your app using the Swift Package Manager.
 
-In Xcode, navigate to **File > Add Package Dependencies...** and enter the repository URL `https://github.com/supabase/supabase-swift` in the search bar. For detailed instructions, see Apple's [tutorial on adding package dependencies](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app).
+In Xcode, navigate to **File > Add Package Dependencies...** and enter the repository URL `https://github.com/opensteadhq/openstead-swift.git` in the search bar. For detailed instructions, see Apple's [tutorial on adding package dependencies](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app).
 
-Add the `Supabase` package product as a dependency of your app target.
+Add version `0.1.0` or later and the `Openstead` product as a dependency of your app target.
 
 ## 6. Create the Openstead client [#create-the-client]
 
-Create a `Supabase.swift` file and initialize a Openstead client using your project URL and publishable key. Get them from the following helper, or from the project [**Connect** panel](/dashboard/project/_?showConnect=true&framework=swift&connectTab=mobiles):
+Create a `Openstead.swift` file and initialize a Openstead client using your project URL and publishable key. Get them from the following helper, or from the project [**Connect** panel](/dashboard/project/_?showConnect=true&framework=swift&connectTab=mobiles):
 
 <Button variant="primary" asChild>
   <a href="/dashboard/project/_?showConnect=true&connectTab=mobiles&framework=swift">
@@ -34,13 +34,13 @@ Create a `Supabase.swift` file and initialize a Openstead client using your proj
   </a>
 </Button>
 
-```swift name=Supabase.swift
+```swift name=Openstead.swift
 import Foundation
-import Supabase
+import Openstead
 
-let supabase = SupabaseClient(
-  supabaseURL: URL(string: "YOUR_SUPABASE_URL")!,
-  supabaseKey: "YOUR_SUPABASE_PUBLISHABLE_KEY"
+let openstead = try! createOpensteadClient(
+  url: URL(string: "YOUR_OPENSTEAD_URL")!,
+  publishableKey: "YOUR_OPENSTEAD_PUBLISHABLE_KEY"
 )
 ```
 
@@ -69,7 +69,7 @@ Replace the default `ContentView` with the following code.
 
 ```swift name=ContentView.swift
 import SwiftUI
-import Supabase
+import Openstead
 
 struct ContentView: View {
 
@@ -90,7 +90,7 @@ struct ContentView: View {
     }
     .task {
       do {
-        instruments = try await supabase.from("instruments").select().execute().value
+        instruments = try await openstead.from("instruments").select().execute().value
       } catch {
         errorMessage = error.localizedDescription
       }
@@ -116,6 +116,6 @@ To implement authentication features such as magic links or OAuth, set up deep l
 Build on this app with the following resources:
 
 - Learn how to build a complete user management app with authentication in the [Swift tutorial](/docs/guides/getting-started/tutorials/with-swift)
-- Explore the [supabase-swift](https://github.com/supabase/supabase-swift) library on GitHub
+- Explore the [Openstead Swift SDK](https://github.com/opensteadhq/openstead-swift) library on GitHub
 - [Insert more data](/docs/guides/database/import-data) into your database
 - Upload and serve static files using [Storage](/docs/guides/storage)
