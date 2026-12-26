@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { supabase } from '~/lib/supabase'
 import { isFeatureEnabled } from 'common/enabled-features'
 import { type NextRequest } from 'next/server'
@@ -17,7 +17,7 @@ export async function _handleFtsSearchRequest(request: NextRequest) {
 
   if (error) {
     console.error('Error running docs full-text search:', error)
-    Sentry.captureException(new Error(error.message), {
+    Instatus.captureException(new Error(error.message), {
       tags: { route: 'search-fts' },
       extra: { query, searchFunction, error },
     })

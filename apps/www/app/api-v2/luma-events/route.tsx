@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { DEFAULT_META_DESCRIPTION } from '~/lib/constants'
 import { fetchLumaCalendar } from '~/lib/events'
 import { NextRequest, NextResponse } from 'next/server'
@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
       filters: { after, before },
     })
   } catch (error) {
-    Sentry.captureException(error)
+    Instatus.captureException(error)
     console.error('Error fetching events from Luma:', error)
     return NextResponse.json(
       {

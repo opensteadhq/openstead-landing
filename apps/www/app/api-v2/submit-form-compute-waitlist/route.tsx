@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { parseProjectRef } from '~/lib/compute-project-ref'
 
 const corsHeaders = {
@@ -173,7 +173,7 @@ export async function POST(req: Request) {
       // Read as text: HubSpot doesn't always return JSON on errors, and a parse
       // failure here would mask the real status behind the catch-all 500 below.
       const errorBody = await response.text()
-      Sentry.captureException(new Error(`HubSpot form submission failed: ${errorBody}`))
+      Instatus.captureException(new Error(`HubSpot form submission failed: ${errorBody}`))
       return new Response(JSON.stringify({ message: 'Submission failed. Please try again.' }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: response.status,
@@ -185,7 +185,7 @@ export async function POST(req: Request) {
       status: 200,
     })
   } catch (error: any) {
-    Sentry.captureException(error)
+    Instatus.captureException(error)
     return new Response(JSON.stringify({ message: 'Submission failed. Please try again.' }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 500,

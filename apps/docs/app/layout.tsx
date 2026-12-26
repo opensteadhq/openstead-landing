@@ -1,3 +1,4 @@
+import { InstatusRealUsers } from '@/lib/InstatusRealUsers'
 import 'ui-patterns/ShimmeringLoader/index.css'
 import '../styles/globals.css'
 import '../styles/prism-okaidia.css'
@@ -81,6 +82,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
             <TopNavSkeleton>{children}</TopNavSkeleton>
           </PageCrumbsProvider>
         </GlobalProviders>
+        <InstatusRealUsers />
       </body>
     </html>
   )

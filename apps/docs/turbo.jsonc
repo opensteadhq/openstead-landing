@@ -215,6 +215,8 @@
         "redirects:generate",
       ],
       "env": [
+        "INSTATUS_SOURCEMAPS",
+        "RENDER_GIT_COMMIT",
         "ANALYZE",
         "NEXT_PUBLIC_DOCS_AI_ENABLED",
         "NEXT_PUBLIC_SUPABASE_URL",
@@ -263,7 +265,6 @@
         "OPENAI_API_KEY",
         "SUPABASE_SECRET_KEY",
       ],
-      "passThroughEnv": ["SENTRY_AUTH_TOKEN"],
       // Gitignored files written by the uncached fetch tasks, hashed after they run so new
       // remote content invalidates the build.
       "inputs": [

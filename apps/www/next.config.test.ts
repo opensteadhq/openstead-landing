@@ -2,10 +2,6 @@ import type { NextConfig } from 'next'
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
-vi.mock('@sentry/nextjs', () => ({
-  withSentryConfig: (configFn: any) => (typeof configFn === 'function' ? configFn() : configFn),
-}))
-
 describe('next.config.mjs', () => {
   it('serves bundled documentation independently of a dashboard deployment', async () => {
     const { default: config } = (await import('./next.config.mjs')) as { default: NextConfig }

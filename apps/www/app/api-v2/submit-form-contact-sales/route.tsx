@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 
 const portalId = process.env.HUBSPOT_PORTAL_ID || '150004485'
 const formId = process.env.HUBSPOT_SALES_FORM_GUID || 'ab3e9e13-bc6a-4abe-93b0-f5e4f5f0a257'
@@ -58,12 +58,12 @@ export async function POST(req: Request) {
     )
 
     if (!response.ok) {
-      Sentry.captureMessage(`HubSpot sales form submission failed: ${response.status}`)
+      Instatus.captureMessage(`HubSpot sales form submission failed: ${response.status}`)
       return reply('We could not send your request. Please try again.', 502)
     }
     return reply('Submission received', 200)
   } catch (error) {
-    Sentry.captureException(error)
+    Instatus.captureException(error)
     return reply('We could not send your request. Please try again.', 502)
   }
 }

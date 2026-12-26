@@ -1,6 +1,6 @@
 import { readdir } from 'node:fs/promises'
 import { extname, join, relative, sep } from 'node:path'
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { extractMessageFromAnyError, FileNotFoundError } from '~/app/api/utils'
 import { pluckPromise } from '~/features/helpers.fn'
 import { cache_fullProcess_withDevCacheBust, existsFile } from '~/features/helpers.fs'
@@ -112,7 +112,7 @@ const getGuidesMarkdownInternal = async (slug: string[]) => {
         fullPath,
         extractMessageFromAnyError(error)
       )
-      Sentry.captureException(error)
+      Instatus.captureException(error)
     }
     notFound()
   }

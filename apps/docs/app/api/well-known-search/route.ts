@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { NextRequest } from 'next/server'
 
 import { BASE_PATH } from '~/lib/constants'
@@ -92,7 +92,7 @@ export async function GET(request: NextRequest) {
     return new Response(formatSearchResults(rows), { headers: markdownHeaders })
   } catch (error) {
     console.error('Error handling docs well-known search request:', error)
-    Sentry.captureException(error, { tags: { route: 'well-known-search' } })
+    Instatus.captureException(error, { tags: { route: 'well-known-search' } })
     return Response.json(
       { error: 'There was an error processing your request' },
       { status: 500, headers: corsHeaders }

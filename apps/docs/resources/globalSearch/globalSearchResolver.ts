@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import {
   GraphQLError,
   GraphQLInt,
@@ -38,7 +38,7 @@ async function resolveSearch(
     (error) => {
       console.error(`Error resolving ${GRAPHQL_FIELD_SEARCH_GLOBAL}:`, error)
       if (!error.isUserError()) {
-        Sentry.captureException(error)
+        Instatus.captureException(error)
       }
       return new GraphQLError(error.isPrivate() ? 'Internal Server Error' : error.message)
     }

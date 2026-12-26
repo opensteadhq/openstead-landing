@@ -26,6 +26,7 @@
     "@codesandbox/sandpack-react": "^2.20.0",
     "@hcaptcha/react-hcaptcha": "^1.12.0",
     "@heroicons/react": "^1.0.6",
+    "@instatus/otel": "file:../../vendor/instatus-otel-0.2.0.tgz",
     "@mdx-js/mdx": "^3.0.1",
     "@mdx-js/react": "^3.0.0",
     "@next/bundle-analyzer": "16.3.6",
@@ -35,7 +36,8 @@
     "@octokit/graphql": "^8.0.0",
     "@octokit/plugin-paginate-graphql": "^4.0.0",
     "@octokit/rest": "^21.0.0",
-    "@sentry/nextjs": "catalog:",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/instrumentation-undici": "0.37.0",
     "@supabase/ssr": "catalog:",
     "@supabase/supabase-js": "catalog:",
     "@typescript/native": "catalog:",
@@ -118,6 +120,7 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "@types/three": "^0.169.0",
     "api-types": "workspace:*",
+    "docs": "workspace:*",
     "maybe-turbo": "workspace:*",
     "oxfmt": "catalog:",
     "postcss": "catalog:",
@@ -131,8 +134,7 @@
     "uuid": "^14.0.0",
     "vite": "catalog:",
     "vitest": "catalog:",
-    "zod": "catalog:",
-    "docs": "workspace:*"
+    "zod": "catalog:"
   },
   "license": "MIT"
 }

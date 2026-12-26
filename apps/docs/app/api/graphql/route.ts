@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import {
   getOperationAST,
   graphql,
@@ -264,18 +264,18 @@ async function handleRequest(request: Request): Promise<NextResponse> {
     const result = await handleGraphQLRequest(request)
     // Do not let Vercel close the process until Sentry has flushed
     // https://github.com/getsentry/sentry-javascript/issues/9626
-    await Sentry.flush(2000)
+    await Instatus.flush(2000)
     return result
   } catch (error: unknown) {
     console.error(error)
 
     if (error instanceof ApiError) {
       if (!error.isUserError()) {
-        Sentry.captureException(error)
+        Instatus.captureException(error)
       }
       // Do not let Vercel close the process until Sentry has flushed
       // https://github.com/getsentry/sentry-javascript/issues/9626
-      await Sentry.flush(2000)
+      await Instatus.flush(2000)
 
       return NextResponse.json(
         {
@@ -286,10 +286,10 @@ async function handleRequest(request: Request): Promise<NextResponse> {
         }
       )
     } else {
-      Sentry.captureException(error)
+      Instatus.captureException(error)
       // Do not let Vercel close the process until Sentry has flushed
       // https://github.com/getsentry/sentry-javascript/issues/9626
-      await Sentry.flush(2000)
+      await Instatus.flush(2000)
 
       return NextResponse.json(
         {

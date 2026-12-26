@@ -1,26 +1,19 @@
-import * as Sentry from '@sentry/nextjs'
+import { init } from '@instatus/otel/browser'
 import { hasConsented } from 'common/consent-state'
-import { IS_PLATFORM } from 'common/constants/environment'
 import {
   BROWSER_NOISE_IGNORE_ERRORS,
   BROWSER_TRANSLATION_DOM_ERRORS,
-  filterSentryEvent,
 } from 'common/sentry'
 
-Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  debug: false,
-  integrations: (defaultIntegrations) => [
-    ...defaultIntegrations,
-    Sentry.thirdPartyErrorFilterIntegration({
-      filterKeys: ['supabase-www'],
-      behaviour: 'apply-tag-if-exclusively-contains-third-party-frames',
-    }),
-  ],
+import { release, serviceName } from './lib/instatus'
+
+init({
+  dsn: 'https://b85350ea81b9e8191cdbe427d75b5e2054e6@api.dashboard.instatus.com/sentry/1',
+  serviceName,
+  release,
+  environment: process.env.NODE_ENV,
   ignoreErrors: [...BROWSER_NOISE_IGNORE_ERRORS, ...BROWSER_TRANSLATION_DOM_ERRORS],
   beforeSend(event) {
-    return filterSentryEvent(event, { isPlatform: IS_PLATFORM, hasConsent: hasConsented() })
+    return hasConsented() ? event : null
   },
 })
-
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart

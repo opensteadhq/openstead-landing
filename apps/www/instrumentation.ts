@@ -1,15 +1,39 @@
-import * as Sentry from '@sentry/nextjs'
+import type { Instrumentation } from 'next'
+
+import { serviceName } from './lib/instatus'
 
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs') {
-    await import('./sentry.server.config')
+    if (process.env.INSTATUS_API_KEY) {
+      const { captureMessage, init } = await import('@instatus/otel/node')
+      const { UndiciInstrumentation } = await import('@opentelemetry/instrumentation-undici')
+      init({
+        apiKey: process.env.INSTATUS_API_KEY,
+        siteId: 'cmy03mhoc02ur13q6aikbl6ip',
+        serviceName,
+        release: process.env.NEXT_PUBLIC_COMMIT_SHA,
+        environment: process.env.NODE_ENV,
+        tracesSampleRate: 0.25,
+        instrumentations: [
+          new UndiciInstrumentation({
+            ignoreRequestHook(request) {
+              return String(request.origin) === 'https://otel.instatus.com'
+            },
+          }),
+        ],
+      })
+      const { observeRuntime } = await import('./lib/instatus-runtime')
+      observeRuntime(serviceName)
+      captureMessage(`${serviceName} telemetry initialized`, 'info')
+    }
     const { registerFormCrmResolver } = await import('./lib/registerFormCrm')
     registerFormCrmResolver()
   }
-
-  if (process.env.NEXT_RUNTIME === 'edge') {
-    await import('./sentry.edge.config')
-  }
 }
 
-export const onRequestError = Sentry.captureRequestError
+export const onRequestError: Instrumentation.onRequestError = async (error) => {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    const { captureException } = await import('@instatus/otel/node')
+    captureException(error)
+  }
+}

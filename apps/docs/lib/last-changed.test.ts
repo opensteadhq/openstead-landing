@@ -10,7 +10,7 @@ const { range, abortSignal, captureException } = vi.hoisted(() => {
 })
 
 vi.mock('server-only', () => ({}))
-vi.mock('@sentry/nextjs', () => ({ captureException }))
+vi.mock('@instatus/otel/browser', () => ({ captureException }))
 vi.mock('~/lib/supabaseAdmin', () => ({
   supabaseAdmin: () => ({
     from: () => ({

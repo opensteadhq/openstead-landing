@@ -1,5 +1,5 @@
 import { localDocsSearch } from './local-search'
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { createSupabaseClient, SEARCH_FUNCTION } from '~/scripts/search_v2/supabase'
 import { type NextRequest } from 'next/server'
 
@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
 
     if (error) {
       console.error('Error running docs search v2:', error)
-      Sentry.captureException(new Error(error.message), {
+      Instatus.captureException(new Error(error.message), {
         tags: { route: 'search_v2' },
         extra: { query, limit, error },
       })
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
     return Response.json(results, { headers: corsHeaders })
   } catch (error) {
     console.error('Error handling docs search v2 request:', error)
-    Sentry.captureException(error, { tags: { route: 'search_v2' } })
+    Instatus.captureException(error, { tags: { route: 'search_v2' } })
     return Response.json(
       { error: 'There was an error processing your request' },
       { status: 500, headers: corsHeaders }

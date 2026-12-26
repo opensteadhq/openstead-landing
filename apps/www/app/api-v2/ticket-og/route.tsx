@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { createClient } from '@supabase/supabase-js'
 import { ImageResponse } from '@vercel/og'
 import useTicketBg from 'components/LaunchWeek/15/hooks/use-ticket-bg'
@@ -498,8 +498,8 @@ export async function GET(req: Request) {
 
     return await fetch(`${STORAGE_URL}/og/${ticketType}/${username}.png?t=${NEW_TIMESTAMP}`)
   } catch (error: any) {
-    Sentry.captureException(error)
-    await Sentry.flush(2000)
+    Instatus.captureException(error)
+    await Instatus.flush(2000)
 
     return new Response(JSON.stringify({ error: error.message }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

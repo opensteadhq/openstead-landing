@@ -55,7 +55,7 @@
     "api:verify-types": "pnpm --filter=api-types run verify-production-types",
     "knip": "knip",
     "authorize-vercel-deploys": "tsx scripts/authorizeVercelDeploys.ts",
-    "build:marketing": "pnpm --filter www build",
+    "build:marketing": "bash scripts/build-marketing.sh",
     "start:marketing": "node scripts/start-marketing.mjs",
     "start": "pnpm start:marketing"
   },

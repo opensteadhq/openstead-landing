@@ -1,6 +1,6 @@
 import 'server-only'
 
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { fetchGuidePageDates } from '~/lib/last-changed.utils'
 import { supabaseAdmin } from '~/lib/supabaseAdmin'
 
@@ -36,7 +36,7 @@ function loadPageDates() {
     pageDates = (async () =>
       fetchGuidePageDates(supabaseAdmin(), AbortSignal.timeout(LOOKUP_TIMEOUT_MS)))().catch(
       (error) => {
-        Sentry.captureException(error)
+        Instatus.captureException(error)
         pageDates = undefined
         cooldownUntil = Date.now() + FAILURE_COOLDOWN_MS
         return new Map<string, string>()

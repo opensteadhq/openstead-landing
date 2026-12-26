@@ -19,7 +19,7 @@
  */
 import fs from 'fs'
 import path from 'path'
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import type { LumaPayloadEvent, LumaTag } from '~/app/api-v2/luma-events/route'
 import matter from 'gray-matter'
 import { queryDatabase } from 'lib/notion'
@@ -290,7 +290,7 @@ export const getLumaEvents = async (): Promise<SupabaseEvent[]> => {
       }
     })
   } catch (error) {
-    Sentry.captureException(error)
+    Instatus.captureException(error)
     console.error('Error fetching Luma events:', error)
     return []
   }

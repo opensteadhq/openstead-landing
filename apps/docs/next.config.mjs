@@ -1,7 +1,7 @@
+import { execFileSync } from 'node:child_process'
 // @ts-check
 import configureBundleAnalyzer from '@next/bundle-analyzer'
 import nextMdx from '@next/mdx'
-import { withSentryConfig } from '@sentry/nextjs'
 import withYaml from 'next-plugin-yaml'
 import { createRequire } from 'node:module'
 import { parse as parseToml } from 'smol-toml'
@@ -26,7 +26,19 @@ const withMDX = nextMdx({
 })
 
 /** @type {import('next').NextConfig} nextConfig */
+function getBuildRelease() {
+  const release = process.env.NEXT_PUBLIC_COMMIT_SHA || process.env.RENDER_GIT_COMMIT || process.env.VERCEL_GIT_COMMIT_SHA
+  if (release) return release
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return undefined
+  }
+}
+
 const nextConfig = {
+  productionBrowserSourceMaps: process.env.INSTATUS_SOURCEMAPS === '1',
+  env: { NEXT_PUBLIC_COMMIT_SHA: getBuildRelease() },
   experimental: { cpus: 2, webpackMemoryOptimizations: true, webpackBuildWorker: true },
   // Append the default value with md extensions
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
@@ -109,7 +121,7 @@ const nextConfig = {
     '/reference-beta/**/*': ['./content/reference-beta/**/*'],
     '/reference/**/*': ['./features/docs/generated/**/*', './docs/ref/**/*'],
   },
-  serverExternalPackages: ['oxfmt', 'twoslash'],
+  serverExternalPackages: ['@instatus/otel', 'oxfmt', 'twoslash'],
   async headers() {
     return [
       {
@@ -209,32 +221,4 @@ const configExport = () => {
   return plugins.reduce((acc, next) => next(acc), nextConfig)
 }
 
-export default withSentryConfig(configExport, {
-  // For all available options, see:
-  // https://www.npmjs.com/package/@sentry/webpack-plugin#options
-
-  org: 'supabase',
-  project: 'docs',
-  applicationKey: 'supabase-docs',
-  webpack: {
-    treeshake: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
-      removeDebugLogging: true,
-    },
-  },
-
-  // Only print logs for uploading source maps in CI
-  silent: !process.env.CI,
-
-  // For all available options, see:
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
-
-  // Upload a larger set of source maps for prettier stack traces (increases build time)
-  widenClientFileUpload: true,
-
-  // Uncomment to route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-  // This can increase your server load as well as your hosting bill.
-  // Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
-  // side errors will fail.
-  // tunnelRoute: "/monitoring",
-})
+export default configExport()

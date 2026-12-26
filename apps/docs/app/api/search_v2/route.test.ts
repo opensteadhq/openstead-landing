@@ -5,7 +5,7 @@ vi.mock('~/scripts/search_v2/supabase', () => ({
   SEARCH_FUNCTION: 'docs_search_v2',
   createSupabaseClient: () => ({ rpc }),
 }))
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }))
+vi.mock('@instatus/otel/browser', () => ({ captureException: vi.fn() }))
 vi.mock('~/lib/constants', () => ({
   BASE_PATH: '/docs',
   IS_DEV: false,

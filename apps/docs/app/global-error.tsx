@@ -1,6 +1,6 @@
 'use client'
 
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import NextError from 'next/error'
 import { useEffect } from 'react'
 
@@ -8,7 +8,7 @@ import { reportGlobalCrashMetric } from '@/lib/frontend-metrics'
 
 export default function GlobalError({ error }: { error: Error & { digest?: string } }) {
   useEffect(() => {
-    Sentry.captureException(error, { tags: { globalErrorBoundary: true } })
+    Instatus.captureException(error, { tags: { globalErrorBoundary: true } })
     reportGlobalCrashMetric(error)
   }, [error])
 

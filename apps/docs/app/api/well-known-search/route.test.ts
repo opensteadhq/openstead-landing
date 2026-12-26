@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const searchV2 = vi.fn()
 vi.mock('../search_v2/route', () => ({ GET: searchV2 }))
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }))
+vi.mock('@instatus/otel/browser', () => ({ captureException: vi.fn() }))
 vi.mock('~/lib/constants', () => ({ BASE_PATH: '/docs' }))
 
 const { GET, OPTIONS } = await import('./route')

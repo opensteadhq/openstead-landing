@@ -1,3 +1,4 @@
+import { InstatusRealUsers } from '@/lib/InstatusRealUsers'
 import '@code-hike/mdx/styles.css'
 import 'config/code-hike.css'
 import '../styles/globals.css'
@@ -105,6 +106,7 @@ export default function App({ Component, pageProps }: AppProps) {
       />
 
       <div className={`${sourceCodePro.variable} font-sans`}>
+        <InstatusRealUsers />
         <WwwPagesFrameworkProvider>
           <AuthProvider>
             {/* [TODO] I think we need to deconflict with the providers in layout.tsx? */}

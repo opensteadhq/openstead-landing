@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import type { NextPageContext } from 'next'
 import NextError, { type ErrorProps } from 'next/error'
 import { useEffect, useRef } from 'react'
@@ -30,9 +30,9 @@ export default function CustomError(props: ErrorProps) {
 }
 
 CustomError.getInitialProps = async (context: NextPageContext) => {
-  await Sentry.withScope(async (scope) => {
+  await Instatus.withScope(async (scope) => {
     scope.setTag('globalErrorBoundary', true)
-    await Sentry.captureUnderscoreErrorException(context)
+    if (context.err) Instatus.captureException(context.err)
   })
 
   return NextError.getInitialProps(context)

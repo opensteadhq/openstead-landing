@@ -1,3 +1,4 @@
+import { InstatusRealUsers } from '@/lib/InstatusRealUsers'
 import '@code-hike/mdx/styles.css'
 import 'config/code-hike.css'
 import '../styles/globals.css'
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           {children}
         </Providers>
+        <InstatusRealUsers />
       </body>
     </html>
   )

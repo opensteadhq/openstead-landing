@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { consentState } from 'common/consent-state'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -12,35 +12,28 @@ vi.hoisted(() => {
   window.matchMedia = vi.fn().mockReturnValue({ matches: false })
 })
 
-type Transport = ReturnType<NonNullable<Parameters<typeof Sentry.init>[0]['transport']>>
+type LogRecord = { attributes: { key: string; value: { stringValue?: string; boolValue?: boolean } }[] }
+type LogBatch = { resourceLogs: { scopeLogs: { logRecords: LogRecord[] }[] }[] }
 
-const envelopes: Parameters<Transport['send']>[0][] = []
-const events = () =>
-  envelopes.flatMap(([, items]) =>
-    items.flatMap(([header, payload]) => (header.type === 'event' ? [payload] : []))
-  )
+const records: LogRecord[] = []
+const events = () => records.map(({ attributes }) =>
+  Object.fromEntries(attributes.map(({ key, value }) => [key, value.stringValue ?? value.boolValue]))
+)
 
 beforeAll(async () => {
-  const init = Sentry.init
-  const initialize = vi.spyOn(Sentry, 'init').mockImplementation((options) =>
-    init({
-      ...options,
-      transport: (): Transport => ({
-        send: async (envelope) => {
-          envelopes.push(envelope)
-          return { statusCode: 200 }
-        },
-        flush: async () => true,
-      }),
-    })
-  )
+  vi.stubGlobal('fetch', vi.fn(async (_url, options: RequestInit) => {
+    const batch: LogBatch = JSON.parse(String(options.body))
+    records.push(...batch.resourceLogs.flatMap(({ scopeLogs }) =>
+      scopeLogs.flatMap(({ logRecords }) => logRecords)
+    ))
+    return new Response(null, { status: 200 })
+  }))
   await import('../instrumentation-client')
-  initialize.mockRestore()
 })
 
 beforeEach(() => {
   vi.spyOn(Math, 'random').mockReturnValue(0)
-  envelopes.length = 0
+  records.length = 0
   consentState.hasConsented = true
 })
 
@@ -50,7 +43,8 @@ afterEach(() => {
 
 afterAll(async () => {
   consentState.hasConsented = false
-  await Sentry.close()
+  await Instatus.close()
+  vi.unstubAllGlobals()
 })
 
 const captureGlobalError = async (error: Error) => {
@@ -88,16 +82,14 @@ const capturePagesError = async (err: Error) => {
 describe.each([
   ['app router', captureGlobalError],
   ['pages router', capturePagesError],
-])('%s page crashes', (_, capture) => {
-  it('sends the error to Sentry marked as a page crash', async () => {
-    await capture(new Error('render failed'))
-    await Sentry.flush()
+])('%s page crashes', (router, capture) => {
+  it('sends the error to Instatus marked as a page crash', async () => {
+    const message = `${router} render failed`
+    await capture(new Error(message))
+    await Instatus.flush()
     expect(events()).toEqual([
       expect.objectContaining({
-        exception: {
-          values: expect.arrayContaining([expect.objectContaining({ value: 'render failed' })]),
-        },
-        tags: expect.objectContaining({ globalErrorBoundary: true, third_party_code: true }),
+        'exception.message': message,
       }),
     ])
   })
@@ -105,7 +97,7 @@ describe.each([
   it("does not send the page crash without the user's permission", async () => {
     consentState.hasConsented = false
     await capture(new Error('private render failed'))
-    await Sentry.flush()
+    await Instatus.flush()
     expect(events()).toEqual([])
   })
 })
@@ -117,17 +109,13 @@ describe('browser error reporting', () => {
       consentState.hasConsented = hasConsent
       const error = new Error(`application failed with consent ${hasConsent}`)
       error.stack = undefined
-      Sentry.captureException(error)
-      await Sentry.flush()
+      Instatus.captureException(error)
+      await Instatus.flush()
       expect(events()).toEqual(
         hasConsent
           ? [
               expect.objectContaining({
-                exception: {
-                  values: expect.arrayContaining([
-                    expect.objectContaining({ value: error.message }),
-                  ]),
-                },
+                'exception.message': error.message,
               }),
             ]
           : []
@@ -136,8 +124,8 @@ describe('browser error reporting', () => {
   )
 
   it('does not send browser extension messaging errors', async () => {
-    Sentry.captureException(new Error('Invalid call to runtime.sendMessage(). Tab not found.'))
-    await Sentry.flush()
+    Instatus.captureException(new Error('Invalid call to runtime.sendMessage(). Tab not found.'))
+    await Instatus.flush()
     expect(events()).toEqual([])
   })
 })

@@ -1,7 +1,7 @@
+import { execFileSync } from 'node:child_process'
 import { remarkCodeHike } from '@code-hike/mdx'
 import bundleAnalyzer from '@next/bundle-analyzer'
 import nextMdx from '@next/mdx'
-import { withSentryConfig } from '@sentry/nextjs'
 import codeHikeTheme from 'config/code-hike.theme.json' with { type: 'json' }
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
@@ -39,7 +39,20 @@ const withBundleAnalyzer = bundleAnalyzer({
 /**
  * @type {import('next').NextConfig}
  */
+function getBuildRelease() {
+  const release = process.env.NEXT_PUBLIC_COMMIT_SHA || process.env.RENDER_GIT_COMMIT || process.env.VERCEL_GIT_COMMIT_SHA
+  if (release) return release
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return undefined
+  }
+}
+
 const nextConfig = {
+  serverExternalPackages: ['@instatus/otel'],
+  productionBrowserSourceMaps: process.env.INSTATUS_SOURCEMAPS === '1',
+  env: { NEXT_PUBLIC_COMMIT_SHA: getBuildRelease() },
   basePath: '',
   async rewrites() {
     const kb = 'https://openstead-kb.onrender.com/kb'
@@ -248,32 +261,4 @@ const configExport = () => {
   return plugins.reduce((acc, next) => next(acc), nextConfig)
 }
 
-export default withSentryConfig(configExport, {
-  // For all available options, see:
-  // https://www.npmjs.com/package/@sentry/webpack-plugin#options
-
-  org: 'supabase',
-  project: 'www',
-  applicationKey: 'supabase-www',
-  webpack: {
-    treeshake: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
-      removeDebugLogging: true,
-    },
-  },
-
-  // Only print logs for uploading source maps in CI
-  silent: !process.env.CI,
-
-  // For all available options, see:
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
-
-  // Upload a larger set of source maps for prettier stack traces (increases build time)
-  widenClientFileUpload: true,
-
-  // Uncomment to route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-  // This can increase your server load as well as your hosting bill.
-  // Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
-  // side errors will fail.
-  // tunnelRoute: "/monitoring",
-})
+export default configExport()

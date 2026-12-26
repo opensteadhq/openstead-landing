@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import * as Instatus from '@instatus/otel/browser'
 import { type NextRequest } from 'next/server'
 
 import { corsHeaders } from '../cors'
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     return response
   } catch (error) {
     console.error('Error handling docs embeddings search request:', error)
-    Sentry.captureException(error, { tags: { route: 'search-embeddings' } })
+    Instatus.captureException(error, { tags: { route: 'search-embeddings' } })
     return Response.json(
       { error: 'There was an error processing your request' },
       { status: 500, headers: corsHeaders }
