@@ -50,7 +50,6 @@ function getBuildRelease() {
 }
 
 const nextConfig = {
-  serverExternalPackages: ['@instatus/otel'],
   productionBrowserSourceMaps: process.env.INSTATUS_SOURCEMAPS === '1',
   env: { NEXT_PUBLIC_COMMIT_SHA: getBuildRelease() },
   basePath: '',
@@ -69,6 +68,8 @@ const nextConfig = {
   pageExtensions: ['landing.ts', 'landing.tsx', 'ts', 'tsx', 'md', 'mdx'],
   trailingSlash: false,
   transpilePackages: [
+    // The client adapter must render with the React instance used by Next.js.
+    '@instatus/otel',
     'ui',
     'ui-patterns',
     'common',

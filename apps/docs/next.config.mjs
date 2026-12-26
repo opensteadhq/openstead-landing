@@ -104,6 +104,8 @@ const nextConfig = {
     },
   },
   transpilePackages: [
+    // The client adapter must render with the React instance used by Next.js.
+    '@instatus/otel',
     'ui',
     'ui-patterns',
     'common',
@@ -121,7 +123,7 @@ const nextConfig = {
     '/reference-beta/**/*': ['./content/reference-beta/**/*'],
     '/reference/**/*': ['./features/docs/generated/**/*', './docs/ref/**/*'],
   },
-  serverExternalPackages: ['@instatus/otel', 'oxfmt', 'twoslash'],
+  serverExternalPackages: ['oxfmt', 'twoslash'],
   async headers() {
     return [
       {
