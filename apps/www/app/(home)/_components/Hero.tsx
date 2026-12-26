@@ -12,11 +12,15 @@ export function Hero() {
     <section className="relative isolate overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[url('/images/home/halftone-great-wall.webp')] bg-cover bg-center opacity-45 dark:opacity-35"
+        className="absolute inset-0 bg-[url('/images/home/halftone-great-wall.webp')] bg-cover bg-center opacity-45 grayscale dark:opacity-35"
       />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/35"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--openstead-steel)_28%,transparent),transparent_65%)]"
       />
       <SectionContainer className="relative z-10 pt-12 pb-8 md:pt-40! md:pb-16">
       <div className="flex flex-col gap-6 lg:gap-8">

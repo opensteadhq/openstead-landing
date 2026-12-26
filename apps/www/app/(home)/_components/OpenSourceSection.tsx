@@ -64,18 +64,18 @@ const TEXT_OFFSET_Y = Math.floor((ROWS - TEXT_H) / 2)
 
 const LEVELS_BG = [
   'color-mix(in oklch, var(--foreground) 5%, var(--background))',
-  'hsl(var(--brand-400) / 0.08)',
-  'hsl(var(--brand-500) / 0.1)',
-  'hsl(var(--brand-600) / 0.12)',
-  'hsl(var(--brand-default) / 0.12)',
+  'color-mix(in oklch, var(--openstead-steel) 8%, transparent)',
+  'color-mix(in oklch, var(--openstead-steel) 14%, transparent)',
+  'color-mix(in oklch, var(--openstead-steel) 20%, transparent)',
+  'color-mix(in oklch, var(--openstead-steel) 26%, transparent)',
 ]
 
 const LEVELS_TEXT = [
-  'hsl(var(--brand-600))',
-  'hsl(var(--brand-default))',
-  'hsl(var(--brand-default))',
-  'hsl(var(--brand-600))',
-  'hsl(var(--brand-500))',
+  'var(--openstead-diagram-ink)',
+  'var(--openstead-apricot)',
+  'var(--openstead-diagram-ink)',
+  'var(--openstead-apricot)',
+  'var(--openstead-diagram-ink)',
 ]
 
 function makeGrid(): { level: number; isText: boolean }[][] {

@@ -1,4 +1,5 @@
 @import 'config/tailwind.config.css';
+@import 'config/harbour-dawn.css';
 @import 'config/aileron.css';
 @import 'config/inline-code.css';
 @import 'ui-patterns/CodeBlock/code-block.css';
@@ -46,7 +47,7 @@
 
 @utility docs-active-bar {
   &[aria-current]::before {
-    @apply absolute -left-1.25 top-1/2 h-[1em] w-px -translate-y-1/2 bg-brand;
+    @apply absolute -left-1.25 top-1/2 h-[1em] w-px -translate-y-1/2 bg-primary;
     content: '';
   }
 }
@@ -60,6 +61,7 @@
   @apply hover:text-foreground-light focus-inset;
   @apply focus-visible:text-foreground-light;
   &[aria-current] {
+    background-color: var(--sidebar-accent);
     @apply text-foreground;
   }
 }
@@ -88,6 +90,11 @@
   .prose--remove-p-margin p {
     margin: 0;
   }
+}
+
+/* Editorial note callouts use the same light surface as the product. */
+:is([data-theme='light'], .light) [data-slot='alert'][aria-label='Note'] {
+  background-color: var(--openstead-mist);
 }
 
 @layer base {

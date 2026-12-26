@@ -1,4 +1,5 @@
 @import 'config/tailwind.config.css';
+@import 'config/harbour-dawn.css';
 @import 'config/aileron.css';
 @import 'config/inline-code.css';
 @import 'ui-patterns/CodeBlock/code-block.css';

@@ -104,7 +104,8 @@ interface SidebarIconProps {
 
 const SECTIONS_LEVEL: SidebarLevel = { kind: 'sections' }
 
-const MENU_ROW_CLASS_NAME = 'group/row -mr-0.5 -ml-2.5 w-auto px-2.5'
+const MENU_ROW_CLASS_NAME =
+  'group/row -mr-0.5 -ml-2.5 w-auto px-2.5 aria-[current=page]:bg-sidebar-accent'
 
 // the card content has 8px top padding, so this offset aligns the first card row with its section row
 const CARD_TOP_OFFSET = 8
@@ -372,7 +373,7 @@ export const DocsSidebarNav = ({ children }: PropsWithChildren) => {
       className={cn(
         MENU_ROW_CLASS_NAME,
         'hidden lg:flex',
-        overviewHref === pathname && 'bg-selection font-medium text-foreground'
+        overviewHref === pathname && 'font-medium text-foreground'
       )}
     />
   ) : null
