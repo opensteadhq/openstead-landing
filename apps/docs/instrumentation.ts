@@ -30,6 +30,15 @@ export async function register() {
 }
 
 export const onRequestError: Instrumentation.onRequestError = async (error) => {
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'digest' in error &&
+    error.digest === 'NEXT_HTTP_ERROR_FALLBACK;404'
+  ) {
+    return
+  }
+
   if (process.env.NEXT_RUNTIME === 'nodejs') {
     const { captureException } = await import('@instatus/otel/node')
     captureException(error)
