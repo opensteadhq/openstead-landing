@@ -681,18 +681,8 @@
   },
   {
     "permanent": true,
-    "source": "/privacy-260316",
-    "destination": "/privacy?version=v2"
-  },
-  {
-    "permanent": true,
     "source": "/privacy-250528",
     "destination": "/privacy?version=v1"
-  },
-  {
-    "permanent": true,
-    "source": "/legal/dpa",
-    "destination": "/legal/customer-resources/data-processing-addendum"
   },
   {
     "permanent": true,
@@ -953,11 +943,6 @@
     "permanent": true,
     "source": "/partners/startups",
     "destination": "/solutions/startups"
-  },
-  {
-    "permanent": true,
-    "source": "/legal/subprocessors",
-    "destination": "/legal/customer-resources/subprocessor-list"
   },
   {
     "permanent": true,

@@ -63,16 +63,6 @@ module.exports = [
   },
   {
     permanent: true,
-    source: '/downloads/docs/Supabase\\+DPA\\+:version.pdf',
-    destination: '/legal/customer-resources/data-processing-addendum',
-  },
-  {
-    permanent: true,
-    source: '/downloads/docs/Supabase\\+TIA\\+250314.pdf',
-    destination: 'https://trust.supabase.io',
-  },
-  {
-    permanent: true,
     source: '/builder-day/:path*',
     destination: '/builderday/:path*',
   },

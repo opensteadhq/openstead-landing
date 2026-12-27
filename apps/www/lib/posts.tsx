@@ -50,7 +50,7 @@ export const getSortedPosts = ({
   const postDirectory = path.join(process.cwd(), directory)
 
   //Reads all the files in the post directory
-  const fileNames = fs.readdirSync(postDirectory)
+  const fileNames = fs.readdirSync(postDirectory).filter((filename) => filename.endsWith('.mdx'))
 
   const allPosts = fileNames
     .map((filename) => {
@@ -126,7 +126,7 @@ export const getAllPostSlugs = (directory: Directories) => {
   //Finding directory named "blog" from the current working directory of Node.
   const postDirectory = path.join(process.cwd(), directory)
 
-  const fileNames = fs.readdirSync(postDirectory)
+  const fileNames = fs.readdirSync(postDirectory).filter((filename) => filename.endsWith('.mdx'))
 
   const files = fileNames.map((filename) => {
     const dates =
@@ -157,7 +157,7 @@ export const getAllPostSlugs = (directory: Directories) => {
  */
 export const findPostFilename = (slug: string, directory: string): string | undefined => {
   const postDirectory = path.join(process.cwd(), directory)
-  const folderfiles = fs.readdirSync(postDirectory)
+  const folderfiles = fs.readdirSync(postDirectory).filter((filename) => filename.endsWith('.mdx'))
   return folderfiles.filter((x) => x.includes(`${slug}.mdx`))[0]
 }
 
