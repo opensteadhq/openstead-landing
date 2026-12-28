@@ -26,7 +26,7 @@ export function HomeContent({ frameworksSlot }: { frameworksSlot: React.ReactNod
       <section id="products" className="relative">
         <Products {...content.productsSection} />
       </section>
-      <section id="social-proof">
+      <section id="infrastructure" aria-labelledby="infrastructure-heading">
         <LogosGrid />
       </section>
       <section id="dashboard" className="border-b border-border">

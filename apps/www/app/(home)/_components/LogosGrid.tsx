@@ -1,70 +1,58 @@
-import { ComponentProps } from 'react'
-
-import {
-  BetasharesLogo,
-  BoltLogo,
-  FigmaLogo,
-  GithubLogo,
-  LangchainLogo,
-  LovableLogo,
-  MobbinLogo,
-  MozillaLogo,
-  OnePasswordLogo,
-  PwcLogo,
-  ResendLogo,
-  V0Logo,
-} from './logos/PublicityLogos'
 import SectionContainer from '@/components/Layouts/SectionContainer'
 
-const gridLogos: { name: string; Logo: (props: ComponentProps<'svg'>) => React.JSX.Element }[] = [
-  { name: 'lovable', Logo: LovableLogo },
-  { name: 'mozilla', Logo: MozillaLogo },
-  { name: 'pwc', Logo: PwcLogo },
-  { name: 'figma', Logo: FigmaLogo },
-  { name: 'v0', Logo: V0Logo },
-  { name: 'bolt', Logo: BoltLogo },
-  { name: 'github', Logo: GithubLogo },
-  { name: 'betashares', Logo: BetasharesLogo },
-  { name: 'mobbin', Logo: MobbinLogo },
-  { name: 'resend', Logo: ResendLogo },
-  { name: 'langchain', Logo: LangchainLogo },
-  { name: '1password', Logo: OnePasswordLogo },
+const providers = [
+  { name: 'Tencent Cloud', logo: 'tencent-cloud', role: 'Cloud infrastructure', width: 156 },
+  { name: 'Render', logo: 'render', role: 'Platform services and API hosting', width: 116 },
+  { name: 'Cloudflare', logo: 'cloudflare', role: 'DNS, networking and caching', width: 154 },
+  { name: 'PostgreSQL', logo: 'postgresql', role: 'Core database engine', width: 32 },
+  { name: 'GitHub', logo: 'github', role: 'Source control and development', width: 108 },
+  { name: 'Stripe', logo: 'stripe', role: 'Payments and billing', width: 78 },
+  { name: 'Instatus', logo: 'instatus', role: 'Monitoring and status pages', width: 116 },
+  { name: 'Docker', logo: 'docker', role: 'Containerized services', width: 134 },
+  { name: 'Zoho', logo: 'zoho', role: 'Business email', width: 87 },
+  { name: 'Deno', logo: 'deno', role: 'Edge Functions runtime', width: 94 },
 ]
 
 export function LogosGrid() {
   return (
-    <div>
+    <>
       <SectionContainer className="py-6!">
-        <p className="text-sm text-foreground-lighter">
-          Trusted by fast-growing companies worldwide
-        </p>
+        <h2 id="infrastructure-heading" className="text-sm text-foreground-lighter">
+          Built on trusted infrastructure
+        </h2>
       </SectionContainer>
 
       <div className="border-y border-border">
         <SectionContainer className="border-x border-border py-10!">
           <ul
-            aria-label="Trusted by fast-growing companies worldwide"
-            className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-y-10 gap-x-6 list-none"
+            aria-labelledby="infrastructure-heading"
+            className="grid grid-cols-2 md:grid-cols-5 gap-y-10 gap-x-6 list-none"
           >
-            {gridLogos.map(({ name, Logo }) => (
+            {providers.map(({ name, logo, role, width }) => (
               <li
-                key={name}
+                key={logo}
+                title={name + ' — ' + role}
                 className="flex items-center justify-center h-10 text-foreground-lighter opacity-70"
               >
-                <Logo
-                  role="img"
-                  aria-label={
-                    name === '1password'
-                      ? '1Password'
-                      : name.charAt(0).toUpperCase() + name.slice(1)
-                  }
-                  className="h-8 lg:h-12 w-auto"
+                <span className="sr-only">{name} — {role}</span>
+                <span
+                  aria-hidden="true"
+                  className="h-8 w-full bg-current mask-contain mask-center mask-no-repeat"
+                  style={{ maxWidth: width, maskImage: `url(/images/infrastructure/${logo}.svg)` }}
                 />
+                {logo === 'postgresql' && (
+                  <span
+                    aria-hidden="true"
+                    className="ml-1.5 text-base lg:text-lg font-semibold tracking-tight"
+                  >
+                    {name}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
         </SectionContainer>
       </div>
-    </div>
+    </>
   )
 }
