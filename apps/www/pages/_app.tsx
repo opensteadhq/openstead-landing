@@ -1,3 +1,4 @@
+import { XPixel } from '@/lib/x-pixel'
 import { InstatusRealUsers } from '@/lib/InstatusRealUsers'
 import '@code-hike/mdx/styles.css'
 import 'config/code-hike.css'
@@ -108,6 +109,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
       <div className={`${sourceCodePro.variable} font-sans`}>
         <InstatusRealUsers />
+        <XPixel />
         <WwwPagesFrameworkProvider>
           <AuthProvider>
             {/* [TODO] I think we need to deconflict with the providers in layout.tsx? */}

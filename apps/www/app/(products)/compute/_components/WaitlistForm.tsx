@@ -1,5 +1,6 @@
 'use client'
 
+import { trackXLead } from '@/lib/x-pixel'
 import { parseProjectRef } from '~/lib/compute-project-ref'
 import { CircleAlert } from 'lucide-react'
 import Link from 'next/link'
@@ -99,6 +100,7 @@ export function WaitlistForm() {
       })
 
       if (response.ok) {
+        if (!honeypot) trackXLead()
         setSuccess(true)
       } else {
         const errorData = await response.json()

@@ -1,3 +1,4 @@
+import { trackXLead } from '@/lib/x-pixel'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   SupaSquadApplication,
@@ -658,6 +659,7 @@ const ApplyToSupaSquadForm: FC<Props> = ({
       })
 
       if (response.ok) {
+        trackXLead()
         setSuccess('Thank you for your submission!')
         setShowConfirmation(true)
       } else {

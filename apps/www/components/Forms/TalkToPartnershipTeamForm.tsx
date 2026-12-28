@@ -1,3 +1,4 @@
+import { trackXLead } from '@/lib/x-pixel'
 import { useSendTelemetryEvent } from '~/lib/telemetry'
 import { CircleAlert } from 'lucide-react'
 import Link from 'next/link'
@@ -165,6 +166,7 @@ const TalkToPartnershipTeamForm: FC<Props> = ({ className }) => {
       })
 
       if (response.ok) {
+        trackXLead()
         setSuccess('Thank you for your submission!')
         setFormData({ firstName: '', secondName: '', companyEmail: '' })
       } else {

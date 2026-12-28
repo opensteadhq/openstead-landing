@@ -1,3 +1,4 @@
+import { trackXLead } from '@/lib/x-pixel'
 import { NextSeo } from 'next-seo'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -39,7 +40,10 @@ export default function EnterpriseContact() {
         }),
       })
       setStatus(response.ok ? 'sent' : 'error')
-      if (response.ok) form.reset()
+      if (response.ok) {
+        trackXLead()
+        form.reset()
+      }
     } catch {
       setStatus('error')
     }

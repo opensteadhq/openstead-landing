@@ -1,3 +1,4 @@
+import { downloadBrandAsset } from '@/lib/x-pixel'
 import { LogoGallery } from '~/components/BrandAssets/LogoGallery'
 import Layout from '~/components/Layouts/Default'
 import SectionContainer from '~/components/Layouts/SectionContainer'
@@ -62,7 +63,7 @@ const Index = () => {
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-2">
                 <Button asChild size="small">
-                  <a href="/brand-assets.zip" download>
+                  <a href="/brand-assets.zip" download onClick={downloadBrandAsset}>
                     Download logo kit
                   </a>
                 </Button>

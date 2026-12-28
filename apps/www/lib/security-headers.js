@@ -61,6 +61,7 @@ function getScriptSrc(env) {
     isPreview ? 'https://ph.supabase.green' : 'https://ph.supabase.com',
     // Usercentrics consent manager (packages/common/consent-state.ts)
     'https://*.usercentrics.eu',
+    'https://static.ads-twitter.com',
     // Tweet embeds in blog posts
     'https://platform.twitter.com',
     'https://cdn.syndication.twimg.com',

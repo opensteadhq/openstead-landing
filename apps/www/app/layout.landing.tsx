@@ -1,3 +1,4 @@
+import { XPixel } from '@/lib/x-pixel'
 import { InstatusRealUsers } from '@/lib/InstatusRealUsers'
 import '@code-hike/mdx/styles.css'
 import 'config/code-hike.css'
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </Providers>
         <InstatusRealUsers />
+        <XPixel />
       </body>
     </html>
   )

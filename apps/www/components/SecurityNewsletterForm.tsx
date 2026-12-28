@@ -1,3 +1,4 @@
+import { trackXLead } from '@/lib/x-pixel'
 import { useState } from 'react'
 import { Button, Input, Label } from 'ui'
 
@@ -41,6 +42,7 @@ const SecurityNewsletterForm = () => {
         throw new Error(data.message || 'Something went wrong')
       }
 
+      trackXLead()
       setStatus('success')
     } catch (err: any) {
       setStatus('error')

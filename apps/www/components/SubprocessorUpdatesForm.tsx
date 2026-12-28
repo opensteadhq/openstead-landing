@@ -1,3 +1,4 @@
+import { trackXLead } from '@/lib/x-pixel'
 import { useSendTelemetryEvent } from '~/lib/telemetry'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -49,6 +50,7 @@ const SubprocessorUpdatesForm = () => {
         throw new Error(data.message || 'Something went wrong')
       }
 
+      trackXLead()
       setStatus('success')
       sendTelemetryEvent({ action: 'www_subprocessor_updates_form_completed' })
     } catch (err: any) {

@@ -1,3 +1,4 @@
+import { downloadBrandAsset } from '@/lib/x-pixel'
 import { CircleCheckFilled, CrossfadeIcon } from '~/components/CrossfadeIcon'
 import { BRAND_ASSETS, type BrandAsset } from '~/data/brand-assets'
 import { Code, Copy, Download } from 'lucide-react'
@@ -403,6 +404,7 @@ const Pane = ({
               key={download.href}
               href={download.href}
               download
+              onClick={downloadBrandAsset}
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-md border border-default bg-surface-100 py-1 pr-2 pl-1.5',
                 'font-mono text-xs text-foreground-light',

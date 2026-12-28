@@ -1,5 +1,6 @@
 'use client'
 
+import { downloadBrandAsset } from '@/lib/x-pixel'
 import { CircleCheckFilled, CrossfadeIcon } from '~/components/CrossfadeIcon'
 import { Copy, Download } from 'lucide-react'
 import { useTheme } from 'next-themes'
@@ -163,6 +164,7 @@ const RightClickBrandLogo = () => {
                     <Link
                       href={menuItem.href ?? ''}
                       download={menuItem.type === 'download'}
+                      onClick={menuItem.type === 'download' ? downloadBrandAsset : undefined}
                       className="w-full text-left flex justify-between gap-2 items-center"
                     >
                       <MenuItemContent {...menuItem} />
