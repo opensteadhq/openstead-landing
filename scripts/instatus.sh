@@ -10,7 +10,7 @@ if [[ "$command" == "sourcemaps" ]]; then
   # Both Next zones share a release, so their maps must be uploaded together.
   # Each argument has the form public-prefix=build-output-directory.
   stage=$(mktemp -d)
-  trap 'find "$stage" -depth -delete' EXIT
+  trap 'find "$stage" -depth -delete; rm -f -- "${archive:-}"' EXIT
   map_count=0
   for entry in "$@"; do
     prefix="${entry%%=*}"
@@ -38,10 +38,16 @@ if [[ -z "$release" ]]; then release=$(git rev-parse HEAD); fi
 
 case "$command" in
   sourcemaps)
-    tar -cz -C "$stage" . | curl --silent --show-error --fail --max-time 180 \
+    # A file body can be replayed when curl retries a transient upload failure.
+    archive=$(mktemp)
+    tar -czf "$archive" -C "$stage" .
+    if ! curl --silent --show-error --fail --max-time 30 \
+      --retry 2 --retry-delay 2 --retry-max-time 60 \
       --output /dev/null --request POST "$base_url/sourcemaps?release=$release" \
       --header @<(printf 'Authorization: Bearer %s\n' "$INSTATUS_API_KEY") \
-      -H 'Content-Type: application/gzip' --data-binary @-
+      -H 'Content-Type: application/gzip' --data-binary "@$archive"; then
+      echo 'Warning: Instatus source map upload failed after retries; continuing without uploaded source maps.' >&2
+    fi
     ;;
   deploy)
     for service in "$@"; do
