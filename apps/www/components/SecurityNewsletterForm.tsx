@@ -1,4 +1,4 @@
-import { trackXLead } from '@/lib/x-pixel'
+import { prepareXLead } from '@/lib/x-pixel'
 import { useState } from 'react'
 import { Button, Input, Label } from 'ui'
 
@@ -31,9 +31,10 @@ const SecurityNewsletterForm = () => {
     setStatus('loading')
 
     try {
+      const lead = prepareXLead()
       const res = await fetch('/api-v2/submit-form-security-newsletter', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...lead.headers },
         body: JSON.stringify({ firstName, lastName, email }),
       })
 
@@ -42,7 +43,7 @@ const SecurityNewsletterForm = () => {
         throw new Error(data.message || 'Something went wrong')
       }
 
-      trackXLead()
+      lead.confirmed()
       setStatus('success')
     } catch (err: any) {
       setStatus('error')

@@ -1,6 +1,6 @@
 'use client'
 
-import { trackXLead } from '@/lib/x-pixel'
+import { prepareXLead } from '@/lib/x-pixel'
 import { parseProjectRef } from '~/lib/compute-project-ref'
 import { CircleAlert } from 'lucide-react'
 import Link from 'next/link'
@@ -89,9 +89,10 @@ export function WaitlistForm() {
     setIsSubmitting(true)
 
     try {
+      const lead = prepareXLead()
       const response = await fetch('/api-v2/submit-form-compute-waitlist', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...lead.headers },
         body: JSON.stringify({
           ...formData,
           projectRef: parseProjectRef(formData.projectRef),
@@ -100,7 +101,7 @@ export function WaitlistForm() {
       })
 
       if (response.ok) {
-        if (!honeypot) trackXLead()
+        if (!honeypot) lead.confirmed()
         setSuccess(true)
       } else {
         const errorData = await response.json()

@@ -1,3 +1,4 @@
+import { reportXLead } from '@/lib/x-conversions.server'
 import * as Instatus from '@instatus/otel/browser'
 
 import { CustomerioAppClient, CustomerioTrackClient } from '~/lib/customerio'
@@ -84,6 +85,7 @@ export async function POST(req: Request) {
       source_url: req.headers.get('origin'),
     })
 
+    reportXLead(req, data.email)
     return new Response(JSON.stringify({ message: 'Submission successful', id: notionPageId }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 201,

@@ -39,8 +39,17 @@ function send(id: string, params: Record<string, unknown>) {
   }
 }
 
-export function trackXLead() {
-  send('tw-qmxyf-qmxyh', { status: 'success' })
+// Share one ID per submission, including when the browser blocks the pixel script.
+export function prepareXLead() {
+  const id = canTrack() && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : undefined
+  const headers: Record<string, string> = {}
+  if (id) headers['X-Openstead-Conversion'] = id
+  return {
+    headers,
+    confirmed() {
+      if (id) send('tw-qmxyf-qmxyh', { status: 'success', conversion_id: id })
+    },
+  }
 }
 
 const managed = IS_PLATFORM && Boolean(process.env.NEXT_PUBLIC_USERCENTRICS_RULESET_ID)

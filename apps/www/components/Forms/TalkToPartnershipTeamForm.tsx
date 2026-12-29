@@ -1,4 +1,4 @@
-import { trackXLead } from '@/lib/x-pixel'
+import { prepareXLead } from '@/lib/x-pixel'
 import { useSendTelemetryEvent } from '~/lib/telemetry'
 import { CircleAlert } from 'lucide-react'
 import Link from 'next/link'
@@ -157,16 +157,18 @@ const TalkToPartnershipTeamForm: FC<Props> = ({ className }) => {
     setSuccess(null)
 
     try {
+      const lead = prepareXLead()
       const response = await fetch('/api-v2/submit-form-talk-to-partnership', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...lead.headers,
         },
         body: JSON.stringify(formData),
       })
 
       if (response.ok) {
-        trackXLead()
+        lead.confirmed()
         setSuccess('Thank you for your submission!')
         setFormData({ firstName: '', secondName: '', companyEmail: '' })
       } else {

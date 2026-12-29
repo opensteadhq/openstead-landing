@@ -1,4 +1,4 @@
-import { trackXLead } from '@/lib/x-pixel'
+import { prepareXLead } from '@/lib/x-pixel'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   SupaSquadApplication,
@@ -650,16 +650,18 @@ const ApplyToSupaSquadForm: FC<Props> = ({
     setSuccess(null)
 
     try {
+      const lead = prepareXLead()
       const response = await fetch('/api-v2/submit-form-apply-to-supasquad', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...lead.headers,
         },
         body: JSON.stringify(data),
       })
 
       if (response.ok) {
-        trackXLead()
+        lead.confirmed()
         setSuccess('Thank you for your submission!')
         setShowConfirmation(true)
       } else {

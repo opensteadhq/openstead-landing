@@ -1,3 +1,4 @@
+import { reportXLead } from '@/lib/x-conversions.server'
 import * as Instatus from '@instatus/otel/browser'
 import { parseProjectRef } from '~/lib/compute-project-ref'
 
@@ -180,6 +181,7 @@ export async function POST(req: Request) {
       })
     }
 
+    reportXLead(req, email)
     return new Response(JSON.stringify({ message: 'Submission successful' }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,

@@ -1,3 +1,4 @@
+import { reportXLead } from '@/lib/x-conversions.server'
 import * as Instatus from '@instatus/otel/browser'
 
 const portalId = process.env.HUBSPOT_PORTAL_ID || '150004485'
@@ -61,6 +62,7 @@ export async function POST(req: Request) {
       Instatus.captureMessage(`HubSpot sales form submission failed: ${response.status}`)
       return reply('We could not send your request. Please try again.', 502)
     }
+    reportXLead(req, companyEmail)
     return reply('Submission received', 200)
   } catch (error) {
     Instatus.captureException(error)

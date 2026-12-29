@@ -1,3 +1,4 @@
+import { reportXLead } from '@/lib/x-conversions.server'
 import * as Instatus from '@instatus/otel/browser'
 
 import { CustomerioTrackClient } from '~/lib/customerio'
@@ -81,6 +82,7 @@ export async function POST(req: Request) {
       'cio_subscription_preferences.topics.topic_1': true,
     })
 
+    reportXLead(req, email)
     return new Response(JSON.stringify({ message: 'Subscription successful' }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,

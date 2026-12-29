@@ -1,4 +1,4 @@
-import { trackXLead } from '@/lib/x-pixel'
+import { prepareXLead } from '@/lib/x-pixel'
 import { NextSeo } from 'next-seo'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -27,9 +27,10 @@ export default function EnterpriseContact() {
       value('details') || 'Enterprise plan inquiry',
     ].join('\n')
     try {
+      const lead = prepareXLead()
       const response = await fetch('/api-v2/submit-form-contact-sales', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...lead.headers },
         body: JSON.stringify({
           firstName: value('firstName'),
           secondName: value('lastName'),
@@ -41,7 +42,7 @@ export default function EnterpriseContact() {
       })
       setStatus(response.ok ? 'sent' : 'error')
       if (response.ok) {
-        trackXLead()
+        lead.confirmed()
         form.reset()
       }
     } catch {

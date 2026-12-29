@@ -1,4 +1,4 @@
-import { trackXLead } from '@/lib/x-pixel'
+import { prepareXLead } from '@/lib/x-pixel'
 import { useSendTelemetryEvent } from '~/lib/telemetry'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -39,9 +39,10 @@ const SubprocessorUpdatesForm = () => {
     setStatus('loading')
 
     try {
+      const lead = prepareXLead()
       const res = await fetch('/api-v2/submit-form-subprocessor-updates', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...lead.headers },
         body: JSON.stringify({ firstName, lastName, email }),
       })
 
@@ -50,7 +51,7 @@ const SubprocessorUpdatesForm = () => {
         throw new Error(data.message || 'Something went wrong')
       }
 
-      trackXLead()
+      lead.confirmed()
       setStatus('success')
       sendTelemetryEvent({ action: 'www_subprocessor_updates_form_completed' })
     } catch (err: any) {
