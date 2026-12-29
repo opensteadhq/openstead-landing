@@ -1,7 +1,7 @@
 import SectionContainer from '@/components/Layouts/SectionContainer'
 
 const providers = [
-  { name: 'Tencent Cloud', logo: 'tencent-cloud', role: 'Cloud infrastructure', width: 156 },
+  { name: 'Microsoft Azure', logo: 'azure', role: 'Cloud infrastructure', width: 32 },
   { name: 'Render', logo: 'render', role: 'Platform services and API hosting', width: 116 },
   { name: 'Cloudflare', logo: 'cloudflare', role: 'DNS, networking and caching', width: 154 },
   { name: 'PostgreSQL', logo: 'postgresql', role: 'Core database engine', width: 32 },
@@ -40,12 +40,12 @@ export function LogosGrid() {
                   className="h-8 w-full bg-current mask-contain mask-center mask-no-repeat"
                   style={{ maxWidth: width, maskImage: `url(/images/infrastructure/${logo}.svg)` }}
                 />
-                {logo === 'postgresql' && (
+                {(logo === 'postgresql' || logo === 'azure') && (
                   <span
                     aria-hidden="true"
                     className="ml-1.5 text-base lg:text-lg font-semibold tracking-tight"
                   >
-                    {name}
+                    {logo === 'azure' ? 'Azure' : name}
                   </span>
                 )}
               </li>
