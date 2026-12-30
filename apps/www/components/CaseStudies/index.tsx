@@ -24,14 +24,15 @@ const CaseStudies = () => {
         {CaseStudiesData.map((caseStudy, idx: number) => (
           <BlogGridItem
             key={idx}
+            disableLink
             post={{
               type: 'casestudy',
               title: caseStudy.title,
               description: caseStudy.description,
               imgThumb: `${basePath}/${caseStudy.imgUrl}`,
               hideAuthor: true,
-              url: caseStudy.url.replace('/blog/', ''),
-              path: caseStudy.path,
+              url: '',
+              path: '',
               date: '',
             }}
           />

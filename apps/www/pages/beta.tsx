@@ -149,29 +149,11 @@ const Introduction = () => {
         <p>
           we've been fortunate to work with thousands of early adopters on improving both our Open
           Source, and Hosted offerings. Companies like{' '}
-          <a
-            href="/blog/2020/12/02/case-study-xendit"
-            target="_blank"
-            className="text-primary hover:text-primary"
-          >
-            Xendit
-          </a>
+          Xendit
           ,{' '}
-          <a
-            href="/blog/2020/12/02/case-study-monitoro"
-            target="_blank"
-            className="text-primary hover:text-primary"
-          >
-            Monitoro
-          </a>
+          Monitoro
           , and{' '}
-          <a
-            href="/blog/2020/12/02/case-study-tayfa"
-            target="_blank"
-            className="text-primary hover:text-primary"
-          >
-            TAYFA
-          </a>{' '}
+          TAYFA{' '}
           are using Supabase to ship more products, faster.
         </p>
       </div>
