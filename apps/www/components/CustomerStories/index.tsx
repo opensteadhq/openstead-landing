@@ -4,9 +4,7 @@ import SectionContainer from '~/components/Layouts/SectionContainer'
 import Panel from '~/components/Panel'
 import type { CustomerStoryType } from '~/data/CustomerStories'
 import customerStories from '~/data/CustomerStories'
-import { useSendTelemetryEvent } from '~/lib/telemetry'
 import SectionHeader from 'components/UI/SectionHeader'
-import { ArrowRight } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
@@ -29,9 +27,6 @@ const CustomerStories = () => (
       />
       <div className="flex gap-2">
         <Button asChild>
-          <Link href="/customers">View all stories</Link>
-        </Button>
-        <Button asChild>
           <Link href="/events">View events</Link>
         </Button>
       </div>
@@ -45,18 +40,14 @@ const CustomerStories = () => (
  * Utils & Components
  */
 
-const getCustomer: (customer: string, linked: boolean) => ExtendedCustomerStoryType = (
-  customer,
-  linked
-) => ({
+const getCustomer: (customer: string) => ExtendedCustomerStoryType = (customer) => ({
   ...customerStories.find((story: CustomerStoryType) => customer.includes(story.organization!))!,
-  linked,
 })
 
 const compositionCols: CompositionColType[] = [
   {
     type: 'narrow',
-    cards: [getCustomer('Quivr', false), getCustomer('Tinloof', false)],
+    cards: [getCustomer('Quivr'), getCustomer('Tinloof')],
   },
   {
     type: 'narrow',
@@ -66,72 +57,49 @@ const compositionCols: CompositionColType[] = [
         logo_inverse: '/images/customers/logos/on-dark/1password.png',
         organization: '1Password',
       },
-      getCustomer('Next Door Lending', true),
+      getCustomer('Next Door Lending'),
     ],
   },
   {
     type: 'expanded',
-    cards: [getCustomer('Maergo', true)],
+    cards: [getCustomer('Maergo')],
   },
   {
     type: 'narrow',
     cards: [
-      getCustomer('Shotgun', true),
+      getCustomer('Shotgun'),
       {
         logo: '/images/customers/logos/on-light/mozilla.png',
         logo_inverse: '/images/customers/logos/on-dark/mozilla.png',
         organization: 'Mozilla',
-        linked: false,
       },
     ],
   },
   {
     type: 'expanded',
-    cards: [getCustomer('Chatbase', true)],
+    cards: [getCustomer('Chatbase')],
   },
   {
     type: 'narrow',
-    cards: [getCustomer('Mobbin', true), getCustomer('HappyTeams', true)],
+    cards: [getCustomer('Mobbin'), getCustomer('HappyTeams')],
   },
   {
     type: 'expanded',
-    cards: [getCustomer('Pebblely', true)],
+    cards: [getCustomer('Pebblely')],
   },
 ]
 
 export const CompositionCol: React.FC<CompositionColProps> = ({ column, className }) => {
-  const sendTelemetryEvent = useSendTelemetryEvent()
   return (
     <div className={className}>
       {column.cards.map((customer) =>
         column.type === 'expanded' ? (
-          <Link
-            href={customer.url!}
+          <CustomerCard
+            size="expanded"
             key={customer.organization}
-            className="col-span-12 md:col-span-4 w-full md:w-[450px] h-full"
-            onClick={() =>
-              sendTelemetryEvent({
-                action: 'homepage_customer_story_card_clicked',
-                properties: { customer: customer.organization },
-              })
-            }
-          >
-            <CustomerCard size="expanded" customer={customer} />
-          </Link>
-        ) : customer.linked ? (
-          <Link
-            href={customer.url!}
-            key={customer.organization}
-            className="col-span-12 md:col-span-4 w-full h-full grow"
-            onClick={() =>
-              sendTelemetryEvent({
-                action: 'homepage_customer_story_card_clicked',
-                properties: { customer: customer.organization },
-              })
-            }
-          >
-            <CustomerCard size="narrow" customer={customer} />
-          </Link>
+            customer={customer}
+            className="col-span-12 md:col-span-4 w-full md:w-[450px] h-full pointer-events-none"
+          />
         ) : (
           <CustomerCard
             size="narrow"
@@ -175,7 +143,6 @@ const CustomerCard: React.FC<CustomerCardProps> = ({
     case 'narrow':
       return (
         <Panel
-          hasActiveOnHover
           outerClassName={cn('h-full w-full md:w-[250px] h-full grow', className)}
           innerClassName="flex items-center justify-center"
         >
@@ -193,12 +160,11 @@ const CustomerCard: React.FC<CustomerCardProps> = ({
     case 'expanded':
       return (
         <Panel
-          hasActiveOnHover
           outerClassName={cn(
             'relative',
             'w-full h-full',
             'group',
-            'cursor-pointer',
+            'cursor-default',
             'overflow-hidden',
             'text-left',
             'transition',
@@ -207,7 +173,6 @@ const CustomerCard: React.FC<CustomerCardProps> = ({
           innerClassName="h-full p-4 md:p-8 flex flex-col gap-6 justify-between"
           {...rest}
         >
-          <ArrowRight className="not-sr-only absolute top-8 right-8 -rotate-45 stroke-1 -translate-x-1 translate-y-1 opacity-0 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
 
           {showLogoInverse && <LogoComponent logoImage={customer.logo_inverse!} />}
           {showLogo && <LogoComponent logoImage={customer.logo!} />}
@@ -222,7 +187,7 @@ const CustomerCard: React.FC<CustomerCardProps> = ({
 /** Types */
 
 type ColSize = 'narrow' | 'expanded'
-type ExtendedCustomerStoryType = Partial<CustomerStoryType> & { linked?: boolean }
+type ExtendedCustomerStoryType = Partial<CustomerStoryType>
 
 export type CompositionColType = {
   type: ColSize

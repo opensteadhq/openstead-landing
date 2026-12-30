@@ -260,10 +260,6 @@ const data: () => {
             'Non-technical real estate agents building customer-facing apps',
             'Moved entire international division off legacy systems',
           ],
-          cta: {
-            label: 'Read the case study',
-            href: '/customers/exprealty',
-          },
         },
         {
           name: 'Accenture Innovation Labs',

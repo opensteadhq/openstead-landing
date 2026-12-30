@@ -221,21 +221,6 @@
   },
   {
     "permanent": true,
-    "source": "/blog/2020/12/02/case-study-monitoro",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/2020/12/02/case-study-tayfa",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/2020/12/02/case-study-xendit",
-    "destination": "/customers/xendit"
-  },
-  {
-    "permanent": true,
     "source": "/blog/2020/12/02/supabase-striveschool",
     "destination": "/blog/supabase-striveschool"
   },
@@ -268,11 +253,6 @@
     "permanent": true,
     "source": "/blog/2021/03/05/postgres-as-a-cron-server",
     "destination": "/blog/postgres-as-a-cron-server"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/2021/03/08/toad-a-link-shortener-with-simple-apis-for-low-coders",
-    "destination": "/customers"
   },
   {
     "permanent": true,
@@ -361,11 +341,6 @@
   },
   {
     "permanent": true,
-    "source": "/blog/2021/07/26/epsilon3-self-hosting",
-    "destination": "/customers/epsilon3"
-  },
-  {
-    "permanent": true,
     "source": "/blog/2021/07/26/supabase-community-day",
     "destination": "/blog/supabase-community-day"
   },
@@ -376,18 +351,8 @@
   },
   {
     "permanent": true,
-    "source": "/blog/2021/07/27/spot-flutter-with-postgres",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
     "source": "/blog/2021/07/27/storage-beta",
     "destination": "/blog/storage-beta"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/2021/07/28/mobbin-supabase-200000-users",
-    "destination": "/customers/mobbin"
   },
   {
     "permanent": true,
@@ -443,11 +408,6 @@
     "permanent": true,
     "source": "/blog/2021/10/14/hacktoberfest-hackathon-winners-2021",
     "destination": "/blog/hacktoberfest-hackathon-winners-2021"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/2021/10/19/replenysh-time-to-value-in-less-than-24-hours",
-    "destination": "/customers/replenysh"
   },
   {
     "permanent": true,
@@ -611,11 +571,6 @@
   },
   {
     "permanent": true,
-    "source": "/blog/2022/05/26/how-supabase-accelerates-development-of-all-pull-together",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
     "source": "/blog/2022/06/07/beta-update-may-2022",
     "destination": "/blog/beta-update-may-2022"
   },
@@ -693,71 +648,6 @@
     "permanent": true,
     "source": "/enterprise",
     "destination": "/solutions/enterprise"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/tags/case-study",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/case-study-monitoro",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/case-study-tayfa",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/case-study-xendit",
-    "destination": "/customers/xendit"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/toad-a-link-shortener-with-simple-apis-for-low-coders",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/epsilon3-self-hosting",
-    "destination": "/customers/epsilon3"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/spot-flutter-with-postgres",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/mobbin-supabase-200000-users",
-    "destination": "/customers/mobbin"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/replenysh-time-to-value-in-less-than-24-hours",
-    "destination": "/customers/replenysh"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/how-supabase-accelerates-development-of-all-pull-together",
-    "destination": "/customers"
-  },
-  {
-    "permanent": true,
-    "source": "/blog/case-study-happyteams",
-    "destination": "/customers/happyteams"
-  },
-  {
-    "permanent": true,
-    "source": "/customers/mendableai",
-    "destination": "/customers/firecrawl"
-  },
-  {
-    "permanent": true,
-    "source": "/customers/lingo-dev",
-    "destination": "/customers/lingodotdev"
   },
   {
     "permanent": true,

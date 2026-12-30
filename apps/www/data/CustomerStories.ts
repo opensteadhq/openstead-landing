@@ -6,7 +6,7 @@ export type CustomerStoryType = {
   imgUrl: string
   logo: string
   logo_inverse?: string
-  url: string
+  url?: string
   ctaText?: string
   path?: string
   postMeta?: {
@@ -27,8 +27,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/lingo-dev.png',
     logo: '/images/customers/logos/on-light/lingo-dev.png',
     logo_inverse: '/images/customers/logos/on-dark/lingo-dev.png',
-    url: '/customers/lingodotdev',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -39,8 +37,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/qa-tech.png',
     logo: '/images/customers/logos/on-light/qa-tech.png',
     logo_inverse: '/images/customers/logos/on-dark/qa-tech.png',
-    url: '/customers/qa-tech',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -51,8 +47,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/cofounder.png',
     logo: '/images/customers/logos/on-light/cofounder.png',
     logo_inverse: '/images/customers/logos/on-dark/cofounder.png',
-    url: '/customers/cofounder',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -63,8 +57,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/hyper.png',
     logo: '/images/customers/logos/on-light/hyper.png',
     logo_inverse: '/images/customers/logos/on-dark/hyper.png',
-    url: '/customers/hyper',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -76,8 +68,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/brevo.png',
     logo: '/images/customers/logos/on-light/brevo.png',
     logo_inverse: '/images/customers/logos/on-dark/brevo.png',
-    url: '/customers/brevo',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -89,7 +79,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/juniver.png',
     logo: '/images/customers/logos/on-light/juniver.png',
     logo_inverse: '/images/customers/logos/on-dark/juniver.png',
-    url: '/customers/juniver',
   },
   {
     type: 'Customer Story',
@@ -100,7 +89,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/kayhanspace.png',
     logo: '/images/customers/logos/on-light/kayhanspace.png',
     logo_inverse: '/images/customers/logos/on-dark/kayhanspace.png',
-    url: '/customers/kayhanspace',
   },
   {
     type: 'Customer Story',
@@ -111,7 +99,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/udio.png',
     logo: '/images/customers/logos/on-light/udio.png',
     logo_inverse: '/images/customers/logos/on-dark/udio.png',
-    url: '/customers/udio',
   },
   {
     type: 'Customer Story',
@@ -122,7 +109,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/euka.png',
     logo: '/images/customers/logos/on-light/euka.png',
     logo_inverse: '/images/customers/logos/on-dark/euka.png',
-    url: '/customers/euka',
   },
   {
     type: 'Customer Story',
@@ -133,7 +119,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/bree.png',
     logo: '/images/customers/logos/on-light/bree.png',
     logo_inverse: '/images/customers/logos/on-dark/bree.png',
-    url: '/customers/bree',
   },
   {
     type: 'Customer Story',
@@ -143,7 +128,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/deriv.png',
     logo: '/images/customers/logos/on-light/deriv.png',
     logo_inverse: '/images/customers/logos/on-dark/deriv.png',
-    url: '/customers/deriv',
   },
   {
     type: 'Customer Story',
@@ -155,7 +139,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/quilia.png',
     logo: '/images/customers/logos/on-light/quilia.png',
     logo_inverse: '/images/customers/logos/on-dark/quilia.png',
-    url: '/customers/quilia',
   },
   {
     type: 'Customer Story',
@@ -166,7 +149,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/resend.png',
     logo: '/images/customers/logos/on-light/resend.png',
     logo_inverse: '/images/customers/logos/on-dark/resend.png',
-    url: '/customers/resend',
   },
   {
     type: 'Customer Story',
@@ -177,8 +159,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/meshy.png',
     logo: '/images/customers/logos/on-light/meshy.png',
     logo_inverse: '/images/customers/logos/on-dark/meshy.png',
-    url: '/customers/meshy',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -190,8 +170,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/asap-work.png',
     logo: '/images/customers/logos/on-light/asap-work.png',
     logo_inverse: '/images/customers/logos/on-dark/asap-work.png',
-    url: '/customers/asap-work',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -203,8 +181,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/maergo.png',
     logo: '/images/customers/logos/on-light/maergo.png',
     logo_inverse: '/images/customers/logos/on-dark/maergo.png',
-    url: '/customers/maergo',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -215,8 +191,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/tinloof.png',
     logo: '/images/customers/logos/on-light/tinloof.png',
     logo_inverse: '/images/customers/logos/on-dark/tinloof.png',
-    url: '/customers/tinloof',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -227,8 +201,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/happyteams.png',
     logo: '/images/customers/logos/on-light/happyteams.png',
     logo_inverse: '/images/customers/logos/on-dark/happyteams.png',
-    url: '/customers/happyteams',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -240,8 +212,6 @@ export const data: CustomerStoryType[] = [
     imgUrl: 'images/customers/logos/on-light/mobbin.png',
     logo: '/images/customers/logos/on-light/mobbin.png',
     logo_inverse: '/images/customers/logos/on-dark/mobbin.png',
-    url: '/customers/mobbin',
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -252,15 +222,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/shotgun.png',
     logo_inverse: '/images/customers/logos/on-dark/shotgun.png',
     organization: 'Shotgun',
-    url: '/customers/shotgun',
-    path: '/customers/shotgun',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Nov 30, 2023',
       readLength: 3,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -272,15 +239,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/good-tape.png',
     logo_inverse: '/images/customers/logos/on-dark/good-tape.png',
     organization: 'Good Tape',
-    url: '/customers/good-tape',
-    path: '/customers/good-tape',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Oct 31, 2023',
       readLength: 4,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -290,15 +254,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/next-door-lending.png',
     logo_inverse: '/images/customers/logos/on-dark/next-door-lending.png',
     organization: 'Next Door Lending',
-    url: '/customers/next-door-lending',
-    path: '/customers/next-door-lending',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Oct 25, 2023',
       readLength: 4,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -309,15 +270,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/pebblely.png',
     logo_inverse: '/images/customers/logos/on-dark/pebblely.png',
     organization: 'Pebblely',
-    url: '/customers/pebblely',
-    path: '/customers/pebblely',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Sep 29, 2023',
       readLength: 4,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -328,15 +286,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/chatbase.png',
     logo_inverse: '/images/customers/logos/on-dark/chatbase.png',
     organization: 'Chatbase',
-    url: '/customers/chatbase',
-    path: '/customers/chatbase',
     postMeta: {
       name: 'Prashant Sridharan',
       avatarUrl: 'https://avatars.githubusercontent.com/u/914007?v=4',
       publishDate: 'May 18, 2026',
       readLength: 12,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -347,15 +302,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/quivr.png',
     logo_inverse: '/images/customers/logos/on-dark/quivr.png',
     organization: 'Quivr',
-    url: '/customers/quivr',
-    path: '/customers/quivr',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Sep 5, 2023',
       readLength: 6,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -366,15 +318,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/berriai.png',
     logo_inverse: '/images/customers/logos/on-dark/berriai.png',
     organization: 'Berri AI',
-    url: '/customers/berriai',
-    path: '/customers/berriai',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Jun 6, 2023',
       readLength: 6,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -385,15 +334,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/firecrawl.png',
     logo_inverse: '/images/customers/logos/on-dark/firecrawl.png',
     organization: 'Firecrawl.dev',
-    url: '/customers/firecrawl',
-    path: '/customers/firecrawl',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Feb 16, 2023',
       readLength: 6,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -404,15 +350,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/happyteams.png',
     logo_inverse: '/images/customers/logos/on-dark/happyteams.png',
     organization: 'HappyTeams',
-    url: '/customers/happyteams',
-    path: '/customers/happyteams',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Feb 16, 2023',
       readLength: 6,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -424,15 +367,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/xendit.png',
     logo_inverse: '/images/customers/logos/on-dark/xendit.png',
     organization: 'Xendit',
-    url: '/customers/xendit',
-    path: '/customers/xendit',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Feb 14, 2023',
       readLength: 6,
     },
-    ctaText: 'View story',
   },
   {
     type: 'Customer Story',
@@ -443,15 +383,12 @@ export const data: CustomerStoryType[] = [
     logo: '/images/customers/logos/on-light/replenysh.png',
     logo_inverse: '/images/customers/logos/on-dark/replenysh.png',
     organization: 'Replenysh',
-    url: '/customers/replenysh',
-    path: '/customers/replenysh',
     postMeta: {
       name: 'Paul Copplestone',
       avatarUrl: 'https://avatars0.githubusercontent.com/u/10214025?v=4',
       publishDate: 'Feb 14, 2023',
       readLength: 6,
     },
-    ctaText: 'View story',
   },
 ]
 

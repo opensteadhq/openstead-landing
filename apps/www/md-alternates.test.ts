@@ -7,7 +7,7 @@ import { mdAlternates } from './lib/md-alternates'
 
 const DYNAMIC_SLUGS = ['pricing']
 
-const MDX_SECTIONS = ['blog', 'customers', 'events']
+const MDX_SECTIONS = ['blog', 'events']
 
 async function collectContentMdSlugs(dir: string, prefix = ''): Promise<string[]> {
   const dirents = await fs.readdir(dir, { withFileTypes: true })

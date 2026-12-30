@@ -4,7 +4,7 @@ import { format } from 'oxfmt'
 
 import { parseFrontmatter } from '../lib/frontmatter.mjs'
 
-const DATED_COLLECTIONS = ['_blog/', '_alternatives/', '_customers/']
+const DATED_COLLECTIONS = ['_blog/', '_alternatives/']
 const ISO_DATE_SHAPE =
   /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3]):?[0-5]\d)?)?$/
 const RSS_PUB_DATE_SHAPE =
@@ -83,20 +83,19 @@ async function generate() {
     'app/**/page.tsx',
     '_blog/*.mdx',
     '_case-studies/*.mdx',
-    '_customers/*.mdx',
     '_events/*.mdx',
     '_alternatives/*.mdx',
     '!pages/_*.js',
     '!pages/_*.tsx',
     '!pages/api',
     '!pages/404.tsx',
+    '!pages/customers.tsx',
   ])
 
   const pages = unsortedPages.sort((a, b) => a.localeCompare(b))
 
   const blogUrl = 'blog'
   const caseStudiesUrl = 'case-studies'
-  const customerStoriesUrl = 'customers'
   const eventsUrl = 'events'
 
   // Generate URLs for static pages
@@ -114,9 +113,9 @@ async function generate() {
         // add a `/` for blog posts
         .replace('_blog', `/${blogUrl}`)
         .replace('_case-studies', `/${caseStudiesUrl}`)
-        .replace('_customers', `/${customerStoriesUrl}`)
         .replace('_events', `/${eventsUrl}`)
         .replace('_alternatives', '/alternatives')
+        .replace(/\.landing\.tsx$/, '')
         .replace('.tsx', '')
         .replace('.mdx', '')
         // replace /{directory}/index with /{directory}
@@ -137,6 +136,9 @@ async function generate() {
       if (route === '/launch-week/ticket-image') return null
       if (route === '/launch-week/tickets/[username]') return null
       if (route === '/changelog/[slug]') return null
+      // RSS feeds are syndication formats, not sitemap pages.
+      if (route === '/changelog-rss.xml') return null
+      if (route === '/changelog-rss/[...slug]') return null
 
       /**
        * Blog based urls

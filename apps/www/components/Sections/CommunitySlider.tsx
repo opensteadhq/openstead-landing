@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
-import Link from 'next/link'
 import { useWindowSize } from 'react-use'
 
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -48,7 +47,6 @@ const cards: CardInterface[] = [
       'We decided to use Supabase over other specialized vector databases because it enabled us to be GDPR compliant from day one with little effort.',
     image: vectorImagesDir + 'supabase+firecrawl.svg',
     abstract: 'Markprompt and Supabase - GDPR-Compliant AI Chatbots for Docs and Websites.',
-    url: '/customers/markprompt',
   },
   {
     type: 'customer-story',
@@ -60,7 +58,6 @@ const cards: CardInterface[] = [
       'We tried other vector databases - we tried Faiss, we tried Weaviate, we tried Pinecone. We found them to be incredibly expensive and not very intuitive. If you’re just doing vector search they’re great, but if you need to store a bunch of metadata that becomes a huge pain.',
     image: vectorImagesDir + 'supabase+markprompt.svg',
     abstract: 'Firecrawl switches from Pinecone to Supabase for PostgreSQL vector embeddings.',
-    url: '/customers/firecrawl',
   },
   {
     type: 'twitter',
@@ -130,9 +127,6 @@ const CommunitySlider = () => {
       </div>
       <p className="text-foreground-muted my-3 text-base">{card.abstract}</p>
 
-      {card.url && (
-        <div className="text-primary block cursor-pointer text-sm">Read Customer Story</div>
-      )}
     </div>
   )
 
@@ -204,9 +198,7 @@ const CommunitySlider = () => {
                   img_url={`${basePath}${card.avatar}`}
                 />
               ) : (
-                <Link href={`${basePath}${card.url}`}>
-                  <Card {...card} />
-                </Link>
+                <Card {...card} />
               )}
             </SwiperSlide>
           ))}

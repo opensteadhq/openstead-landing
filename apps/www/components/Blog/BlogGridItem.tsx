@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import Image from 'next/image'
+import type React from 'react'
 import Link from 'next/link'
 
 import AuthorAvatars from './AuthorAvatars'
@@ -10,9 +11,10 @@ import type PostTypes from '@/types/post'
 
 interface Props {
   post: PostTypes
+  disableLink?: boolean
 }
 
-const BlogGridItem = ({ post }: Props) => {
+const BlogGridItem = ({ post, disableLink = false }: Props) => {
   const authorArray: string[] | undefined = post.author ? post.author.split(',') : []
   const author = []
 
@@ -28,8 +30,17 @@ const BlogGridItem = ({ post }: Props) => {
 
   const imageUrl = getBlogThumbnailImage(post) ?? BLOG_PLACEHOLDER_IMAGE
 
+  const Wrapper = ({ children }: { children: React.ReactNode }) =>
+    disableLink ? (
+      <div className="flex flex-col h-full">{children}</div>
+    ) : (
+      <Link href={post.path} prefetch={false} className="group flex flex-col h-full">
+        {children}
+      </Link>
+    )
+
   return (
-    <Link href={post.path} prefetch={false} className="group flex flex-col h-full">
+    <Wrapper>
       <div
         className="relative w-full aspect-[1.91/1] overflow-hidden rounded-md border border-foreground/10"
         aria-hidden="true"
@@ -58,7 +69,7 @@ const BlogGridItem = ({ post }: Props) => {
           <AuthorAvatars authors={author} />
         </div>
       </div>
-    </Link>
+    </Wrapper>
   )
 }
 
