@@ -8,9 +8,9 @@ import { parseFrontmatter } from './lib/frontmatter.mjs'
 import { blogPostingSchema, serializeJsonLd } from './lib/json-ld'
 
 const GENERATOR = path.join(process.cwd(), 'internals', 'generate-sitemap.mjs')
-const LEGACY_LINK = 'https://supabase.com/changelog/12345-legacy-entry'
-const TIMED_LINK = 'https://supabase.com/changelog/23456-timed-entry'
-const TEXT_SLUG_LINK = 'https://supabase.com/changelog/text-slug-entry'
+const LEGACY_LINK = 'https://openstead.tech/changelog/12345-legacy-entry'
+const TIMED_LINK = 'https://openstead.tech/changelog/23456-timed-entry'
+const TEXT_SLUG_LINK = 'https://openstead.tech/changelog/text-slug-entry'
 const SPAWN_TIMEOUT_MS = 30_000
 
 const createdDirs: string[] = []
@@ -61,8 +61,8 @@ function rss(items: string[]): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
-    '<link>https://supabase.com/changelog</link>',
-    '<atom:link href="https://supabase.com/changelog-rss.xml" rel="self" type="application/rss+xml"/>',
+    '<link>https://openstead.tech/changelog</link>',
+    '<atom:link href="https://openstead.tech/changelog-rss.xml" rel="self" type="application/rss+xml"/>',
     ...items,
     '</channel></rss>',
     '',
@@ -119,40 +119,36 @@ describe('generate-sitemap lastmod', () => {
   })
 
   it('uses the publish date when a post has no updated field', () => {
-    expect(entryFor('https://supabase.com/blog/published-only')?.lastmod).toBe('2026-01-05')
+    expect(entryFor('https://openstead.tech/blog/published-only')?.lastmod).toBe('2026-01-05')
   })
 
   it('prefers updated over date', () => {
-    expect(entryFor('https://supabase.com/blog/revised')?.lastmod).toBe('2026-03-01')
+    expect(entryFor('https://openstead.tech/blog/revised')?.lastmod).toBe('2026-03-01')
   })
 
   it('drops the time part of a quoted datetime string', () => {
-    expect(entryFor('https://supabase.com/blog/with-time')?.lastmod).toBe('2026-01-07')
+    expect(entryFor('https://openstead.tech/blog/with-time')?.lastmod).toBe('2026-01-07')
   })
 
   it('accepts an unquoted datetime without seconds, which YAML leaves as a string', () => {
-    expect(entryFor('https://supabase.com/blog/unquoted-minutes')?.lastmod).toBe('2026-01-08')
+    expect(entryFor('https://openstead.tech/blog/unquoted-minutes')?.lastmod).toBe('2026-01-08')
   })
 
   it('accepts an unquoted date-only value', () => {
-    expect(entryFor('https://supabase.com/blog/unquoted-date')?.lastmod).toBe('2026-01-09')
+    expect(entryFor('https://openstead.tech/blog/unquoted-date')?.lastmod).toBe('2026-01-09')
   })
 
-  it('dates alternatives and customer stories from their frontmatter', () => {
-    expect(entryFor('https://supabase.com/alternatives/supabase-vs-example')?.lastmod).toBe(
+  it('dates alternatives from their frontmatter and omits unpublished customer stories', () => {
+    expect(entryFor('https://openstead.tech/alternatives/supabase-vs-example')?.lastmod).toBe(
       '2025-11-20'
     )
-    expect(entryFor('https://supabase.com/customers/acme')?.lastmod).toBe('2024-05-16')
+    expect(entryFor('https://openstead.tech/customers/acme')).toBeUndefined()
   })
 
   it('emits no lastmod for events, static pages, and the proxied apps', () => {
     for (const loc of [
-      'https://supabase.com/events/webinar',
-      'https://supabase.com/company',
-      'https://supabase.com/evals',
-      'https://supabase.com/migrate/instantdb',
-      'https://supabase.com/dashboard/sign-in',
-      'https://supabase.com/dashboard/sign-up',
+      'https://openstead.tech/events/webinar',
+      'https://openstead.tech/company',
     ]) {
       const entry = entryFor(loc)
       expect(entry, loc).toBeDefined()
@@ -174,22 +170,21 @@ describe('generate-sitemap lastmod', () => {
 
   it('emits exactly the RSS item links as changelog URLs', () => {
     const changelogLocs = entries
-      .filter((entry) => entry.loc.startsWith('https://supabase.com/changelog'))
+      .filter((entry) => entry.loc.startsWith('https://openstead.tech/changelog'))
       .map((entry) => entry.loc)
     expect(changelogLocs).toEqual([TIMED_LINK, TEXT_SLUG_LINK, LEGACY_LINK])
   })
 
   it('emits only day-precision lastmod values, one per dated source', () => {
     const lastmods = entries.map((entry) => entry.lastmod).filter(Boolean)
-    expect(lastmods).toHaveLength(10)
+    expect(lastmods).toHaveLength(9)
     for (const lastmod of lastmods) expect(lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
 
   it('leaves the sitemap index untouched', () => {
     const index = fs.readFileSync(path.join(fixtureDir, 'public', 'sitemap.xml'), 'utf-8')
-    expect(index).toContain('<loc>https://supabase.com/sitemap_www.xml</loc>')
-    expect(index).toContain('<loc>https://supabase.com/docs/sitemap.xml</loc>')
-    expect(index).toContain('<loc>https://supabase.com/library/sitemap.xml</loc>')
+    expect(index).toContain('<loc>https://openstead.tech/sitemap_www.xml</loc>')
+    expect(index.split('<loc>')).toHaveLength(2)
   })
 })
 
@@ -221,15 +216,11 @@ describe('generate-sitemap App Router pages', () => {
           '',
           '/blog/example',
           '/company',
-          '/dashboard/sign-in',
-          '/dashboard/sign-up',
-          '/evals',
           '/events/example',
           '/example',
           '/guides/start',
-          '/migrate/instantdb',
           '/reference/index',
-        ].map((route) => ({ loc: `https://supabase.com${route}`, lastmod: undefined }))
+        ].map((route) => ({ loc: `https://openstead.tech${route}`, lastmod: undefined }))
       )
     },
     SPAWN_TIMEOUT_MS
@@ -261,12 +252,8 @@ describe('generate-sitemap prerendered feature pages', () => {
       expect(result.status, result.stderr).toBe(0)
       const entries = urlEntries(fs.readFileSync(path.join(dir, 'public/sitemap_www.xml'), 'utf-8'))
       expect(entries.map((entry) => entry.loc)).toEqual([
-        'https://supabase.com/features/auth-hooks',
-        'https://supabase.com/features/social-sign-in',
-        'https://supabase.com/evals',
-        'https://supabase.com/migrate/instantdb',
-        'https://supabase.com/dashboard/sign-in',
-        'https://supabase.com/dashboard/sign-up',
+        'https://openstead.tech/features/auth-hooks',
+        'https://openstead.tech/features/social-sign-in',
       ])
     },
     SPAWN_TIMEOUT_MS
@@ -425,7 +412,7 @@ describe('generate-sitemap against the repo content', () => {
     fs.readdirSync(path.join(wwwRoot, dir)).filter((name) => name.endsWith('.mdx')).length
 
   it(
-    'dates every blog, alternatives, and customers file without throwing',
+    'dates every blog and alternatives file without throwing',
     () => {
       const result = runGenerator(wwwRoot)
       expect(result.status, result.stderr).toBe(0)
@@ -436,7 +423,7 @@ describe('generate-sitemap against the repo content', () => {
         (entry) => entry.lastmod && !entry.loc.includes('/changelog/')
       )
       expect(datedContent).toHaveLength(
-        mdxCount('_blog') + mdxCount('_alternatives') + mdxCount('_customers')
+        mdxCount('_blog') + mdxCount('_alternatives')
       )
       expect(
         entries.filter((entry) => entry.loc.includes('/events/') && entry.lastmod)
@@ -444,4 +431,50 @@ describe('generate-sitemap against the repo content', () => {
     },
     SPAWN_TIMEOUT_MS
   )
+})
+
+describe('generate-sitemap landing changelog and unpublished customers', () => {
+  it(
+    'lists the changelog and omits internal, feed, and unpublished customer URLs',
+    () => {
+      const dir = writeFixture({
+        'pages/changelog.landing.tsx': '',
+        'pages/changelog/[slug].landing.tsx': '',
+        'pages/changelog-rss.xml.landing.tsx': '',
+        'pages/changelog-rss/[...slug].landing.tsx': '',
+        'pages/customers.tsx': '',
+        'pages/customers/[slug].tsx': '',
+        '_customers/beeapro.mdx': mdx("date: '2026-01-01'"),
+        '_customers/brevo.mdx': mdx("date: '2026-01-01'"),
+        '_customers/markprompt.mdx': mdx("date: '2026-01-01'"),
+        'pages/company.tsx': '',
+      })
+      const result = runGenerator(dir)
+      expect(result.status, result.stderr).toBe(0)
+      const entries = urlEntries(fs.readFileSync(path.join(dir, 'public/sitemap_www.xml'), 'utf-8'))
+      expect(entries.map((entry) => entry.loc).sort()).toEqual([
+        'https://openstead.tech/changelog',
+        'https://openstead.tech/company',
+      ])
+      expect(entries.find((entry) => entry.loc === 'https://openstead.tech/changelog')?.lastmod)
+        .toBeUndefined()
+    },
+    SPAWN_TIMEOUT_MS
+  )
+
+  it('does not publish customer pages or their routes from the repository', () => {
+    const wwwRoot = process.cwd()
+    const result = runGenerator(wwwRoot)
+    expect(result.status, result.stderr).toBe(0)
+    const entries = urlEntries(
+      fs.readFileSync(path.join(wwwRoot, 'public', 'sitemap_www.xml'), 'utf-8')
+    )
+    const paths = entries.map((entry) => new URL(entry.loc).pathname)
+    expect(paths).toContain('/changelog')
+    expect(paths.filter((route) => route.endsWith('.landing'))).toEqual([])
+    expect(paths.filter((route) => route === '/customers' || route.startsWith('/customers/')))
+      .toEqual([])
+    expect(fs.existsSync(path.join(wwwRoot, 'pages/customers.tsx'))).toBe(false)
+    expect(fs.existsSync(path.join(wwwRoot, 'pages/customers/[slug].tsx'))).toBe(false)
+  }, SPAWN_TIMEOUT_MS)
 })

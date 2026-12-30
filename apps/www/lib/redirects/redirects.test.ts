@@ -191,7 +191,6 @@ function slugLiteralsIn(relativePath: string): Set<string> {
 
 const COLLECTION_SLUGS = new Map<string, Set<string>>([
   ['blog', datedSlugs(mdxFilesIn('_blog'))],
-  ['customers', plainSlugs(mdxFilesIn('_customers'))],
   ['events', datedSlugs(eventFilesWithPages)],
   ['alternatives', plainSlugs(mdxFilesIn('_alternatives'))],
   ['features', slugLiteralsIn('data/features.tsx')],
@@ -201,8 +200,8 @@ const COLLECTION_SLUGS = new Map<string, Set<string>>([
 const GO_SLUGS = slugLiteralsIn('_go')
 
 // Sections that scripts/generateMdContent.mjs publishes as markdown, plus its dynamic slugs
-const MD_COLLECTIONS = ['blog', 'customers', 'events']
-const MD_DYNAMIC_SLUGS = ['pricing', 'customers']
+const MD_COLLECTIONS = ['blog', 'events']
+const MD_DYNAMIC_SLUGS = ['pricing']
 
 // The proxy only serves markdown for slugs in MD_PAGES, so an existing HTML page is not enough.
 function markdownExists(path: string) {

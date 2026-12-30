@@ -167,6 +167,8 @@ for (const section of MDX_SECTIONS) {
   console.log(`📚 Ingesting ${section.dir}...`)
   const sectionEntries = await ingestMdxSection(section)
   console.log(`   ${sectionEntries.length} entries`)
+  // Customer stories are unpublished; keep their source MDX but do not serve them.
+  if (section.urlPrefix === 'customers') continue
   mdxEntries.push(...sectionEntries.map(({ slug, content }) => ({ slug, content })))
   if (section.urlPrefix === 'customers') {
     const links = sectionEntries
