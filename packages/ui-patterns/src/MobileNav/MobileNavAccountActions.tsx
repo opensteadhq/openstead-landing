@@ -26,7 +26,7 @@ export const MobileNavAccountActions = ({
   <div className={cn('flex items-stretch gap-4', className)}>
     {isLoggedIn === null ? (
       <>
-        <a href="https://app.openstead.tech/" className={accountLinkClassName('default')}>
+        <a href="https://app.openstead.io/" className={accountLinkClassName('default')}>
           Dashboard
         </a>
         <a
