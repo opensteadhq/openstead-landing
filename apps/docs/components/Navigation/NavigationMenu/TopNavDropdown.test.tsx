@@ -81,10 +81,10 @@ describe('DocsTopNavDropdown', () => {
     expect(trigger.querySelector('svg[class*="lucide-user"]')).not.toBeNull()
     expect(screen.getByText('reader@example.com')).toBeTruthy()
     expect(screen.getByRole('menuitem', { name: 'Account Preferences' }).getAttribute('href')).toBe(
-      'https://app.openstead.tech/account/me'
+      'https://app.openstead.io/account/me'
     )
     expect(screen.getByRole('menuitem', { name: 'All Projects' }).getAttribute('href')).toBe(
-      'https://app.openstead.tech/projects'
+      'https://app.openstead.io/projects'
     )
   })
 

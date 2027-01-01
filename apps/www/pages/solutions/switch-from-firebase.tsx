@@ -26,7 +26,7 @@ const Firebase: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/switch-from-firebase`,
+          url: `https://openstead.io/solutions/switch-from-firebase`,
         }}
       />
       <Layout className="overflow-visible">

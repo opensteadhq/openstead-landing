@@ -26,7 +26,7 @@ const Neon: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/switch-from-neon`,
+          url: `https://openstead.io/solutions/switch-from-neon`,
         }}
       />
       <Layout className="overflow-visible">

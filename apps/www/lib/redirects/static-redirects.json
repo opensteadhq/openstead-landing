@@ -962,7 +962,7 @@
   {
     "permanent": true,
     "source": "/support/new",
-    "destination": "https://app.openstead.tech/support/new"
+    "destination": "https://app.openstead.io/support/new"
   },
   {
     "permanent": true,

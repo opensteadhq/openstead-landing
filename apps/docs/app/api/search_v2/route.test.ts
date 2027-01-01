@@ -10,7 +10,7 @@ vi.mock('~/lib/constants', () => ({
   BASE_PATH: '/docs',
   IS_DEV: false,
   IS_PRODUCTION: true,
-  PROD_URL: 'https://openstead.tech/docs',
+  PROD_URL: 'https://openstead.io/docs',
 }))
 
 const { GET } = await import('./route')
@@ -19,7 +19,7 @@ const guideRow = { slug: 'guides/auth/users', page_title: 'Users', heading: 'Use
 const referenceRow = { slug: 'reference/javascript/auth-signup', page_title: 'signUp', score: 3400 }
 
 const search = (params: string) =>
-  GET(new Request(`https://openstead.tech/docs/api/search_v2?${params}`) as never)
+  GET(new Request(`https://openstead.io/docs/api/search_v2?${params}`) as never)
 
 describe('GET /api/search_v2', () => {
   beforeEach(() => {
@@ -52,7 +52,7 @@ describe('GET /api/search_v2', () => {
 
     const results = await (await search('q=users&content=true')).json()
 
-    expect(fetch).toHaveBeenCalledWith('https://openstead.tech/docs/guides/auth/users.md')
+    expect(fetch).toHaveBeenCalledWith('https://openstead.io/docs/guides/auth/users.md')
     expect(results).toEqual([{ ...guideRow, content: '# Users' }])
   })
 

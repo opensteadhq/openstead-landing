@@ -21,7 +21,7 @@ const menu = [
       ? {
           label: 'Openstead.tech',
           icon: 'home',
-          href: 'https://openstead.tech',
+          href: 'https://openstead.io',
           otherProps: {
             target: '_blank',
             rel: 'noreferrer noopener',
@@ -30,7 +30,7 @@ const menu = [
       : {
           label: 'Dashboard',
           icon: 'home',
-          href: 'https://openstead.tech',
+          href: 'https://openstead.io',
         },
     {
       label: 'GitHub',
@@ -44,7 +44,7 @@ const menu = [
     {
       label: 'Support',
       icon: 'support',
-      href: 'https://openstead.tech/support',
+      href: 'https://openstead.io/support',
       otherProps: {
         target: '_blank',
         rel: 'noreferrer noopener',

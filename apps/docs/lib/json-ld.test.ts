@@ -59,7 +59,7 @@ describe('breadcrumbListSchema', () => {
 })
 
 describe('techArticleSchema', () => {
-  const url = 'https://openstead.tech/docs/guides/auth/jwts'
+  const url = 'https://openstead.io/docs/guides/auth/jwts'
 
   it('describes the guide as a TechArticle on its own URL', () => {
     const schema = techArticleSchema({

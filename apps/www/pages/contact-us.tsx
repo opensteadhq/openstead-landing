@@ -44,10 +44,10 @@ const ContactUs = ({}: Props) => {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://openstead.tech/${router.pathname}`,
+          url: `https://openstead.io/${router.pathname}`,
           images: [
             {
-              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+              url: 'https://openstead.io/brand-assets/openstead-mark.svg',
             },
           ],
         }}

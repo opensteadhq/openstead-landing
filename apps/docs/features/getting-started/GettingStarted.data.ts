@@ -92,7 +92,7 @@ export const parseChoices = (params: { get: (key: string) => string | null }): C
   ).map((item) => item.id),
 })
 
-export const CREATE_PROJECT_URL = `${process.env.NEXT_PUBLIC_OPENSTEAD_DASHBOARD_URL ?? 'https://app.openstead.tech'}/new`
+export const CREATE_PROJECT_URL = `${process.env.NEXT_PUBLIC_OPENSTEAD_DASHBOARD_URL ?? 'https://app.openstead.io'}/new`
 
 export const LOCAL_COMMANDS = [
   setupCommand.installCli,

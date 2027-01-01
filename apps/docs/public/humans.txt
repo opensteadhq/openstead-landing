@@ -1,7 +1,7 @@
 TEAM
 
 Openstead
-https://openstead.tech
+https://openstead.io
 
 THANKS
 

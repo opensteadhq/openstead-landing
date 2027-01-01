@@ -24,7 +24,7 @@ async function generate() {
     '',
     '> Openstead is a Postgres development platform. Each index below lists every page in one area of the docs: a guide section, an SDK, the CLI, or the Management API.',
     '',
-    'For the complete documentation in a single file, see https://openstead.tech/llms-full.txt. For product overviews and pricing, see the site-wide index at https://openstead.tech/llms.txt.',
+    'For the complete documentation in a single file, see https://openstead.io/llms-full.txt. For product overviews and pricing, see the site-wide index at https://openstead.io/llms.txt.',
     '',
     links.join('\n'),
   ].join('\n')

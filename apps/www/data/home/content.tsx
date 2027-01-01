@@ -28,7 +28,7 @@ export default () => {
       image: "/images/index/gradient-bg.png",
       cta: {
         label: "Start your project",
-        link: "https://app.openstead.tech/",
+        link: "https://app.openstead.io/",
       },
       secondaryCta: {
         label: "Documentation",

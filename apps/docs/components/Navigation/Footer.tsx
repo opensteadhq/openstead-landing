@@ -45,7 +45,7 @@ export const Footer = ({ className }: FooterProps) => {
 export const FooterBottomRow = () => (
   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
     <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3">
-      <Link href="https://openstead.tech/" className="text-xs text-foreground-lighter">
+      <Link href="https://openstead.io/" className="text-xs text-foreground-lighter">
         &copy; Openstead
       </Link>
       <span aria-hidden className="size-1 shrink-0 bg-foreground-muted" />

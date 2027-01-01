@@ -29,7 +29,7 @@ const metadata: Metadata = {
   title: metadataTitle,
   description:
     'Openstead is the Postgres development platform providing all the backend features you need to build a product.',
-  metadataBase: new URL('https://openstead.tech'),
+  metadataBase: new URL('https://openstead.io'),
   icons: [{ rel: 'icon', url: `${BASE_PATH}/openstead-favicon.svg`, type: 'image/svg+xml' }],
   manifest: `${BASE_PATH}${FAVICON_ROUTE}/manifest.json`,
   robots: {
@@ -69,8 +69,8 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           aria-hidden="true"
           dangerouslySetInnerHTML={{
             __html: LLMS_TXT_DIRECTIVE_HTML.replaceAll(
-              'https://openstead.tech/docs',
-              'https://openstead.tech/docs'
+              'https://openstead.io/docs',
+              'https://openstead.io/docs'
             ),
           }}
         />

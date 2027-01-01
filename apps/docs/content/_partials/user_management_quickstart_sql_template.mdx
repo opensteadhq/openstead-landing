@@ -16,7 +16,7 @@ GRANT SELECT ON public.profiles TO anon;
 GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
 
 -- Set up Row Level Security (RLS)
--- See https://openstead.tech/docs/guides/database/postgres/row-level-security for more details.
+-- See https://openstead.io/docs/guides/database/postgres/row-level-security for more details.
 alter table profiles
   enable row level security;
 
@@ -30,7 +30,7 @@ create policy "Users can update own profile." on profiles
   for update using ((select auth.uid()) = id);
 
 -- This trigger automatically creates a profile entry when a new user signs up via Supabase Auth.
--- See https://openstead.tech/docs/guides/auth/managing-user-data#using-triggers for more details.
+-- See https://openstead.io/docs/guides/auth/managing-user-data#using-triggers for more details.
 create function public.handle_new_user()
 returns trigger
 set search_path = ''
@@ -50,7 +50,7 @@ insert into storage.buckets (id, name)
   values ('avatars', 'avatars');
 
 -- Set up access controls for storage. Allows downloading object with public key
--- See https://openstead.tech/docs/guides/storage/security/access-control#policy-examples for more details.
+-- See https://openstead.io/docs/guides/storage/security/access-control#policy-examples for more details.
 create policy "Avatar images are publicly accessible." on storage.objects
   for select using (bucket_id = 'avatars' and storage.allow_any_operation(array['object.get_authenticated_info', 'object.get_authenticated']));
 

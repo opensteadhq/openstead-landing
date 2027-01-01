@@ -19,7 +19,7 @@ const Index = () => {
 
   const handlePromptCopy = () => {
     copyToClipboard(
-      'Use the official Openstead wordmark or icon from https://openstead.tech/brand. Choose the black file for light backgrounds and the white file for dark backgrounds. Keep its proportions unchanged.',
+      'Use the official Openstead wordmark or icon from https://openstead.io/brand. Choose the black file for light backgrounds and the white file for dark backgrounds. Keep its proportions unchanged.',
       () => {
         setIsPromptCopied(true)
         setTimeout(() => setIsPromptCopied(false), 2000)
@@ -35,10 +35,10 @@ const Index = () => {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: 'https://openstead.tech/brand',
+          url: 'https://openstead.io/brand',
           images: [
             {
-              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+              url: 'https://openstead.io/brand-assets/openstead-mark.svg',
             },
           ],
         }}

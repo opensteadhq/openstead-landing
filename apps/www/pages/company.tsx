@@ -8,7 +8,7 @@ import { Button } from 'ui'
 export default function CompanyPage() {
   return (
     <Layout>
-      <NextSeo title="Company | Openstead" description="Meet Openstead Inc., an early-stage company building a better home for developers and their projects." openGraph={{ title: 'Company | Openstead', url: 'https://openstead.tech/company' }} />
+      <NextSeo title="Company | Openstead" description="Meet Openstead Inc., an early-stage company building a better home for developers and their projects." openGraph={{ title: 'Company | Openstead', url: 'https://openstead.io/company' }} />
       <SectionContainer className="py-16 md:py-24">
         <p className="text-primary text-sm mb-4">Openstead Inc.</p>
         <h1 className="text-foreground text-4xl md:text-5xl max-w-3xl">Building a better home for developers and their projects.</h1>

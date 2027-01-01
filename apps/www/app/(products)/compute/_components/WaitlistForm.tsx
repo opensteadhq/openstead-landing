@@ -219,7 +219,7 @@ export function WaitlistForm() {
                       className="hover:text-foreground underline"
                       target="_blank"
                       rel="noreferrer"
-                      href="https://app.openstead.tech"
+                      href="https://app.openstead.io"
                     >
                       Settings → General
                     </a>

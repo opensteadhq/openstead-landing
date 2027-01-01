@@ -319,7 +319,7 @@ async function generateChangelogContent() {
       date,
       changeType,
       products,
-      `[openstead.tech/changelog/${entry.slug}](https://openstead.tech/changelog/${entry.slug})`,
+      `[openstead.tech/changelog/${entry.slug}](https://openstead.io/changelog/${entry.slug})`,
     ]
       .filter(Boolean)
       .join(' · ')
@@ -345,7 +345,7 @@ async function generateChangelogContent() {
     const productsYaml = (entry.frontmatter.affected_products ?? [])
       .map((p) => `  - ${p}`)
       .join('\n')
-    const pageUrl = `https://openstead.tech/changelog/${entry.slug}`
+    const pageUrl = `https://openstead.io/changelog/${entry.slug}`
     const entryMd = `---
 slug: ${entry.slug}
 published: ${published}

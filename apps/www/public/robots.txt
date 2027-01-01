@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://openstead.tech/sitemap.xml
+Sitemap: https://openstead.io/sitemap.xml
 Content-Signal: ai-train=yes, search=yes, ai-input=yes

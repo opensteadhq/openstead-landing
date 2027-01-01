@@ -10,6 +10,6 @@
   },
   "mcp:servers": {
     "local": "http://localhost:54321/mcp",
-    "remote": "https://app.openstead.tech/mcp"
+    "remote": "https://app.openstead.io/mcp"
   }
 }

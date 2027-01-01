@@ -38,7 +38,7 @@ describe('findBrokenAnchors', () => {
     const base = {
       [page]: 'See [the setup](#set-up).\n\n## Set up\n',
       [studio]: "const DOCS_LINK = '/guides/example#set-up'\n",
-      [blog]: '[Set up](https://openstead.tech/docs/guides/example/?ref=nav#set-up)\n',
+      [blog]: '[Set up](https://openstead.io/docs/guides/example/?ref=nav#set-up)\n',
     }
     const head = { ...base, [page]: 'See [the setup](#set-up).\n' }
 

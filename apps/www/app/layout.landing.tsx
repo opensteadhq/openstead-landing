@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     type: 'website',
-    url: 'https://openstead.tech/',
+    url: 'https://openstead.io/',
     siteName: 'Openstead',
     images: [
       {
-        url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+        url: 'https://openstead.io/brand-assets/openstead-mark.svg',
         width: 800,
         height: 600,
         alt: 'Openstead',

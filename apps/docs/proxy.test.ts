@@ -18,11 +18,11 @@ function makeRequest(
   const headers: Record<string, string> = {}
   if (accept) headers.accept = accept
   if (userAgent) headers['user-agent'] = userAgent
-  return new NextRequest(new URL(path, 'https://openstead.tech'), { headers })
+  return new NextRequest(new URL(path, 'https://openstead.io'), { headers })
 }
 
 const REWRITE_HEADER = 'x-middleware-rewrite'
-const GUIDES_MD_REWRITE = (slug: string) => `https://openstead.tech/docs/api/guides-md/${slug}`
+const GUIDES_MD_REWRITE = (slug: string) => `https://openstead.io/docs/api/guides-md/${slug}`
 
 describe('docs proxy — /guides/* content negotiation', () => {
   it('rewrites to /api/guides-md/<slug> when Accept includes text/markdown', () => {
@@ -43,8 +43,8 @@ describe('docs proxy — /guides/* content negotiation', () => {
     expect(md.headers.get('content-type')).toBe('text/markdown; charset=utf-8')
     expect(md.headers.get('cache-control')).toBe('no-store')
     const body = await md.text()
-    expect(body).toContain('<https://openstead.tech/docs/guides/doesnotexist>')
-    expect(body).toContain('<https://openstead.tech/docs/llms.txt>')
+    expect(body).toContain('<https://openstead.io/docs/guides/doesnotexist>')
+    expect(body).toContain('<https://openstead.io/docs/llms.txt>')
     const accept = makeRequest('/docs/guides/doesnotexist', { accept: 'text/markdown' })
     expect(proxy(accept).headers.get(REWRITE_HEADER)).toBeNull()
   })
@@ -202,10 +202,10 @@ describe('docs proxy — reference paths', () => {
   it('does not mistake listv2 for a version segment', () => {
     const path = '/docs/reference/javascript/file-buckets-listv2'
     expect(proxy(makeRequest(path, { userAgent: 'Googlebot' })).headers.get(REWRITE_HEADER)).toBe(
-      'https://openstead.tech/docs/api/crawlers?path=%2Fdocs%2Freference%2Fjavascript%2Ffile-buckets-listv2'
+      'https://openstead.io/docs/api/crawlers?path=%2Fdocs%2Freference%2Fjavascript%2Ffile-buckets-listv2'
     )
     expect(proxy(makeRequest(path)).headers.get(REWRITE_HEADER)).toBe(
-      'https://openstead.tech/docs/reference/javascript'
+      'https://openstead.io/docs/reference/javascript'
     )
   })
 
@@ -219,16 +219,16 @@ describe('docs proxy — reference paths', () => {
       expect(res.status).toBe(404)
       expect(res.headers.get(REWRITE_HEADER)).toBeNull()
       const body = await res.text()
-      expect(body).toContain('<https://openstead.tech/docs/reference/javascript/select>')
-      expect(body).toContain('<https://openstead.tech/docs/markdown/reference/javascript.md>')
+      expect(body).toContain('<https://openstead.io/docs/reference/javascript/select>')
+      expect(body).toContain('<https://openstead.io/docs/markdown/reference/javascript.md>')
     }
   })
 
   it('links the full markdown reference for cli and api .md guesses', async () => {
     const cli = await proxy(makeRequest('/docs/reference/cli/supabase-init.md')).text()
-    expect(cli).toContain('<https://openstead.tech/docs/markdown/reference/cli.md>')
+    expect(cli).toContain('<https://openstead.io/docs/markdown/reference/cli.md>')
     const api = await proxy(makeRequest('/docs/reference/api/v1-list-all-projects.md')).text()
-    expect(api).toContain('<https://openstead.tech/docs/markdown/reference/api.md>')
+    expect(api).toContain('<https://openstead.io/docs/markdown/reference/api.md>')
   })
 
   it('sends the Kotlin root to the crawler renderer for bots', () => {
@@ -236,6 +236,6 @@ describe('docs proxy — reference paths', () => {
       proxy(makeRequest('/docs/reference/kotlin', { userAgent: 'Googlebot' })).headers.get(
         REWRITE_HEADER
       )
-    ).toBe('https://openstead.tech/docs/api/crawlers?path=%2Fdocs%2Freference%2Fkotlin')
+    ).toBe('https://openstead.io/docs/api/crawlers?path=%2Fdocs%2Freference%2Fkotlin')
   })
 })

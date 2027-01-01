@@ -16,7 +16,7 @@ const strictRow = {
 const trigramRow = { slug: 'guides/auth', page_title: 'Auth', excerpt: '', score: 450 }
 
 const search = (params: string) =>
-  GET(new Request(`https://openstead.tech/docs/api/well-known-search?${params}`) as never)
+  GET(new Request(`https://openstead.io/docs/api/well-known-search?${params}`) as never)
 
 const upstreamUrl = () => new URL(searchV2.mock.calls[0][0].url)
 

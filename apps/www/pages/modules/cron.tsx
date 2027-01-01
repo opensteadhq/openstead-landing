@@ -26,7 +26,7 @@ function CronPage() {
         openGraph={{
           title: pageData.metaTitle,
           description: pageData.metaDescription,
-          url: `https://openstead.tech/modules/cron`,
+          url: `https://openstead.io/modules/cron`,
           images: [
             {
               url: pageData.metaImage,

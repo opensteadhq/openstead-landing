@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Pricing | Openstead',
     description: 'Openstead plans for individuals and teams. Start free, or choose Pro or Team billing monthly in USD.',
-    url: 'https://openstead.tech/pricing',
+    url: 'https://openstead.io/pricing',
   },
 }
 

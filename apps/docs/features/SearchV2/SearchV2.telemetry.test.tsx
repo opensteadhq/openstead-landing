@@ -534,7 +534,7 @@ describe('Ask AI telemetry', () => {
         role: MessageRole.Assistant,
         content: 'Enable RLS on the table.',
         status: MessageStatus.Complete,
-        sources: [{ path: '/guides/auth', url: 'https://openstead.tech/docs/guides/auth' }],
+        sources: [{ path: '/guides/auth', url: 'https://openstead.io/docs/guides/auth' }],
       }
     )
     const writeText = vi.fn().mockResolvedValue(undefined)
@@ -556,7 +556,7 @@ describe('Ask AI telemetry', () => {
       })
     )
     expect(writeText).toHaveBeenCalledWith(
-      'Enable RLS on the table.\n\n### Sources\n\n- https://openstead.tech/docs/guides/auth'
+      'Enable RLS on the table.\n\n### Sources\n\n- https://openstead.io/docs/guides/auth'
     )
   })
 })

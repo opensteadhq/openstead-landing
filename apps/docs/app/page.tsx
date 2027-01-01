@@ -211,14 +211,14 @@ const additionalResources = [
     title: 'Openstead Library',
     description: 'A collection of pre-built Openstead components to speed up your project.',
     icon: 'ui',
-    href: 'https://openstead.tech/library',
+    href: 'https://openstead.io/library',
     external: true,
   },
   {
     title: 'Troubleshooting',
     description: 'Our troubleshooting guide for solutions to common Openstead issues.',
     icon: 'troubleshooting',
-    href: 'https://openstead.tech/kb/topics/troubleshooting',
+    href: 'https://openstead.io/kb/topics/troubleshooting',
   },
 ]
 

@@ -5,5 +5,5 @@ export const WrapperDashboardIntegration = ({
 }): string => {
   const title = props.title ? String(props.title) : 'this'
   const path = String(props.path ?? '')
-  return `> You can enable the ${title} wrapper right from the [Supabase dashboard](https://app.openstead.tech/project/_/integrations/${path}/overview).`
+  return `> You can enable the ${title} wrapper right from the [Supabase dashboard](https://app.openstead.io/project/_/integrations/${path}/overview).`
 }

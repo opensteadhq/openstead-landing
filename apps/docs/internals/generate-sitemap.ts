@@ -83,7 +83,7 @@ async function generate() {
             const finalPriority = priority ?? 0.8
             return `
               <url>
-                  <loc>${`https://openstead.tech/docs/${link}`}</loc>${lastmod ? `\n<lastmod>${lastmod}</lastmod>` : ''}
+                  <loc>${`https://openstead.io/docs/${link}`}</loc>${lastmod ? `\n<lastmod>${lastmod}</lastmod>` : ''}
                   <changefreq>weekly</changefreq>
                   <priority>${finalPriority}</priority>
               </url>

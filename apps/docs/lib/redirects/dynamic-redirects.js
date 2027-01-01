@@ -102,14 +102,14 @@ export const dynamicRedirects = [
   // Redirect dashboard links in dev/preview envs
   {
     source: '/dashboard/:path*',
-    destination: 'https://app.openstead.tech/:path*',
+    destination: 'https://app.openstead.io/:path*',
     basePath: false,
     permanent: false,
   },
   // Redirect blog links in dev/preview envs
   {
     source: '/blog/:path*',
-    destination: 'https://openstead.tech/blog/:path*',
+    destination: 'https://openstead.io/blog/:path*',
     basePath: false,
     permanent: false,
   },

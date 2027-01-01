@@ -8,7 +8,7 @@ import { contentListingItemSchema } from '~/lib/content-listings.schema'
 import { isExternalContentListingHref } from '~/lib/content-listings.utils'
 import { describe, expect, it } from 'vitest'
 
-const SUPABASE_DASHBOARD_ORIGIN = 'https://app.openstead.tech'
+const SUPABASE_DASHBOARD_ORIGIN = 'https://app.openstead.io'
 
 function isDashboardHref(href: string): boolean {
   try {
@@ -58,7 +58,7 @@ describe('serializeContentListingGroupToMarkdown', () => {
     expect(markdown).toContain('## Get started')
     expect(markdown).toContain('Read these first.')
     expect(markdown).toContain(
-      '**[Connect to your database](https://openstead.tech/docs/guides/database/connecting-to-postgres):** Connection strings and pooler modes.'
+      '**[Connect to your database](https://openstead.io/docs/guides/database/connecting-to-postgres):** Connection strings and pooler modes.'
     )
   })
 
@@ -79,7 +79,7 @@ describe('serializeContentListingGroupToMarkdown', () => {
     )
 
     expect(markdown).toContain(
-      '**[Health monitor](https://openstead.tech/docs/guides/observability/automate-with-agents/health):** Every 15 minutes. Watch logs for 5xx spikes and Auth failures.'
+      '**[Health monitor](https://openstead.io/docs/guides/observability/automate-with-agents/health):** Every 15 minutes. Watch logs for 5xx spikes and Auth failures.'
     )
   })
 

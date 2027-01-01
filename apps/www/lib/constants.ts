@@ -25,7 +25,7 @@ export enum PRODUCT_SHORTNAMES {
   VECTOR = 'vector',
 }
 
-export const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://openstead.tech'
+export const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://openstead.io'
 
 export const LW_URL = `${SITE_ORIGIN}/launch-week`
 

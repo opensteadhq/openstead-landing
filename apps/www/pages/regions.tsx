@@ -30,10 +30,10 @@ const RegionsPage = () => {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://openstead.tech${router.pathname}`,
+          url: `https://openstead.io${router.pathname}`,
           images: [
             {
-              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+              url: 'https://openstead.io/brand-assets/openstead-mark.svg',
             },
           ],
         }}
@@ -49,7 +49,7 @@ const RegionsPage = () => {
               </>
             }
             subheader="Hosted project runtimes currently run in Helsinki, Finland. Check your project in Openstead Dashboard for its assigned location."
-            cta={{ label: 'Open Dashboard', link: 'https://app.openstead.tech/' }}
+            cta={{ label: 'Open Dashboard', link: 'https://app.openstead.io/' }}
             secondaryCta={{ label: 'Security', link: '/security' }}
           />
         </SectionContainer>

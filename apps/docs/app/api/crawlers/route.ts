@@ -113,9 +113,9 @@ function htmlShell(
     '<head>' +
     `<title>${title} | Openstead Docs</title>` +
     `<meta name="description" content="Openstead API reference for ${libraryName}${section.title ? ': ' + section.title : ''}">` +
-    `<meta name="og:image" content="https://openstead.tech/docs/favicon/android-icon-512x512.png">` +
-    `<meta name="twitter:image" content="https://openstead.tech/docs/favicon/android-icon-512x512.png">` +
-    `<link rel="canonical" href="https://openstead.tech/docs/reference/${lib}` +
+    `<meta name="og:image" content="https://openstead.io/docs/favicon/android-icon-512x512.png">` +
+    `<meta name="twitter:image" content="https://openstead.io/docs/favicon/android-icon-512x512.png">` +
+    `<link rel="canonical" href="https://openstead.io/docs/reference/${lib}` +
     versionPath +
     (slug ? '/' + slug : '') +
     `">` +

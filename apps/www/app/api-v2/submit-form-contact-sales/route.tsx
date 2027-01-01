@@ -45,7 +45,7 @@ export async function POST(req: Request) {
             { objectTypeId: '0-1', name: 'message', value: message },
           ],
           context: {
-            pageUri: 'https://openstead.tech/contact/sales',
+            pageUri: 'https://openstead.io/contact/sales',
             pageName: 'Openstead Sales Inquiry',
           },
           legalConsentOptions: {

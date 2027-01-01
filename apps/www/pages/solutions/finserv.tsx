@@ -32,7 +32,7 @@ const FinServPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/finserv`,
+          url: `https://openstead.io/solutions/finserv`,
         }}
       />
       <Layout className="overflow-visible">

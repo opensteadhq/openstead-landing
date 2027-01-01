@@ -13,7 +13,7 @@ import {
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: 'https://openstead.tech',
+    canonical: 'https://openstead.io',
   },
 }
 
@@ -35,8 +35,8 @@ export default function HomePage() {
             softwareApplicationSchema({
               name: 'Openstead',
               description: DEFAULT_META_DESCRIPTION,
-              url: 'https://openstead.tech',
-              image: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+              url: 'https://openstead.io',
+              image: 'https://openstead.io/brand-assets/openstead-mark.svg',
             })
           ),
         }}
@@ -48,15 +48,15 @@ export default function HomePage() {
             serviceSchema({
               name: 'Openstead',
               description: DEFAULT_META_DESCRIPTION,
-              url: 'https://openstead.tech',
+              url: 'https://openstead.io',
               serviceType: 'Managed Postgres platform',
               offerings: [
-                { name: 'Database', url: 'https://openstead.tech/database' },
-                { name: 'Authentication', url: 'https://openstead.tech/auth' },
-                { name: 'Storage', url: 'https://openstead.tech/storage' },
-                { name: 'Edge Functions', url: 'https://openstead.tech/edge-functions' },
-                { name: 'Realtime', url: 'https://openstead.tech/realtime' },
-                { name: 'Vector', url: 'https://openstead.tech/vector' },
+                { name: 'Database', url: 'https://openstead.io/database' },
+                { name: 'Authentication', url: 'https://openstead.io/auth' },
+                { name: 'Storage', url: 'https://openstead.io/storage' },
+                { name: 'Edge Functions', url: 'https://openstead.io/edge-functions' },
+                { name: 'Realtime', url: 'https://openstead.io/realtime' },
+                { name: 'Vector', url: 'https://openstead.io/vector' },
               ],
             })
           ),

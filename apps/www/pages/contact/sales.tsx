@@ -18,7 +18,7 @@ const ContactSales = () => (
       openGraph={{
         title: data.meta_title,
         description: data.meta_description,
-        url: 'https://openstead.tech/contact/sales',
+        url: 'https://openstead.io/contact/sales',
       }}
     />
     <DefaultLayout className="min-h-fit!">

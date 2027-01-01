@@ -5037,7 +5037,7 @@
             "name": "sql",
             "required": false,
             "in": "query",
-            "description": "Custom SQL query to execute on the logs. See [querying logs](https://openstead.tech/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "description": "Custom SQL query to execute on the logs. See [querying logs](https://openstead.io/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
             "schema": {
               "example": "select event_message from edge_logs limit 10",
               "type": "string"
@@ -5047,7 +5047,7 @@
             "name": "lql",
             "required": false,
             "in": "query",
-            "description": "Custom LQL query to execute on the logs. See [querying logs](https://openstead.tech/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "description": "Custom LQL query to execute on the logs. See [querying logs](https://openstead.io/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
             "schema": { "example": "s:event_message", "type": "string" }
           },
           {
@@ -5292,7 +5292,7 @@
     },
     "/v1/projects/{ref}/analytics/metrics": {
       "get": {
-        "description": "This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.\n\nUse a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.\n\nWithout `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.\n\nThe endpoint returns the full set of metrics on each request, so scrape once per minute.\n\nExample Prometheus scrape configuration:\n\n```yaml\nscrape_configs:\n  - job_name: supabase\n    scrape_interval: 60s\n    scrape_timeout: 15s\n    scheme: https\n    metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n    authorization:\n      type: Bearer\n      credentials: 'YOUR_ACCESS_TOKEN'\n    static_configs:\n      - targets: ['api.supabase.com:443']\n  # To scrape a read replica, uncomment this job:\n  # - job_name: supabase-read-replica\n  #   scrape_interval: 60s\n  #   scrape_timeout: 15s\n  #   scheme: https\n  #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n  #   params:\n  #     instance_id: ['YOUR_READ_REPLICA_ID']\n  #   authorization:\n  #     type: Bearer\n  #     credentials: 'YOUR_ACCESS_TOKEN'\n  #   static_configs:\n  #     - targets: ['api.supabase.com:443']\n```\n\nReplace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.\n\nThe request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.\n\nTo scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.\n\nFor setup guides and dashboards, see the [Metrics API documentation](https://openstead.tech/docs/guides/observability/metrics).",
+        "description": "This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.\n\nUse a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.\n\nWithout `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.\n\nThe endpoint returns the full set of metrics on each request, so scrape once per minute.\n\nExample Prometheus scrape configuration:\n\n```yaml\nscrape_configs:\n  - job_name: supabase\n    scrape_interval: 60s\n    scrape_timeout: 15s\n    scheme: https\n    metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n    authorization:\n      type: Bearer\n      credentials: 'YOUR_ACCESS_TOKEN'\n    static_configs:\n      - targets: ['api.supabase.com:443']\n  # To scrape a read replica, uncomment this job:\n  # - job_name: supabase-read-replica\n  #   scrape_interval: 60s\n  #   scrape_timeout: 15s\n  #   scheme: https\n  #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n  #   params:\n  #     instance_id: ['YOUR_READ_REPLICA_ID']\n  #   authorization:\n  #     type: Bearer\n  #     credentials: 'YOUR_ACCESS_TOKEN'\n  #   static_configs:\n  #     - targets: ['api.supabase.com:443']\n```\n\nReplace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.\n\nThe request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.\n\nTo scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.\n\nFor setup guides and dashboards, see the [Metrics API documentation](https://openstead.io/docs/guides/observability/metrics).",
         "operationId": "v1-scrape-project-metrics",
         "parameters": [
           {
@@ -8543,7 +8543,7 @@
   },
   "info": {
     "title": "Supabase API (v1)",
-    "description": "Supabase API generated from the OpenAPI specification.<br>Visit [https://openstead.tech/docs](https://openstead.tech/docs) for a complete documentation.",
+    "description": "Supabase API generated from the OpenAPI specification.<br>Visit [https://openstead.io/docs](https://openstead.io/docs) for a complete documentation.",
     "version": "1.0.0",
     "contact": {}
   },
@@ -9058,7 +9058,7 @@
             "type": "boolean"
           },
           "db_sql": {
-            "description": "Initial SQL to run on the database. Limited to 1024 characters (1 KiB). For complex database changes, please use migrations https://openstead.tech/docs/guides/deployment/database-migrations",
+            "description": "Initial SQL to run on the database. Limited to 1024 characters (1 KiB). For complex database changes, please use migrations https://openstead.io/docs/guides/deployment/database-migrations",
             "type": "string",
             "maxLength": 1024
           },
@@ -12564,12 +12564,12 @@
         "properties": {
           "sql": {
             "example": "select event_message from edge_logs limit 10",
-            "description": "Custom SQL query to execute on the logs. See [querying logs](https://openstead.tech/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "description": "Custom SQL query to execute on the logs. See [querying logs](https://openstead.io/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
             "type": "string"
           },
           "lql": {
             "example": "s:event_message",
-            "description": "Custom LQL query to execute on the logs. See [querying logs](https://openstead.tech/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "description": "Custom LQL query to execute on the logs. See [querying logs](https://openstead.io/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
             "type": "string"
           },
           "iso_timestamp_start": {
@@ -12779,7 +12779,7 @@
           "read_only": { "type": "boolean" },
           "disable_statement_timeout": {
             "default": true,
-            "description": "Disable statement timeout for the query. Role-based or global timeout \n        still apply https://openstead.tech/docs/guides/database/postgres/timeouts",
+            "description": "Disable statement timeout for the query. Role-based or global timeout \n        still apply https://openstead.io/docs/guides/database/postgres/timeouts",
             "type": "boolean"
           }
         },
@@ -12797,7 +12797,7 @@
           "parameters": { "type": "array", "items": {} },
           "disable_statement_timeout": {
             "default": true,
-            "description": "Disable statement timeout for the query. Role-based or global timeout \n        still apply https://openstead.tech/docs/guides/database/postgres/timeouts",
+            "description": "Disable statement timeout for the query. Role-based or global timeout \n        still apply https://openstead.io/docs/guides/database/postgres/timeouts",
             "type": "boolean"
           }
         },

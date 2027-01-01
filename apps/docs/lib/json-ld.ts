@@ -69,10 +69,10 @@ export function breadcrumbListSchema({ pathname, chain }: BreadcrumbListSchemaIn
 const PUBLISHER = {
   '@type': 'Organization',
   name: 'Openstead',
-  url: 'https://openstead.tech',
+  url: 'https://openstead.io',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://openstead.tech/images/og/supabase-og.png',
+    url: 'https://openstead.io/images/og/supabase-og.png',
   },
 }
 

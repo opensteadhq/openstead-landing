@@ -58,7 +58,7 @@ const FeaturePage: React.FC<FeaturePageProps> = ({ feature, prevFeature, nextFea
   const meta = {
     title: `${feature.title} | Openstead Features`,
     description: feature.subtitle,
-    url: `https://openstead.tech/features/${feature.slug}`,
+    url: `https://openstead.io/features/${feature.slug}`,
     // image: ogImageUrl,
   }
 

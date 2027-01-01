@@ -26,7 +26,7 @@ const Supabase: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/switch-from-supabase`,
+          url: `https://openstead.io/solutions/switch-from-supabase`,
         }}
       />
       <Layout className="overflow-visible">

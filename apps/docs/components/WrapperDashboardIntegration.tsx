@@ -10,7 +10,7 @@ export function WrapperDashboardIntegration({ title, path }: { title: string; pa
       actions={
         <Button asChild>
           <Link
-            href={`https://app.openstead.tech/project/_/integrations/${path}/overview`}
+            href={`https://app.openstead.io/project/_/integrations/${path}/overview`}
             className="no-underline"
           >
             Open wrapper in dashboard

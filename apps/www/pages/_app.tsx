@@ -89,11 +89,11 @@ export default function App({ Component, pageProps }: AppProps) {
         canonical={canonicalHref}
         openGraph={{
           type: 'website',
-          url: 'https://openstead.tech/',
+          url: 'https://openstead.io/',
           site_name: 'Openstead',
           images: [
             {
-              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+              url: 'https://openstead.io/brand-assets/openstead-mark.svg',
               width: 800,
               height: 600,
               alt: 'Openstead',

@@ -40,7 +40,7 @@ function VectorPage() {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://openstead.tech/modules/vector`,
+          url: `https://openstead.io/modules/vector`,
           images: [
             {
               url: meta_image,
@@ -56,7 +56,7 @@ function VectorPage() {
               softwareApplicationSchema({
                 name: 'Openstead Vector',
                 description: meta_description,
-                url: 'https://openstead.tech/modules/vector',
+                url: 'https://openstead.io/modules/vector',
                 image: meta_image,
               })
             ),

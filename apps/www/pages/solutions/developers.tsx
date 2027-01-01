@@ -31,7 +31,7 @@ const BeginnersPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/developers`,
+          url: `https://openstead.io/solutions/developers`,
         }}
       />
       <Layout className="overflow-visible">

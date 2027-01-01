@@ -1,7 +1,7 @@
 import { load } from 'cheerio'
 import { describe, expect, it } from 'vitest'
 
-const REFERENCE_DOCS_URL = 'https://openstead.tech/docs/reference'
+const REFERENCE_DOCS_URL = 'https://openstead.io/docs/reference'
 // For dev testing: comment out above and uncomment below
 // const REFERENCE_DOCS_URL = 'http://localhost:3001/docs/reference'
 
@@ -25,14 +25,14 @@ describe('prod smoke test: crawler pages return correct data', () => {
 
     const canonical = $('link[rel="canonical"]')
     expect(canonical.attr('href')).toBe(
-      'https://openstead.tech/docs/reference/javascript/using-filters-rangelte'
+      'https://openstead.io/docs/reference/javascript/using-filters-rangelte'
     )
 
     const ogImage = $('meta[name="og:image"]')
-    expect(ogImage.attr('content')).toBe('https://openstead.tech/docs/favicon/android-icon-512x512.png')
+    expect(ogImage.attr('content')).toBe('https://openstead.io/docs/favicon/android-icon-512x512.png')
 
     const twitterImage = $('meta[name="twitter:image"]')
-    expect(twitterImage.attr('content')).toBe('https://openstead.tech/docs/favicon/android-icon-512x512.png')
+    expect(twitterImage.attr('content')).toBe('https://openstead.io/docs/favicon/android-icon-512x512.png')
   })
 
   it('markdown pages', async () => {

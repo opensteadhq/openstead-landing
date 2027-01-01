@@ -1,6 +1,6 @@
 # Supabase Docs
 
-This directory contains the Next.js app for [supabase.com/docs](https://openstead.tech/docs).
+This directory contains the Next.js app for [supabase.com/docs](https://openstead.io/docs).
 
 Guides live in `content/` as MDX. Reference pages are generated from the specs in `spec/`: OpenAPI, SDKSpec, ConfigSpec, and CLISpec. Some sections come from other repositories.
 

@@ -17,7 +17,7 @@ export function StudioSessionProvider({ children }: PropsWithChildren) {
       const request = new AbortController()
       controller = request
       try {
-        const response = await fetch('https://app.openstead.tech/api/identity/session', {
+        const response = await fetch('https://app.openstead.io/api/identity/session', {
           credentials: 'include',
           cache: 'no-store',
           signal: request.signal,

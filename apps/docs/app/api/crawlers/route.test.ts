@@ -40,7 +40,7 @@ beforeEach(() => {
 describe('crawler reference html', () => {
   it('preserves the original reference path through a proxy rewrite', async () => {
     reference.sections = [section('introduction', 'Introduction')]
-    const response = await GET(new Request('https://openstead.tech/docs/api/crawlers?path=%2Fdocs%2Freference%2Fjavascript%2Fintroduction'))
+    const response = await GET(new Request('https://openstead.io/docs/api/crawlers?path=%2Fdocs%2Freference%2Fjavascript%2Fintroduction'))
     expect(response.status).toBe(200)
     expect(await response.text()).toContain('Openstead Docs')
   })
@@ -67,7 +67,7 @@ describe('crawler reference aliases', () => {
       ['maybeSingle', 'using-modifiers-maybesingle'],
     ]) {
       expect(await html(`/reference/javascript/${requested}`)).toContain(
-        `href="https://openstead.tech/docs/reference/javascript/${canonical}"`
+        `href="https://openstead.io/docs/reference/javascript/${canonical}"`
       )
     }
   })
@@ -89,7 +89,7 @@ describe('crawler reference aliases', () => {
       ['file-buckets-listv2', 'file-buckets-listv2'],
     ]) {
       expect(await html(`/reference/javascript/${requested}`)).toContain(
-        `href="https://openstead.tech/docs/reference/javascript/${canonical}"`
+        `href="https://openstead.io/docs/reference/javascript/${canonical}"`
       )
     }
   })
@@ -103,15 +103,15 @@ describe('crawler reference aliases', () => {
     ]
 
     expect(await html('/reference/javascript')).toContain(
-      'href="https://openstead.tech/docs/reference/javascript/introduction"'
+      'href="https://openstead.io/docs/reference/javascript/introduction"'
     )
     expect(await html('/reference/javascript/start')).toContain('JavaScript: Introduction')
     expect(await html('/reference/javascript/admin-api')).toContain('JavaScript: Admin')
     expect(await html('/reference/swift/get-user')).toContain(
-      'href="https://openstead.tech/docs/reference/swift/auth-getuser"'
+      'href="https://openstead.io/docs/reference/swift/auth-getuser"'
     )
     expect(await html('/reference/dart/get-user')).toContain(
-      'href="https://openstead.tech/docs/reference/dart/auth-currentuser"'
+      'href="https://openstead.io/docs/reference/dart/auth-currentuser"'
     )
     expect(await html('/reference/kotlin')).toContain('Kotlin: Introduction')
   })
@@ -132,11 +132,11 @@ describe('crawler reference aliases', () => {
     reference.sections = [section('auth-update', 'Update')]
 
     expect(await html('/reference/javascript/v1/auth-update')).toContain(
-      'href="https://openstead.tech/docs/reference/javascript/v1/auth-update"'
+      'href="https://openstead.io/docs/reference/javascript/v1/auth-update"'
     )
     reference.sections = [section('auth-updateuser', 'Update')]
     expect(await html('/reference/javascript/v2/auth-updateuser')).toContain(
-      'href="https://openstead.tech/docs/reference/javascript/auth-updateuser"'
+      'href="https://openstead.io/docs/reference/javascript/auth-updateuser"'
     )
   })
 })

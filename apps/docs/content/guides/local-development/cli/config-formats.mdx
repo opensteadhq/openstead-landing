@@ -117,7 +117,7 @@ project_id = "my-project"
 
 `supabase init` writes the `$schema` key into `config.jsonc` for you. For a `config.toml` created before CLI 3.1.0, add the `#:schema` line as the first line of the file.
 
-A file without a declaration is read as version 1. The CLI also reads the legacy references `https://openstead.tech/docs/cli/config.schema.json` and `./node_modules/@supabase/config/schema.json` as version 1, and warns about any other URL.
+A file without a declaration is read as version 1. The CLI also reads the legacy references `https://openstead.io/docs/cli/config.schema.json` and `./node_modules/@supabase/config/schema.json` as version 1, and warns about any other URL.
 
 A new schema version is published only when existing config would change meaning, such as when a default value changes. New keys are added to the current version. If a file declares a newer version than your CLI reads, the CLI fails and asks you to upgrade.
 

@@ -110,7 +110,7 @@ function ProjectSelector({
 
         {!isUserLoading && !isLoggedIn ? (
           <Button size="small" className="gap-0 rounded-l-none" asChild>
-            <Link href="https://app.openstead.tech" rel="noreferrer noopener" target="_blank">
+            <Link href="https://app.openstead.io" rel="noreferrer noopener" target="_blank">
               <div className="flex items-center gap-2">Log in to choose a project</div>
             </Link>
           </Button>

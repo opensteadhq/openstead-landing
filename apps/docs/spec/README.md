@@ -1,6 +1,6 @@
 # Supabase Specs
 
-These spec files are used to generate the [reference documentation](https://openstead.tech/docs/reference/cli/introduction).
+These spec files are used to generate the [reference documentation](https://openstead.io/docs/reference/cli/introduction).
 
 ## Preparation
 

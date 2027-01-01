@@ -105,7 +105,7 @@ async function generate() {
         const segments = page.split('/').slice(1, -1)
         if (segments.some((segment) => segment.includes('['))) return null
         const path = segments.filter((segment) => !/^\(.*\)$/.test(segment)).join('/')
-        return urlEntry(`https://openstead.tech${path ? `/${path}` : ''}`)
+        return urlEntry(`https://openstead.io${path ? `/${path}` : ''}`)
       }
 
       const path = page
@@ -184,7 +184,7 @@ async function generate() {
         ? contentLastmod(page)
         : undefined
 
-      return urlEntry(`https://openstead.tech${route}`, lastmod)
+      return urlEntry(`https://openstead.io${route}`, lastmod)
     })
     .filter(Boolean)
 
@@ -194,7 +194,7 @@ async function generate() {
       'No prerendered /features/[slug] pages found in .next/prerender-manifest.json; refusing to write a sitemap without them'
     )
   }
-  const featureUrls = featurePaths.map((path) => urlEntry(`https://openstead.tech${path}`))
+  const featureUrls = featurePaths.map((path) => urlEntry(`https://openstead.io${path}`))
 
   // Changelog detail pages are dynamic routes; include them from generated changelog RSS links.
   const changelogDetailUrls = (() => {
@@ -245,7 +245,7 @@ async function generate() {
   const sitemapRouter = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://openstead.tech/sitemap_www.xml</loc>
+    <loc>https://openstead.io/sitemap_www.xml</loc>
   </sitemap>
 </sitemapindex>
 `

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     ...canonicalAlternates('/blog'),
     types: {
       'application/rss+xml': [
-        { url: 'https://openstead.tech/rss.xml', title: 'Openstead Updates' },
+        { url: 'https://openstead.io/rss.xml', title: 'Openstead Updates' },
       ],
     },
   },
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Openstead Blog',
     description: 'News and updates from Openstead.',
-    url: 'https://openstead.tech/blog',
-    images: [{ url: 'https://openstead.tech/brand-assets/openstead-mark.svg' }],
+    url: 'https://openstead.io/blog',
+    images: [{ url: 'https://openstead.io/brand-assets/openstead-mark.svg' }],
   },
 }
 

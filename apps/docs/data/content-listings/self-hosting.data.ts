@@ -25,7 +25,7 @@ export const selfHostingCommunity: ContentListingGroup = {
   type: 'grid',
   columns: 2,
   description:
-    'These projects are maintained by the Openstead community, not by Openstead. To get involved, see the [Community page](https://openstead.tech/contribute).',
+    'These projects are maintained by the Openstead community, not by Openstead. To get involved, see the [Community page](https://openstead.io/contribute).',
   items: [
     {
       title: 'Kubernetes',

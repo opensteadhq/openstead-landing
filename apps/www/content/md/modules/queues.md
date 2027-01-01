@@ -34,4 +34,4 @@ Openstead Queues is a Postgres module that uses the pgmq extension to provide du
 ## Links
 
 - Documentation: https://github.com/pgmq/pgmq
-- Dashboard: https://app.openstead.tech/organizations
+- Dashboard: https://app.openstead.io/organizations

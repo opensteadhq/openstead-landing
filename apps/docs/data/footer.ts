@@ -1,6 +1,6 @@
 import { CheckCircle, FlaskConical, LifeBuoy, MessagesSquare, ScrollText } from 'lucide-react'
 
-const dashboard = process.env.NEXT_PUBLIC_OPENSTEAD_DASHBOARD_URL ?? 'https://app.openstead.tech'
+const dashboard = process.env.NEXT_PUBLIC_OPENSTEAD_DASHBOARD_URL ?? 'https://app.openstead.io'
 
 export const primaryLinks = [
   {
@@ -13,7 +13,7 @@ export const primaryLinks = [
     featherIcon: FlaskConical,
     text: 'Latest product updates?',
     ctaLabel: 'See Changelog',
-    url: 'https://openstead.tech/changelog',
+    url: 'https://openstead.io/changelog',
   },
   {
     featherIcon: CheckCircle,
@@ -25,7 +25,7 @@ export const primaryLinks = [
 
 export const linkCells = [
   { label: 'System status', url: 'https://status.openstead.tech' },
-  { label: 'Product updates', url: 'https://openstead.tech/changelog', icon: ScrollText },
+  { label: 'Product updates', url: 'https://openstead.io/changelog', icon: ScrollText },
   { label: 'Contact support', url: `${dashboard}/support/new`, icon: MessagesSquare },
 ]
 

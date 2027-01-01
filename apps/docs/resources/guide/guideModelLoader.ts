@@ -128,7 +128,7 @@ export class GuideModelLoader {
         const title = metadata.title || sections.find((s) => s.heading)?.heading
 
         // Create href from relative path (remove .mdx extension)
-        const href = `https://openstead.tech/docs/guides/${relPath.replace(/\.mdx?$/, '')}`
+        const href = `https://openstead.io/docs/guides/${relPath.replace(/\.mdx?$/, '')}`
 
         return new GuideModel({
           title,

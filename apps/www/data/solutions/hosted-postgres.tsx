@@ -548,13 +548,13 @@ const data: () => {
         { lang: 'json', title: 'Cursor', code: `{
   "mcpServers": {
     "openstead": {
-      "url": "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp",
+      "url": "https://app.openstead.io/api/platform/projects/<project-ref>/mcp",
       "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
 }` },
         { lang: 'bash', title: 'Codex', code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
-codex mcp add openstead --url "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN` },
+codex mcp add openstead --url "https://app.openstead.io/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN` },
       ],
     },
   }

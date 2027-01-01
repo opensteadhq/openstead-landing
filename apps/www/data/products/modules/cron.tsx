@@ -9,7 +9,7 @@ export default () => ({
   metaDescription:
     'Openstead Cron is a Postgres Module that uses the pg_cron database extension to manage recurring tasks. Manage your Cron Jobs using any Postgres tooling.',
   metaImage: '/images/modules/cron/og.png',
-  url: 'https://app.openstead.tech/organizations',
+  url: 'https://app.openstead.io/organizations',
   docsUrl: 'https://github.com/citusdata/pg_cron',
   heroSection: {
     title: 'Openstead Cron',
@@ -23,7 +23,7 @@ export default () => ({
     icon: PRODUCT_MODULES['cron'].icon[24],
     cta: {
       label: 'Schedule your first Job',
-      link: 'https://app.openstead.tech/organizations',
+      link: 'https://app.openstead.io/organizations',
     },
     secondaryCta: {
       label: 'Explore documentation',
@@ -189,7 +189,7 @@ export default () => ({
       'Create and manage Jobs using simple SQL commands for ease of use. Track changes to your recurring Jobs using Postgres migrations stored in source control.',
     cta: {
       label: 'Start scheduling',
-      url: 'https://app.openstead.tech/organizations',
+      url: 'https://app.openstead.io/organizations',
     },
     reverse: true,
   },
@@ -215,7 +215,7 @@ export default () => ({
     ),
     cta: {
       label: 'Start scheduling',
-      url: 'https://app.openstead.tech/organizations',
+      url: 'https://app.openstead.io/organizations',
     },
     className: 'md:py-0!',
   },

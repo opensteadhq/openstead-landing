@@ -13,7 +13,7 @@ const photos = [
 export default function CareersPage() {
   return (
     <Layout>
-      <NextSeo title="Careers | Openstead" description="Explore future opportunities at Openstead Inc." openGraph={{ title: 'Careers | Openstead', url: 'https://openstead.tech/careers' }} />
+      <NextSeo title="Careers | Openstead" description="Explore future opportunities at Openstead Inc." openGraph={{ title: 'Careers | Openstead', url: 'https://openstead.io/careers' }} />
       <SectionContainer className="py-16 md:py-24">
         <p className="text-primary text-sm mb-4">Careers at Openstead</p>
         <h1 className="text-foreground text-4xl md:text-5xl max-w-3xl">Build what comes next with us.</h1>

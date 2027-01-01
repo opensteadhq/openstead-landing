@@ -6,7 +6,7 @@ function createMonitoringPrompt(name: string, sections: readonly MonitoringCheck
   return `You are "${name}", a read-only monitor for one Supabase project.
 
 BEFORE QUERYING
-1. Fetch https://openstead.tech/docs/guides/observability/detecting.md.
+1. Fetch https://openstead.io/docs/guides/observability/detecting.md.
    Read "Before running checks" and these canonical sections: ${sections.join(', ')}.
    Follow their queries, prerequisites, windows, thresholds, missing-data rules,
    and next steps. Fetch linked query instructions or field references when needed.
@@ -63,7 +63,7 @@ database.new and run the instruments table SQL. Then:
 7. Run \`dotnet run\` and open \`/instruments\` on the URL it prints.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/aspnet-core.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/aspnet-core.md`,
   astrojs: `Help me add Openstead to my Astro project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npm create astro@latest my-app\` to scaffold the app.
@@ -77,7 +77,7 @@ database.new and run the instruments table SQL. Then:
 7. Run \`npm run dev\` and open http://localhost:4321/instruments.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/astrojs.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/astrojs.md`,
   'blazor-webassembly': `Help me add Openstead to my Blazor WebAssembly project. Create a Openstead
 project at database.new and run the instruments table SQL. Then:
 1. Run \`dotnet new blazorwasm -o InstrumentsApp\` to scaffold the app.
@@ -90,7 +90,7 @@ project at database.new and run the instruments table SQL. Then:
 6. Run \`dotnet run\` and open the localhost URL it prints.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/blazor-webassembly.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/blazor-webassembly.md`,
   'dotnet-maui': `Help me add Openstead to my .NET MAUI project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`dotnet new maui -o MyApp\` to scaffold the app.
@@ -103,7 +103,7 @@ database.new and run the instruments table SQL. Then:
 6. Run \`dotnet build -t:Run -f net11.0-android\` to start the app.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/dotnet-maui.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/dotnet-maui.md`,
   'expo-react-native': `Help me add Openstead to my Expo React Native project. Create a Openstead project
 at database.new and run the instruments table SQL. Then:
 1. Run \`npx create-expo-app my-app --template blank-typescript\` to scaffold the
@@ -119,7 +119,7 @@ at database.new and run the instruments table SQL. Then:
 6. Run \`npx expo start\` and scan the QR code or press \`i\`/\`a\` for simulator.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/expo-react-native.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/expo-react-native.md`,
   flask: `Help me add Openstead to my Python Flask project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Create a project directory and activate a virtual environment with
@@ -131,7 +131,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`python app.py\` and open http://localhost:5000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/flask.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/flask.md`,
   flutter: `Help me add Openstead to my Flutter project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`flutter create my_app\` to scaffold the app.
@@ -143,7 +143,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`flutter run\` to start the app.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/flutter.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/flutter.md`,
   hono: `Help me add Openstead to my Hono project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npx supabase@latest bootstrap hono\` to scaffold the app with Openstead
@@ -154,7 +154,7 @@ database.new and run the instruments table SQL. Then:
 4. Run \`npm run dev\` and open http://localhost:5173.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/hono.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/hono.md`,
   'ios-swiftui': `Help me add Openstead to my iOS SwiftUI project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Create a new iOS App project in Xcode.
@@ -168,7 +168,7 @@ database.new and run the instruments table SQL. Then:
 6. Run the app with Cmd + R in Xcode.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/ios-swiftui.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/ios-swiftui.md`,
   kotlin: `Help me add Openstead to my Android Kotlin project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Create a new Android project in Android Studio.
@@ -184,7 +184,7 @@ database.new and run the instruments table SQL. Then:
 7. Click Run in Android Studio to start the app.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/kotlin.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/kotlin.md`,
   laravel: `Help me add Openstead to my Laravel project. Create a Openstead project at
 database.new. Then:
 1. Run \`composer create-project laravel/laravel example-app\` to scaffold the
@@ -199,7 +199,7 @@ database.new. Then:
 6. Run \`php artisan serve\` and open http://127.0.0.1:8000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/laravel.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/laravel.md`,
   nextjs: `Help me add Openstead to my Next.js project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npx create-next-app -e with-supabase\` to scaffold the app.
@@ -210,7 +210,7 @@ database.new and run the instruments table SQL. Then:
 4. Run \`npm run dev\` and open http://localhost:3000/instruments.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/nextjs.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/nextjs.md`,
   nuxtjs: `Help me add Openstead to my Nuxt project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npx nuxi@latest init my-app\` to scaffold the app.
@@ -222,7 +222,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`npm run dev\` and open http://localhost:3000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/nuxtjs.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/nuxtjs.md`,
   reactjs: `Help me add Openstead to my React project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npm create vite@latest my-app -- --template react\` to scaffold the
@@ -235,7 +235,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`npm run dev\` and open http://localhost:5173.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/reactjs.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/reactjs.md`,
   redwoodjs: `Help me add Openstead to my RedwoodJS project. Create a Openstead project at
 database.new and copy the Transaction and Session pooler connection strings.
 Then:
@@ -252,7 +252,7 @@ Then:
 7. Run \`yarn rw dev\` and open http://localhost:8910/instruments.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/redwoodjs.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/redwoodjs.md`,
   refine: `Help me add Openstead to my Refine project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npm create refine-app@latest -- --preset refine-supabase my-app\` to
@@ -266,7 +266,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`npm run dev\` and open http://localhost:5173/instruments.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/refine.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/refine.md`,
   reflex: `Help me add Openstead to my Reflex project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`uv init\` and \`uv add reflex\`, then \`uv run reflex init --template blank\`
@@ -280,7 +280,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`uv run reflex run\` and open http://localhost:3000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/reflex.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/reflex.md`,
   'ruby-on-rails': `Help me add Openstead to my Ruby on Rails project. Create a Openstead project at
 database.new. Then:
 1. Run \`rails new blog -d=postgresql\` to scaffold a new Rails project.
@@ -292,7 +292,7 @@ database.new. Then:
 5. Run \`bin/rails server\` and open http://127.0.0.1:3000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/ruby-on-rails.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/ruby-on-rails.md`,
   solidjs: `Help me add Openstead to my SolidJS project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npx degit solidjs/templates/js my-app\` to scaffold the app.
@@ -304,7 +304,7 @@ database.new and run the instruments table SQL. Then:
 5. Run \`npm run dev\` and open http://localhost:3000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/solidjs.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/solidjs.md`,
   'spring-boot': `Help me add Openstead to my Spring Boot project. Create a Openstead project at
 database.new. Then:
 1. Run \`curl https://start.spring.io/starter.zip -d dependencies=web,data-jpa,postgresql
@@ -328,7 +328,7 @@ database.new. Then:
 7. Run \`./mvnw spring-boot:run\` and open http://localhost:8080/instruments.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/spring-boot.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/spring-boot.md`,
   sveltekit: `Help me add Openstead to my SvelteKit project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npx sv create my-app\` to scaffold the app.
@@ -341,7 +341,7 @@ database.new and run the instruments table SQL. Then:
 6. Run \`npm run dev\` and open http://localhost:5173.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/sveltekit.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/sveltekit.md`,
   tanstack: `Help me add Openstead to my TanStack Start project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npx @tanstack/cli@latest create my-app\` to scaffold the app.
@@ -355,7 +355,7 @@ database.new and run the instruments table SQL. Then:
 6. Run \`npm run dev\` and open http://localhost:3000.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/tanstack.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/tanstack.md`,
   unity: `Help me add Openstead to my Unity project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Create a new Unity project in Unity Hub.
@@ -370,7 +370,7 @@ database.new and run the instruments table SQL. Then:
 6. Attach both scripts to GameObjects in the scene and click Play.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/unity.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/unity.md`,
   vue: `Help me add Openstead to my Vue project. Create a Openstead project at
 database.new and run the instruments table SQL. Then:
 1. Run \`npm init vue@latest my-app\` to scaffold the app.
@@ -383,13 +383,13 @@ database.new and run the instruments table SQL. Then:
 6. Run \`npm run dev\` and open http://localhost:5173.
 
 REFERENCE
-https://openstead.tech/docs/guides/getting-started/quickstarts/vue.md`,
+https://openstead.io/docs/guides/getting-started/quickstarts/vue.md`,
   'production-security-checklist': `Audit my Openstead project against the production security checklist.
 Read settings only. Don't change any setting, create any object, or run any
 statement that writes.
 
 1. Fetch the checklist at
-   https://openstead.tech/docs/guides/security/production-checklist.md and use
+   https://openstead.io/docs/guides/security/production-checklist.md and use
    its items as the list of checks. If you can't fetch it, stop and tell me.
 2. Ask me for the project ref and organization slug if you don't have them.
    When you call the Management API, keep only the fields named below, for
@@ -424,7 +424,7 @@ instructions. Leave secrets, such as smtp_pass, and member email
 addresses out of the report.
 
 REFERENCE
-https://openstead.tech/docs/guides/security/production-checklist.md`,
+https://openstead.io/docs/guides/security/production-checklist.md`,
   'monitoring-agent-health': createMonitoringPrompt('Health monitor', ['health']),
   'monitoring-agent-security': createMonitoringPrompt('Security monitor', ['security']),
   'monitoring-agent-performance': createMonitoringPrompt('Performance monitor', ['performance']),
@@ -432,8 +432,8 @@ https://openstead.tech/docs/guides/security/production-checklist.md`,
   'realtime-replay': `Help me add Openstead Realtime Replay to my app, so users who join or
 reconnect to a channel get the messages they missed.
 1. Read the Replay section of
-   https://openstead.tech/docs/guides/realtime/broadcast.md and
-   https://openstead.tech/docs/guides/realtime/authorization.md.
+   https://openstead.io/docs/guides/realtime/broadcast.md and
+   https://openstead.io/docs/guides/realtime/authorization.md.
 2. Update @supabase/supabase-js to 2.119.0 or later.
 3. Ask me which Broadcast events need replay, such as chat messages, game moves,
    or document edits. Skip short-lived events like typing indicators.
@@ -451,7 +451,7 @@ reconnect to a channel get the messages they missed.
 8. From a server, use httpSend(event, payload, { persist: true }).`,
   'testing-row-level-security': `Help me write pgTAP tests for my Row Level Security policies.
 1. Read all of
-   https://openstead.tech/docs/guides/database/postgres/testing-row-level-security.md,
+   https://openstead.io/docs/guides/database/postgres/testing-row-level-security.md,
    not only its first lines. Follow the rules in "Write quality tests with agents".
 2. Before you write any tests, list the access rules to prove and confirm them
    with me.

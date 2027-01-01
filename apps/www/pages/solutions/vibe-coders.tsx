@@ -29,7 +29,7 @@ const VibeCodersPage: NextPage<{ posts: Post[] }> = ({ posts }) => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/vibe-coders`,
+          url: `https://openstead.io/solutions/vibe-coders`,
         }}
       />
       <Layout className="overflow-visible">

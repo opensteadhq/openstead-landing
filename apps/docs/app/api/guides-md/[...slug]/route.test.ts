@@ -12,7 +12,7 @@ import { GET } from './route'
 
 describe('guides markdown route', () => {
   it('serves the generated markdown file as is', async () => {
-    const response = await GET(new Request('https://openstead.tech/docs'), {
+    const response = await GET(new Request('https://openstead.io/docs'), {
       params: Promise.resolve({ slug: ['auth'] }),
     })
     expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8')

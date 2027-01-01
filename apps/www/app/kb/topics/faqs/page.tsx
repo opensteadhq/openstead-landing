@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 const questions = [
-  { title: 'Where do I manage my projects?', answer: 'Sign in to Openstead to view and manage your projects.', href: 'https://app.openstead.tech/', topic: 'Platform' },
+  { title: 'Where do I manage my projects?', answer: 'Sign in to Openstead to view and manage your projects.', href: 'https://app.openstead.io/', topic: 'Platform' },
   { title: 'How do I get help with my account or project?', answer: 'Open a ticket in your Dashboard so our team can review the details.', href: '/support/new', topic: 'Support' },
   { title: 'Where can I find the Privacy Policy?', answer: 'The policy is published on the Openstead website.', href: '/privacy', topic: 'Privacy' },
 ]

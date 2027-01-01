@@ -29,7 +29,7 @@ const BeginnersPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/postgres-developers`,
+          url: `https://openstead.io/solutions/postgres-developers`,
         }}
       />
       <Layout className="overflow-visible">

@@ -14,7 +14,7 @@ const paths = [
     number: '02',
     title: 'Connect your application',
     description: 'Use a project URL and publishable key to connect your app to Openstead.',
-    href: 'https://app.openstead.tech/',
+    href: 'https://app.openstead.io/',
     action: 'Open Dashboard',
   },
   {

@@ -50,7 +50,7 @@ const FEATURED_COUNT = 3
 
 const TITLE = 'Changelog'
 const DESCRIPTION = 'New updates and improvements to Openstead'
-const CHANGELOG_URL = 'https://openstead.tech/changelog'
+const CHANGELOG_URL = 'https://openstead.io/changelog'
 
 type FeaturedEntry = {
   slug: string
@@ -106,12 +106,12 @@ export default function ChangelogPage(props: PageProps) {
     name: TITLE,
     description: DESCRIPTION,
     items: props.allIndex.map((item) => ({
-      url: `https://openstead.tech/changelog/${item.slug}`,
+      url: `https://openstead.io/changelog/${item.slug}`,
       name: stripTitleMarkdown(item.title),
     })),
   })
   const breadcrumbJsonLd = breadcrumbListSchema([
-    { name: 'Home', url: 'https://openstead.tech' },
+    { name: 'Home', url: 'https://openstead.io' },
     { name: TITLE, url: CHANGELOG_URL },
   ])
   return (
@@ -277,7 +277,7 @@ function ChangelogIndex({ featured, restIndex, allIndex }: PageProps) {
         openGraph={{
           title: TITLE,
           description: DESCRIPTION,
-          url: 'https://openstead.tech/changelog',
+          url: 'https://openstead.io/changelog',
           type: 'article',
         }}
       />

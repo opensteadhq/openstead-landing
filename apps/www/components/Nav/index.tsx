@@ -109,7 +109,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                 {isLoggedIn === null ? (
                   <div className="hidden items-center gap-2 lg:flex">
                     <Button asChild>
-                      <a href="https://app.openstead.tech/">Dashboard</a>
+                      <a href="https://app.openstead.io/">Dashboard</a>
                     </Button>
                     <Button variant="primary" asChild>
                       <a
@@ -128,7 +128,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                 ) : isLoggedIn ? (
                   <div className="hidden items-center gap-2 lg:flex">
                     <Button asChild>
-                      <a href="https://app.openstead.tech/organizations">Dashboard</a>
+                      <a href="https://app.openstead.io/organizations">Dashboard</a>
                     </Button>
                     <AccountMenu email={studioSession.email} />
                   </div>

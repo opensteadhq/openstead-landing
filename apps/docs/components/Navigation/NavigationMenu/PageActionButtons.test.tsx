@@ -11,7 +11,7 @@ const sendTelemetryEvent = vi.hoisted(() => vi.fn())
 vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }))
 vi.mock('~/lib/telemetry', () => ({ useSendTelemetryEvent: () => sendTelemetryEvent }))
 
-const MARKDOWN_URL = 'https://openstead.tech/docs/guides/getting-started.md'
+const MARKDOWN_URL = 'https://openstead.io/docs/guides/getting-started.md'
 
 const renderActions = () =>
   render(
@@ -139,7 +139,7 @@ describe('PageActionButtons', () => {
     fireEvent.click(askClaude)
 
     expect(askClaude.getAttribute('href')).toContain(
-      encodeURIComponent('https://openstead.tech/docs/guides/getting-started')
+      encodeURIComponent('https://openstead.io/docs/guides/getting-started')
     )
     expect(sendTelemetryEvent).toHaveBeenCalledWith({
       action: 'ask_ai_clicked',

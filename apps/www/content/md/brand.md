@@ -13,10 +13,10 @@
 
 | Asset | Use on | SVG | PNG |
 | --- | --- | --- | --- |
-| Icon, black | Light backgrounds | [SVG](https://openstead.tech/brand-assets/openstead-icon-black.svg) | [PNG](https://openstead.tech/brand-assets/openstead-icon-black.png) |
-| Icon, white | Dark backgrounds | [SVG](https://openstead.tech/brand-assets/openstead-icon-white.svg) | [PNG](https://openstead.tech/brand-assets/openstead-icon-white.png) |
-| Wordmark, black | Light backgrounds | [SVG](https://openstead.tech/brand-assets/openstead-wordmark-black.svg) | [PNG](https://openstead.tech/brand-assets/openstead-wordmark-black.png) |
-| Wordmark, white | Dark backgrounds | [SVG](https://openstead.tech/brand-assets/openstead-wordmark-white.svg) | [PNG](https://openstead.tech/brand-assets/openstead-wordmark-white.png) |
+| Icon, black | Light backgrounds | [SVG](https://openstead.io/brand-assets/openstead-icon-black.svg) | [PNG](https://openstead.io/brand-assets/openstead-icon-black.png) |
+| Icon, white | Dark backgrounds | [SVG](https://openstead.io/brand-assets/openstead-icon-white.svg) | [PNG](https://openstead.io/brand-assets/openstead-icon-white.png) |
+| Wordmark, black | Light backgrounds | [SVG](https://openstead.io/brand-assets/openstead-wordmark-black.svg) | [PNG](https://openstead.io/brand-assets/openstead-wordmark-black.png) |
+| Wordmark, white | Dark backgrounds | [SVG](https://openstead.io/brand-assets/openstead-wordmark-white.svg) | [PNG](https://openstead.io/brand-assets/openstead-wordmark-white.png) |
 
 ## Colors
 
@@ -28,7 +28,7 @@
 
 ## Downloads
 
-- [Openstead logo kit](https://openstead.tech/brand-assets.zip): the SVG and PNG files above.
+- [Openstead logo kit](https://openstead.io/brand-assets.zip): the SVG and PNG files above.
 
 ## Name
 

@@ -8,9 +8,9 @@ import { parseFrontmatter } from './lib/frontmatter.mjs'
 import { blogPostingSchema, serializeJsonLd } from './lib/json-ld'
 
 const GENERATOR = path.join(process.cwd(), 'internals', 'generate-sitemap.mjs')
-const LEGACY_LINK = 'https://openstead.tech/changelog/12345-legacy-entry'
-const TIMED_LINK = 'https://openstead.tech/changelog/23456-timed-entry'
-const TEXT_SLUG_LINK = 'https://openstead.tech/changelog/text-slug-entry'
+const LEGACY_LINK = 'https://openstead.io/changelog/12345-legacy-entry'
+const TIMED_LINK = 'https://openstead.io/changelog/23456-timed-entry'
+const TEXT_SLUG_LINK = 'https://openstead.io/changelog/text-slug-entry'
 const SPAWN_TIMEOUT_MS = 30_000
 
 const createdDirs: string[] = []
@@ -61,8 +61,8 @@ function rss(items: string[]): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
-    '<link>https://openstead.tech/changelog</link>',
-    '<atom:link href="https://openstead.tech/changelog-rss.xml" rel="self" type="application/rss+xml"/>',
+    '<link>https://openstead.io/changelog</link>',
+    '<atom:link href="https://openstead.io/changelog-rss.xml" rel="self" type="application/rss+xml"/>',
     ...items,
     '</channel></rss>',
     '',
@@ -119,36 +119,36 @@ describe('generate-sitemap lastmod', () => {
   })
 
   it('uses the publish date when a post has no updated field', () => {
-    expect(entryFor('https://openstead.tech/blog/published-only')?.lastmod).toBe('2026-01-05')
+    expect(entryFor('https://openstead.io/blog/published-only')?.lastmod).toBe('2026-01-05')
   })
 
   it('prefers updated over date', () => {
-    expect(entryFor('https://openstead.tech/blog/revised')?.lastmod).toBe('2026-03-01')
+    expect(entryFor('https://openstead.io/blog/revised')?.lastmod).toBe('2026-03-01')
   })
 
   it('drops the time part of a quoted datetime string', () => {
-    expect(entryFor('https://openstead.tech/blog/with-time')?.lastmod).toBe('2026-01-07')
+    expect(entryFor('https://openstead.io/blog/with-time')?.lastmod).toBe('2026-01-07')
   })
 
   it('accepts an unquoted datetime without seconds, which YAML leaves as a string', () => {
-    expect(entryFor('https://openstead.tech/blog/unquoted-minutes')?.lastmod).toBe('2026-01-08')
+    expect(entryFor('https://openstead.io/blog/unquoted-minutes')?.lastmod).toBe('2026-01-08')
   })
 
   it('accepts an unquoted date-only value', () => {
-    expect(entryFor('https://openstead.tech/blog/unquoted-date')?.lastmod).toBe('2026-01-09')
+    expect(entryFor('https://openstead.io/blog/unquoted-date')?.lastmod).toBe('2026-01-09')
   })
 
   it('dates alternatives from their frontmatter and omits unpublished customer stories', () => {
-    expect(entryFor('https://openstead.tech/alternatives/supabase-vs-example')?.lastmod).toBe(
+    expect(entryFor('https://openstead.io/alternatives/supabase-vs-example')?.lastmod).toBe(
       '2025-11-20'
     )
-    expect(entryFor('https://openstead.tech/customers/acme')).toBeUndefined()
+    expect(entryFor('https://openstead.io/customers/acme')).toBeUndefined()
   })
 
   it('emits no lastmod for events, static pages, and the proxied apps', () => {
     for (const loc of [
-      'https://openstead.tech/events/webinar',
-      'https://openstead.tech/company',
+      'https://openstead.io/events/webinar',
+      'https://openstead.io/company',
     ]) {
       const entry = entryFor(loc)
       expect(entry, loc).toBeDefined()
@@ -170,7 +170,7 @@ describe('generate-sitemap lastmod', () => {
 
   it('emits exactly the RSS item links as changelog URLs', () => {
     const changelogLocs = entries
-      .filter((entry) => entry.loc.startsWith('https://openstead.tech/changelog'))
+      .filter((entry) => entry.loc.startsWith('https://openstead.io/changelog'))
       .map((entry) => entry.loc)
     expect(changelogLocs).toEqual([TIMED_LINK, TEXT_SLUG_LINK, LEGACY_LINK])
   })
@@ -183,7 +183,7 @@ describe('generate-sitemap lastmod', () => {
 
   it('leaves the sitemap index untouched', () => {
     const index = fs.readFileSync(path.join(fixtureDir, 'public', 'sitemap.xml'), 'utf-8')
-    expect(index).toContain('<loc>https://openstead.tech/sitemap_www.xml</loc>')
+    expect(index).toContain('<loc>https://openstead.io/sitemap_www.xml</loc>')
     expect(index.split('<loc>')).toHaveLength(2)
   })
 })
@@ -220,7 +220,7 @@ describe('generate-sitemap App Router pages', () => {
           '/example',
           '/guides/start',
           '/reference/index',
-        ].map((route) => ({ loc: `https://openstead.tech${route}`, lastmod: undefined }))
+        ].map((route) => ({ loc: `https://openstead.io${route}`, lastmod: undefined }))
       )
     },
     SPAWN_TIMEOUT_MS
@@ -252,8 +252,8 @@ describe('generate-sitemap prerendered feature pages', () => {
       expect(result.status, result.stderr).toBe(0)
       const entries = urlEntries(fs.readFileSync(path.join(dir, 'public/sitemap_www.xml'), 'utf-8'))
       expect(entries.map((entry) => entry.loc)).toEqual([
-        'https://openstead.tech/features/auth-hooks',
-        'https://openstead.tech/features/social-sign-in',
+        'https://openstead.io/features/auth-hooks',
+        'https://openstead.io/features/social-sign-in',
       ])
     },
     SPAWN_TIMEOUT_MS
@@ -453,10 +453,10 @@ describe('generate-sitemap landing changelog and unpublished customers', () => {
       expect(result.status, result.stderr).toBe(0)
       const entries = urlEntries(fs.readFileSync(path.join(dir, 'public/sitemap_www.xml'), 'utf-8'))
       expect(entries.map((entry) => entry.loc).sort()).toEqual([
-        'https://openstead.tech/changelog',
-        'https://openstead.tech/company',
+        'https://openstead.io/changelog',
+        'https://openstead.io/company',
       ])
-      expect(entries.find((entry) => entry.loc === 'https://openstead.tech/changelog')?.lastmod)
+      expect(entries.find((entry) => entry.loc === 'https://openstead.io/changelog')?.lastmod)
         .toBeUndefined()
     },
     SPAWN_TIMEOUT_MS

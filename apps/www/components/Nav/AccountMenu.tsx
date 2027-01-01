@@ -12,7 +12,7 @@ import {
 export const AccountMenu = ({ email }: { email: string | null }) => {
   const { theme, setTheme } = useTheme()
   const handleSignOut = () => {
-    window.location.assign('https://app.openstead.tech/logout')
+    window.location.assign('https://app.openstead.io/logout')
   }
 
   return (

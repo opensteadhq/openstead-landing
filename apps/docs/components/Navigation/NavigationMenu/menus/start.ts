@@ -144,23 +144,23 @@ export const start: NavMenuConstant = {
     {
       name: 'Migrate to Openstead',
       items: [
-        { name: 'Overview', url: 'https://openstead.tech/kb/topics/migration' },
+        { name: 'Overview', url: 'https://openstead.io/kb/topics/migration' },
         {
           name: 'From another Postgres host',
           items: [
-            { name: 'Heroku', url: 'https://openstead.tech/kb/guides/migrate-from-heroku' },
-            { name: 'Render', url: 'https://openstead.tech/kb/guides/migrate-from-render' },
-            { name: 'Amazon RDS', url: 'https://openstead.tech/kb/guides/migrate-from-amazon-rds' },
-            { name: 'Postgres', url: 'https://openstead.tech/kb/guides/migrate-from-postgres' },
+            { name: 'Heroku', url: 'https://openstead.io/kb/guides/migrate-from-heroku' },
+            { name: 'Render', url: 'https://openstead.io/kb/guides/migrate-from-render' },
+            { name: 'Amazon RDS', url: 'https://openstead.io/kb/guides/migrate-from-amazon-rds' },
+            { name: 'Postgres', url: 'https://openstead.io/kb/guides/migrate-from-postgres' },
             {
               name: 'Vercel Postgres',
-              url: 'https://openstead.tech/kb/guides/migrate-from-vercel-postgres',
+              url: 'https://openstead.io/kb/guides/migrate-from-vercel-postgres',
             },
-            { name: 'Neon', url: 'https://openstead.tech/kb/guides/migrate-from-neon' },
+            { name: 'Neon', url: 'https://openstead.io/kb/guides/migrate-from-neon' },
           ],
         },
-        { name: 'MySQL', url: 'https://openstead.tech/kb/guides/migrate-from-mysql' },
-        { name: 'MSSQL', url: 'https://openstead.tech/kb/guides/migrate-from-mssql' },
+        { name: 'MySQL', url: 'https://openstead.io/kb/guides/migrate-from-mysql' },
+        { name: 'MSSQL', url: 'https://openstead.io/kb/guides/migrate-from-mssql' },
       ],
     },
   ],

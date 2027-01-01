@@ -38,10 +38,10 @@ const Enterprise: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: 'https://openstead.tech/solutions/ai-builders',
+          url: 'https://openstead.io/solutions/ai-builders',
           images: [
             {
-              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
+              url: 'https://openstead.io/brand-assets/openstead-mark.svg',
             },
           ],
         }}

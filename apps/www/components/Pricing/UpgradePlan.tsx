@@ -149,8 +149,8 @@ const UpgradePlan = ({ organizations = [], onClick, size = 'large', planId }: Up
             <Link
               href={
                 value === 'new-organization'
-                  ? 'https://app.openstead.tech/sign-up'
-                  : `https://app.openstead.tech/org/${value}/billing`
+                  ? 'https://app.openstead.io/sign-up'
+                  : `https://app.openstead.io/org/${value}/billing`
               }
             >
               Continue

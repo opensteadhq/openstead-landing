@@ -79,7 +79,7 @@ export async function POST(req: Request) {
             { objectTypeId: '0-1', name: 'email', value: companyEmail },
           ],
           context: {
-            pageUri: 'https://openstead.tech/solutions/ai-builders',
+            pageUri: 'https://openstead.io/solutions/ai-builders',
             pageName: 'Solutions / AI Builders',
           },
           legalConsentOptions: {

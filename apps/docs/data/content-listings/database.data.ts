@@ -37,7 +37,7 @@ export const databaseGetStarted: ContentListingGroup = {
     },
     {
       title: 'Run SQL commands',
-      href: 'https://app.openstead.tech/project/_/sql',
+      href: 'https://app.openstead.io/project/_/sql',
       description: "Use the Dashboard's SQL Editor for ad-hoc queries and saved snippets.",
     },
   ],

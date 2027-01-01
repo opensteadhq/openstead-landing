@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: META_TITLE,
     description: META_DESCRIPTION,
-    url: 'https://openstead.tech/partners/catalog',
-    images: [{ url: 'https://openstead.tech/brand-assets/openstead-mark.svg' }],
+    url: 'https://openstead.io/partners/catalog',
+    images: [{ url: 'https://openstead.io/brand-assets/openstead-mark.svg' }],
   },
 }
 

@@ -172,11 +172,11 @@ function StateOfStartupsPage() {
       <NextSeo
         title={meta_title}
         description={meta_description}
-        canonical="https://openstead.tech/state-of-startups-2025"
+        canonical="https://openstead.io/state-of-startups-2025"
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://openstead.tech/state-of-startups-2025`,
+          url: `https://openstead.io/state-of-startups-2025`,
           images: [
             {
               url: `https://supabase.com/images/state-of-startups/state-of-startups-og.png`,

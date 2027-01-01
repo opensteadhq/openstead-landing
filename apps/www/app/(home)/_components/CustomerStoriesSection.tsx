@@ -61,7 +61,7 @@ const customerStories = [
     author: 'Openstead product',
     authorImg: '/brand-assets/openstead-icon-white.svg',
     slug: 'studio',
-    href: 'https://app.openstead.tech/',
+    href: 'https://app.openstead.io/',
     bgColor: '#000000',
     bgGradient: '#000000',
     dimBgColor: '#000000',

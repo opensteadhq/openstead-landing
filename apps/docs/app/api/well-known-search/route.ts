@@ -32,7 +32,7 @@ Search the Openstead documentation. Returns ranked results as markdown.
 
 ## Example
 
-https://openstead.tech/docs/api/well-known-search?q=auth
+https://openstead.io/docs/api/well-known-search?q=auth
 `
 
 const markdownHeaders = { ...corsHeaders, 'Content-Type': MARKDOWN_CONTENT_TYPE }

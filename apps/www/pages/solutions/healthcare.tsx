@@ -33,7 +33,7 @@ const HealthcarePage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/healthcare`,
+          url: `https://openstead.io/solutions/healthcare`,
         }}
       />
       <Layout className="overflow-visible">

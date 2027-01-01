@@ -28,19 +28,19 @@ export const realtimeExamples: ContentListingGroup = {
     },
     {
       title: 'Chat',
-      href: 'https://openstead.tech/library/docs/nextjs/realtime-chat',
+      href: 'https://openstead.io/library/docs/nextjs/realtime-chat',
       description:
         'Openstead Library chat component using Broadcast to send messages between users.',
     },
     {
       title: 'Avatar Stack',
-      href: 'https://openstead.tech/library/docs/nextjs/realtime-avatar-stack',
+      href: 'https://openstead.io/library/docs/nextjs/realtime-avatar-stack',
       description:
         'Openstead Library avatar stack component using Presence to track connected users.',
     },
     {
       title: 'Realtime Cursor',
-      href: 'https://openstead.tech/library/docs/nextjs/realtime-cursor',
+      href: 'https://openstead.io/library/docs/nextjs/realtime-cursor',
       description:
         "Openstead Library realtime cursor component using Broadcast to share users' cursors to build collaborative applications.",
     },
@@ -61,7 +61,7 @@ export const realtimeResources: ContentListingGroup = {
     },
     {
       title: 'Realtime: Multiplayer Edition',
-      href: 'https://openstead.tech/blog/supabase-realtime-multiplayer-general-availability',
+      href: 'https://openstead.io/blog/supabase-realtime-multiplayer-general-availability',
       description: 'Read more about Openstead Realtime.',
     },
   ],

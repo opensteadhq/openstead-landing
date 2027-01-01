@@ -32,7 +32,7 @@ const B2BSaaSPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/b2b-saas`,
+          url: `https://openstead.io/solutions/b2b-saas`,
         }}
       />
       <Layout className="overflow-visible">

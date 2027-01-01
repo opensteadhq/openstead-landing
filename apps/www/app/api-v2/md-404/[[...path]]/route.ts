@@ -15,9 +15,9 @@ function buildMarkdown404Body(requestPath: string): string {
 
 Explore instead:
 
-- [Documentation](https://openstead.tech/docs)
-- [Sitemap](https://openstead.tech/sitemap.xml)
-- [llms.txt](https://openstead.tech/llms.txt)
+- [Documentation](https://openstead.io/docs)
+- [Sitemap](https://openstead.io/sitemap.xml)
+- [llms.txt](https://openstead.io/llms.txt)
 `
 }
 

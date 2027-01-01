@@ -34,7 +34,7 @@ const InnovationTeams: NextPage = () => {
         openGraph={{
           title: data.metadata.metaTitle,
           description: data.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/innovation-teams`,
+          url: `https://openstead.io/solutions/innovation-teams`,
         }}
       />
       <Layout className="overflow-visible">

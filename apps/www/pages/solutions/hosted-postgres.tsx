@@ -27,7 +27,7 @@ const HostedPostgresPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://openstead.tech/solutions/hosted-postgres`,
+          url: `https://openstead.io/solutions/hosted-postgres`,
         }}
       />
       <Layout className="overflow-visible">

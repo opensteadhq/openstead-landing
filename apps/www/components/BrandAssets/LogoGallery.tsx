@@ -201,7 +201,7 @@ export const LogoGallery = ({ className }: LogoGalleryProps) => (
               key={`${asset.id}:${canvas}`}
               caption={CANVAS_CAPTIONS[canvas]}
               snippet={{
-                src: `https://openstead.tech${asset.svg}`,
+                src: `https://openstead.io${asset.svg}`,
                 alt: 'Openstead',
                 width: Math.round((SNIPPET_HEIGHT * asset.pngWidth) / asset.pngHeight),
                 height: SNIPPET_HEIGHT,

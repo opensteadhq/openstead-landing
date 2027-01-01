@@ -85,7 +85,7 @@ export const DesktopTopNavBar = ({ headingSlotRef, updatedAtSlotRef }: DesktopTo
               <Button variant="primary" asChild>
                 <a
                   href={
-                    process.env.NEXT_PUBLIC_OPENSTEAD_DASHBOARD_URL ?? 'https://app.openstead.tech'
+                    process.env.NEXT_PUBLIC_OPENSTEAD_DASHBOARD_URL ?? 'https://app.openstead.io'
                   }
                   className="h-[30px]"
                   target="_blank"

@@ -200,7 +200,7 @@ const useSidebarSections = () => {
       {
         label: 'Knowledge base',
         icon: 'support',
-        href: 'https://openstead.tech/kb',
+        href: 'https://openstead.io/kb',
       } satisfies DropdownMenuItem,
       ...['/guides/resources/glossary', '/contributing'].flatMap((href) =>
         resources.filter((item) => item.href === href)

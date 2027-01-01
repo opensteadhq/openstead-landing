@@ -17,7 +17,7 @@ export function GET() {
 ## Platform
 
 - [Pricing](${origin}/llms/pricing.txt): plans and current pricing
-- [Dashboard](https://app.openstead.tech/organizations): manage your projects and organizations
+- [Dashboard](https://app.openstead.io/organizations): manage your projects and organizations
 - [Changelog](${origin}/changelog): product updates
 
 ## Optional
