@@ -10,7 +10,7 @@ export function proxy(request: Request) {
     const destination = new URL('https://openstead.io')
     destination.pathname = pathname
     destination.search = search
-    return NextResponse.redirect(destination, 307)
+    return NextResponse.redirect(destination, 308)
   }
   return NextResponse.next()
 }

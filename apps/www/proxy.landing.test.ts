@@ -14,6 +14,9 @@ describe('landing proxy', () => {
   it('redirects legacy visits and preserves the path and query', () => {
     const headers = { host: 'openstead.tech' }
     const url = 'https://openstead.tech/pricing?a=1'
+    for (const method of ['GET', 'HEAD']) {
+      expect(proxy(new Request(url, { headers, method })).status).toBe(308)
+    }
     expect(proxy(new Request(url, { headers })).headers.get('location')).toBe(
       'https://openstead.io/pricing?a=1'
     )

@@ -55,7 +55,7 @@ const nextConfig = {
   basePath: '',
   async redirects() {
     return [
-      { source: '/docs/guides', destination: '/docs/guides/getting-started', permanent: false },
+      { source: '/docs/guides', destination: '/docs/guides/getting-started', permanent: true },
       { source: '/feed.xml', destination: '/rss.xml', permanent: true },
       { source: '/blog/rss.xml', destination: '/rss.xml', permanent: true },
     ]
