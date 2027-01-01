@@ -18,11 +18,13 @@ export const metadata: Metadata = {
   title: site_title,
   description: DEFAULT_META_DESCRIPTION,
   icons: {
-    icon: '/favicon/favicon.svg?v=2',
-    shortcut: '/favicon/favicon.ico?v=2',
-    apple: '/favicon/apple-icon-180x180.png?v=2',
+    icon: [
+      { url: '/favicon/favicon.ico?v=3', type: 'image/x-icon', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon/favicon.svg?v=3', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: [{ url: '/favicon/apple-icon-180x180.png?v=3', sizes: '180x180' }],
   },
-  manifest: '/site.webmanifest',
+  manifest: '/site.webmanifest?v=3',
   openGraph: {
     type: 'website',
     url: 'https://openstead.io/',
@@ -44,6 +46,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
+  themeColor: '#171717',
   initialScale: 1,
   width: 'device-width',
 }

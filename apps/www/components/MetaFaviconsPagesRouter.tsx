@@ -2,7 +2,7 @@ import { genFaviconLinks } from 'common/MetaFavicons/icons'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 
-export const DEFAULT_FAVICON_THEME_COLOR = '1E1E1E'
+export const DEFAULT_FAVICON_THEME_COLOR = '171717'
 const DEFAULT_FAVICON_ROUTE = '/favicon'
 
 export const MetaFaviconsPagesRouter = ({
@@ -29,12 +29,12 @@ export const MetaFaviconsPagesRouter = ({
       <meta name="application-name" content={applicationName} />
       <meta name="theme-color" content={`#${themeColor}`} />
       {genFaviconLinks(basePath, route).map((link) => (
-        <link key={link.rel} {...link} href={`${link.href}?v=2`} />
+        <link key={link.href} {...link} href={`${link.href}?v=3`} />
       ))}
       {includeRssXmlFeed && (
         <link rel="alternate" type="application/rss+xml" title="Openstead Updates" href={`${basePath}/rss.xml`} />
       )}
-      {includeManifest && <link rel="manifest" href={`${basePath}${route}/manifest.json`} />}
+      {includeManifest && <link rel="manifest" href={`${basePath}${route}/manifest.json?v=3`} />}
     </Head>
   )
 }

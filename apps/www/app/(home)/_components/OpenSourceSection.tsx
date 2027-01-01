@@ -72,9 +72,9 @@ const LEVELS_BG = [
 
 const LEVELS_TEXT = [
   'var(--openstead-diagram-ink)',
-  'var(--openstead-apricot)',
+  'var(--openstead-green)',
   'var(--openstead-diagram-ink)',
-  'var(--openstead-apricot)',
+  'var(--openstead-green)',
   'var(--openstead-diagram-ink)',
 ]
 

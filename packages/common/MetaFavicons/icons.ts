@@ -6,6 +6,12 @@ export const genFaviconLinks = (basePath: string, route = '/favicon') => [
     href: `${basePath.replace(/\/$/, '')}${route}/favicon.ico`,
   },
   {
+    rel: 'icon',
+    type: 'image/svg+xml',
+    sizes: 'any',
+    href: `${basePath.replace(/\/$/, '')}${route}/favicon.svg`,
+  },
+  {
     rel: 'apple-touch-icon',
     type: 'image/png',
     sizes: '180x180',

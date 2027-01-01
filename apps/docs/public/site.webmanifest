@@ -1,0 +1,23 @@
+{
+  "name": "Openstead Docs",
+  "short_name": "Openstead",
+  "start_url": "/docs",
+  "scope": "/docs",
+  "display": "standalone",
+  "theme_color": "#171717",
+  "background_color": "#171717",
+  "icons": [
+    {
+      "src": "/docs/favicon/android-icon-192x192.png?v=3",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/docs/favicon/android-icon-512x512.png?v=3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

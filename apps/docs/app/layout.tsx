@@ -22,7 +22,6 @@ const { metadataApplicationName, metadataTitle } = getCustomContent([
   'metadata:title',
 ])
 
-const FAVICON_ROUTE = process.env.NODE_ENV === 'development' ? '/favicon/local' : '/favicon'
 
 const metadata: Metadata = {
   applicationName: metadataApplicationName,
@@ -30,8 +29,14 @@ const metadata: Metadata = {
   description:
     'Openstead is the Postgres development platform providing all the backend features you need to build a product.',
   metadataBase: new URL('https://openstead.io'),
-  icons: [{ rel: 'icon', url: `${BASE_PATH}/openstead-favicon.svg`, type: 'image/svg+xml' }],
-  manifest: `${BASE_PATH}${FAVICON_ROUTE}/manifest.json`,
+  icons: {
+    icon: [
+      { url: `${BASE_PATH}/favicon/favicon.ico?v=3`, type: 'image/x-icon', sizes: '16x16 32x32 48x48' },
+      { url: `${BASE_PATH}/favicon/favicon.svg?v=3`, type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: [{ url: `${BASE_PATH}/favicon/apple-icon-180x180.png?v=3`, sizes: '180x180' }],
+  },
+  manifest: `${BASE_PATH}/site.webmanifest?v=3`,
   robots: {
     index: IS_PRODUCTION,
     follow: IS_PRODUCTION,
@@ -53,7 +58,7 @@ const metadata: Metadata = {
 }
 
 const viewport: Viewport = {
-  themeColor: '#1E1E1E',
+  themeColor: '#171717',
 }
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
